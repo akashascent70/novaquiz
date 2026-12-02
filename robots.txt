@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://akashascent70.github.io/rmbjs-quiz/sitemap.xml

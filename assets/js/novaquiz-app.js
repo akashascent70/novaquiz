@@ -20,10 +20,14 @@
   let historyGuardPushed = false;
   let resultReviewFilter = 'all';
   let originalDocTitle = document.title;
+  let initialCloudSyncPromise = null;
+  let isInitialCloudSyncPending = false;
+  const cloudBankSyncMap = { it: false, soft: false, tailoring: false };
 
   function persistState() {
     if (!appData) return;
     appData.courseBanks = appData.courseBanks || { it: [], soft: [], tailoring: [] };
+    appData.bankUpdatedAt = appData.bankUpdatedAt || { it: '', soft: '', tailoring: '' };
     appData.courseBanks[appData.selectedCourse] = appData.questions;
     try {
       localStorage.setItem(Core.STORAGE_KEY, JSON.stringify(appData));
@@ -171,6 +175,7 @@
     if (studentSelect) studentSelect.value = safeCourse;
     if (adminSelect) adminSelect.value = safeCourse;
     syncRegistrationAndBrandingUI();
+    renderAdminCourseCards();
     if (document.getElementById('admin-questions-list') && currentView === 'view-admin-dashboard') {
       renderAdminQuestions();
     }
@@ -188,12 +193,17 @@
     const avail = appData.questions.length;
     const maxQ = Core.getEffectiveQuestionCount(s, avail);
     const courseLabel = Core.COURSE_LABELS[appData.selectedCourse] || 'IT Skills';
+    const syncingEmpty = avail === 0 && isInitialCloudSyncPending;
 
     const courseStatus = document.getElementById('course-bank-status');
     if (courseStatus) {
-      courseStatus.textContent = avail > 0
-        ? `${courseLabel}: ${avail} questions ready for practice.`
-        : `${courseLabel}: No questions uploaded yet. Upload JSON via Admin Panel or select IT Skills.`;
+      if (avail > 0) {
+        courseStatus.textContent = `${courseLabel}: ${avail} questions ready for practice.`;
+      } else if (syncingEmpty) {
+        courseStatus.textContent = `${courseLabel}: Loading uploaded questions from cloud...`;
+      } else {
+        courseStatus.textContent = `${courseLabel}: No questions uploaded yet. Upload JSON via Admin Panel or select IT Skills.`;
+      }
     }
 
     const qCountEl = document.getElementById('info-q-count');
@@ -204,13 +214,19 @@
     if (timeEl) timeEl.textContent = `${s.timerMinutes} min`;
     if (passEl) passEl.textContent = `${s.passPercent}%`;
     if (summaryEl) {
-      summaryEl.textContent = avail > 0 ? `${maxQ} Questions • ${s.timerMinutes} Mins` : 'Question Bank Empty';
+      if (avail > 0) {
+        summaryEl.textContent = `${maxQ} Questions • ${s.timerMinutes} Mins`;
+      } else if (syncingEmpty) {
+        summaryEl.textContent = 'Syncing Questions...';
+      } else {
+        summaryEl.textContent = 'Question Bank Empty';
+      }
     }
 
     const emptyNotice = document.getElementById('empty-quiz-notice');
     const startBtn = document.getElementById('btn-start-quiz');
-    if (emptyNotice) emptyNotice.classList.toggle('hidden', avail > 0);
-    if (startBtn) startBtn.disabled = avail === 0;
+    if (emptyNotice) emptyNotice.classList.toggle('hidden', avail > 0 || syncingEmpty);
+    if (startBtn) startBtn.disabled = avail === 0 && !syncingEmpty;
 
     // Student Session & Unfinished Quiz Banner state
     const session = appData.studentSession;
@@ -849,6 +865,8 @@
       isAdminLoggedIn = true;
       showView('view-admin-dashboard');
       switchAdminTab(currentAdminTab);
+      syncCourseBanksAndPublishOnAdminLogin();
+      syncAttemptsFromCloud(true);
       return;
     }
     renderAdminLoginMode();
@@ -868,7 +886,10 @@
         : 'admin-tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100';
     });
     if (tabName === 'overview') renderAdminOverview();
-    if (tabName === 'questions') renderAdminQuestions();
+    if (tabName === 'questions') {
+      renderAdminCourseCards();
+      renderAdminQuestions();
+    }
     if (tabName === 'results') {
       renderAdminResults();
       syncAttemptsFromCloud(true);
@@ -1077,6 +1098,245 @@
     if (!silent) showToast(`Synced ${res.rows.length} records from Supabase.`, 'success');
   }
 
+  function updateBanksCloudStatusBadge() {
+    const statusEl = document.getElementById('admin-banks-cloud-status');
+    if (!statusEl || !appData) return;
+    const banks = appData.courseBanks || {};
+    const summary = ['it', 'soft', 'tailoring']
+      .map((cid) => `${Core.COURSE_LABELS[cid]}: ${(banks[cid] || []).length} Qs`)
+      .join(' • ');
+    const cfg = Supa ? Supa.resolveConfig(appData.settings) : { configured: false };
+    const session = Supa ? Supa.loadAdminSession() : null;
+    if (cfg.configured && session) {
+      statusEl.textContent = `${summary} — Live Supabase Cloud connected (auto-syncs on import).`;
+    } else {
+      statusEl.textContent = `${summary} — Sign in with Supabase Admin to publish banks across devices.`;
+    }
+  }
+
+  function renderAdminCourseCards() {
+    updateBanksCloudStatusBadge();
+    const container = document.getElementById('admin-course-cards');
+    if (!container || !appData) return;
+    const banks = appData.courseBanks || {};
+    container.innerHTML = ['it', 'soft', 'tailoring'].map((cid) => {
+      const list = Array.isArray(banks[cid]) ? banks[cid] : [];
+      const isSelected = appData.selectedCourse === cid;
+      const isCloudSynced = Boolean(cloudBankSyncMap[cid]);
+      const pillCls = list.length === 0
+        ? 'bg-slate-100 text-slate-600'
+        : (isCloudSynced ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800');
+      const pillLabel = list.length === 0 ? 'Empty' : (isCloudSynced ? 'Cloud Live' : 'Local Only');
+      return `
+        <div class="rounded-2xl border p-4 bg-white shadow-xs transition-all ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-100' : 'border-slate-200'}">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">${escapeHtml(Core.COURSE_LABELS[cid] || cid)}</div>
+              <div class="text-xs font-semibold text-indigo-600 mt-0.5">${list.length} Questions</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${pillCls}">${pillLabel}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" data-select-course="${cid}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${isSelected ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-300 text-slate-700 hover:bg-slate-50'}">
+              ${isSelected ? 'Viewing' : 'Open Bank'}
+            </button>
+            <label class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
+              <span>Import JSON</span>
+              <input type="file" accept=".json" data-course-import="${cid}" class="hidden" />
+            </label>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function syncCourseBanksFromCloud() {
+    if (!Supa || !appData) {
+      isInitialCloudSyncPending = false;
+      syncRegistrationAndBrandingUI();
+      return { ok: false };
+    }
+    try {
+      const res = await Supa.fetchCloudBanksAndSettings(appData.settings);
+      isInitialCloudSyncPending = false;
+      if (!res || !res.ok) {
+        syncRegistrationAndBrandingUI();
+        renderAdminCourseCards();
+        return res || { ok: false };
+      }
+      ['it', 'soft', 'tailoring'].forEach((cid) => {
+        cloudBankSyncMap[cid] = Boolean(res.banksByCourse && res.banksByCourse[cid]);
+      });
+      const merged = Core.applyCloudSyncPayload(appData, res);
+      if (merged.changed) {
+        appData = merged.state;
+        persistState();
+      }
+      syncRegistrationAndBrandingUI();
+      renderAdminCourseCards();
+      if (currentView === 'view-admin-dashboard') {
+        renderAdminOverview();
+        renderAdminQuestions();
+        populateAdminSettings();
+      }
+      return res;
+    } catch {
+      isInitialCloudSyncPending = false;
+      syncRegistrationAndBrandingUI();
+      return { ok: false };
+    }
+  }
+
+  async function publishCourseBankToCloud(courseId, silent) {
+    if (!Supa || !appData) return { synced: false, reason: 'not_configured' };
+    const safeCourse = Core.normalizeCourseId(courseId);
+    const list = safeCourse === appData.selectedCourse
+      ? appData.questions
+      : (appData.courseBanks[safeCourse] || []);
+    appData.courseBanks[safeCourse] = list;
+
+    const res = await Supa.upsertCourseBank(safeCourse, list, appData.activeDate, appData.settings);
+    if (res.synced) {
+      appData.bankUpdatedAt = appData.bankUpdatedAt || { it: '', soft: '', tailoring: '' };
+      appData.bankUpdatedAt[safeCourse] = res.updatedAt || new Date().toISOString();
+      cloudBankSyncMap[safeCourse] = true;
+      persistState();
+      renderAdminCourseCards();
+    } else if (res.reason === 'session_expired' && !silent) {
+      cloudBankSyncMap[safeCourse] = false;
+      renderAdminCourseCards();
+      showToast('Admin session expired — please logout and sign in again to sync cloud changes.', 'error');
+    } else if (!silent && res.reason !== 'not_configured' && res.reason !== 'not_authenticated') {
+      showToast('Saved locally, but Supabase cloud sync failed. Check Supabase table/permissions.', 'warning');
+    }
+    return res;
+  }
+
+  async function syncAllCourseBanksToCloud(silent) {
+    if (!Supa || !appData) return { ok: false };
+    appData.courseBanks[appData.selectedCourse] = appData.questions;
+    const results = await Promise.all([
+      ...['it', 'soft', 'tailoring'].map((cid) => publishCourseBankToCloud(cid, true)),
+      Supa.upsertPortalSettings(appData.settings, appData.settings),
+    ]);
+    const expired = results.some((r) => r && r.reason === 'session_expired');
+    const allSynced = results.every((r) => r && r.synced);
+    renderAdminCourseCards();
+    if (!silent) {
+      if (allSynced) {
+        showToast('All 3 course banks & settings synced live to Supabase for all students!', 'success');
+      } else if (expired) {
+        showToast('Admin session expired — please logout and sign in again to sync to Supabase.', 'error');
+      } else {
+        showToast('Could not sync all course banks to Supabase. Check SQL schema & connection.', 'error');
+      }
+    }
+    return { ok: allSynced };
+  }
+
+  async function syncCourseBanksAndPublishOnAdminLogin() {
+    if (!Supa || !appData) return;
+    const res = await Supa.fetchCloudBanksAndSettings(appData.settings);
+    if (!res || !res.ok) return;
+
+    const remoteBanks = res.banksByCourse || {};
+    let autoPublishedCount = 0;
+
+    for (const cid of ['it', 'soft', 'tailoring']) {
+      const localList = cid === appData.selectedCourse
+        ? appData.questions
+        : (appData.courseBanks[cid] || []);
+      const remote = remoteBanks[cid];
+      const remoteLen = remote && Array.isArray(remote.questions) ? remote.questions.length : 0;
+      const localTs = Date.parse((appData.bankUpdatedAt && appData.bankUpdatedAt[cid]) || '') || 0;
+      const remoteTs = Date.parse((remote && remote.updatedAt) || '') || 0;
+
+      const itChanged = cid === 'it' && JSON.stringify(localList) !== JSON.stringify(DEFAULT_IT_QUESTIONS);
+      const shouldPushLocal =
+        (!remote && localList.length > 0 && (cid !== 'it' || localTs > 0 || itChanged)) ||
+        (remote && remoteLen === 0 && cid !== 'it' && localList.length > 0 && !remoteTs) ||
+        (localTs > 0 && localTs > remoteTs);
+
+      if (shouldPushLocal) {
+        const pushRes = await publishCourseBankToCloud(cid, true);
+        if (pushRes.synced) autoPublishedCount += 1;
+      } else if (remote) {
+        cloudBankSyncMap[cid] = true;
+      }
+    }
+
+    if (!res.portalSettings || (appData.settingsUpdatedAt && Date.parse(appData.settingsUpdatedAt) > (Date.parse(res.portalSettings.updatedAt || '') || 0))) {
+      await Supa.upsertPortalSettings(appData.settings, appData.settings);
+    }
+
+    const refreshed = await Supa.fetchCloudBanksAndSettings(appData.settings);
+    if (refreshed && refreshed.ok) {
+      ['it', 'soft', 'tailoring'].forEach((cid) => {
+        cloudBankSyncMap[cid] = Boolean(refreshed.banksByCourse && refreshed.banksByCourse[cid]);
+      });
+      const merged = Core.applyCloudSyncPayload(appData, refreshed);
+      if (merged.changed) {
+        appData = merged.state;
+        persistState();
+      }
+    }
+
+    syncRegistrationAndBrandingUI();
+    renderAdminCourseCards();
+    if (currentView === 'view-admin-dashboard') {
+      renderAdminOverview();
+      renderAdminQuestions();
+      populateAdminSettings();
+    }
+    if (autoPublishedCount > 0) {
+      showToast(`Published ${autoPublishedCount} local uploaded course bank${autoPublishedCount > 1 ? 's' : ''} live to Supabase!`, 'success');
+    }
+  }
+
+  async function handleCourseQuestionsImport(targetCourseId, file, inputEl) {
+    if (!file) return;
+    const safeCourse = Core.normalizeCourseId(targetCourseId);
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const parsed = Core.validateAndParseQuestionsImport(String(reader.result || ''));
+      if (!parsed.ok || parsed.validCount === 0) {
+        showToast(parsed.errors[0] || 'Invalid JSON question schema.', 'error');
+      } else {
+        if (appData.selectedCourse !== safeCourse) {
+          selectCourse(safeCourse);
+        }
+        appData.questions = parsed.questions;
+        appData.courseBanks[safeCourse] = parsed.questions;
+        appData.activeDate = Core.getLocalDateStr();
+        appData.bankUpdatedAt = appData.bankUpdatedAt || { it: '', soft: '', tailoring: '' };
+        appData.bankUpdatedAt[safeCourse] = new Date().toISOString();
+        appData.settings.questionsPerQuiz = 0; // Dynamic: reflect uploaded bank count automatically
+        appData.settingsUpdatedAt = new Date().toISOString();
+        persistState();
+        renderAdminCourseCards();
+        renderAdminQuestions();
+        syncRegistrationAndBrandingUI();
+
+        const [bankSyncRes] = await Promise.all([
+          publishCourseBankToCloud(safeCourse, true),
+          Supa ? Supa.upsertPortalSettings(appData.settings, appData.settings) : Promise.resolve({ synced: false }),
+        ]);
+
+        const warn = parsed.invalidCount > 0 ? ` (${parsed.invalidCount} invalid skipped)` : '';
+        const courseLabel = Core.COURSE_LABELS[safeCourse] || safeCourse;
+        if (bankSyncRes.synced) {
+          showToast(`Replaced ${courseLabel} with ${parsed.validCount} valid questions & synced live${warn}.`, 'success');
+        } else if (bankSyncRes.reason === 'session_expired') {
+          showToast(`Replaced ${courseLabel} locally (${parsed.validCount} Qs), but Admin session expired — re-login & click Sync All.`, 'warning');
+        } else {
+          showToast(`Replaced ${courseLabel} with ${parsed.validCount} valid questions${warn}.`, 'success');
+        }
+      }
+      if (inputEl) inputEl.value = '';
+    };
+    reader.readAsText(file);
+  }
+
   function populateAdminSettings() {
     const s = appData.settings;
     document.getElementById('set-center-name').value = s.centerName;
@@ -1265,8 +1525,11 @@
     document.getElementById('admin-course-selector').addEventListener('change', (e) => selectCourse(e.target.value));
 
     // Registration / Start Quiz Form
-    document.getElementById('student-register-form').addEventListener('submit', (e) => {
+    document.getElementById('student-register-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isInitialCloudSyncPending && initialCloudSyncPromise) {
+        await initialCloudSyncPromise;
+      }
       if (appData.studentSession && appData.studentSession.name && appData.studentSession.phone) {
         startQuiz(appData.studentSession);
         return;
@@ -1516,6 +1779,7 @@
           showToast('Signed in with Supabase Auth!', 'success');
           showView('view-admin-dashboard');
           switchAdminTab('overview');
+          syncCourseBanksAndPublishOnAdminLogin();
           syncAttemptsFromCloud(true);
         } catch (err) {
           showToast(err && err.message ? err.message : 'Supabase sign-in failed.', 'error');
@@ -1534,6 +1798,28 @@
     document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchAdminTab(btn.getAttribute('data-admin-tab')));
     });
+
+    const syncBanksBtn = document.getElementById('btn-sync-banks-cloud');
+    if (syncBanksBtn) {
+      syncBanksBtn.addEventListener('click', () => syncAllCourseBanksToCloud(false));
+    }
+
+    const courseCardsEl = document.getElementById('admin-course-cards');
+    if (courseCardsEl) {
+      courseCardsEl.addEventListener('click', (e) => {
+        const selectBtn = e.target.closest('[data-select-course]');
+        if (selectBtn) {
+          selectCourse(selectBtn.getAttribute('data-select-course'));
+        }
+      });
+      courseCardsEl.addEventListener('change', (e) => {
+        const fileInput = e.target.closest('input[data-course-import]');
+        if (!fileInput) return;
+        const cid = fileInput.getAttribute('data-course-import');
+        const file = fileInput.files && fileInput.files[0];
+        handleCourseQuestionsImport(cid, file, fileInput);
+      });
+    }
 
     // Questions CRUD & Import/Export
     document.getElementById('q-search-input').addEventListener('input', renderAdminQuestions);
@@ -1566,10 +1852,14 @@
         appData.activeDate = Core.getLocalDateStr();
         showToast('New question added.', 'success');
       }
+      appData.bankUpdatedAt = appData.bankUpdatedAt || { it: '', soft: '', tailoring: '' };
+      appData.bankUpdatedAt[appData.selectedCourse] = new Date().toISOString();
       persistState();
       closeQuestionModal();
+      renderAdminCourseCards();
       renderAdminQuestions();
       syncRegistrationAndBrandingUI();
+      publishCourseBankToCloud(appData.selectedCourse, true);
     });
 
     document.getElementById('admin-questions-list').addEventListener('click', (e) => {
@@ -1584,9 +1874,13 @@
         const qId = delBtn.getAttribute('data-delete-q');
         openConfirmModal('Delete Question?', 'Remove this question from the selected course bank?', 'Delete', true, () => {
           appData.questions = appData.questions.filter((item) => item.id !== qId);
+          appData.bankUpdatedAt = appData.bankUpdatedAt || { it: '', soft: '', tailoring: '' };
+          appData.bankUpdatedAt[appData.selectedCourse] = new Date().toISOString();
           persistState();
+          renderAdminCourseCards();
           renderAdminQuestions();
           syncRegistrationAndBrandingUI();
+          publishCourseBankToCloud(appData.selectedCourse, true);
           showToast('Question deleted.', 'info');
         });
       }
@@ -1601,34 +1895,20 @@
     document.getElementById('btn-clear-questions').addEventListener('click', () => {
       openConfirmModal('Clear Selected Course Bank?', 'All questions in this course bank will be removed. Student results and activity remain safe.', 'Clear All', true, () => {
         appData.questions = [];
+        appData.bankUpdatedAt = appData.bankUpdatedAt || { it: '', soft: '', tailoring: '' };
+        appData.bankUpdatedAt[appData.selectedCourse] = new Date().toISOString();
         persistState();
+        renderAdminCourseCards();
         renderAdminQuestions();
         syncRegistrationAndBrandingUI();
+        publishCourseBankToCloud(appData.selectedCourse, true);
         showToast('Course questions cleared.', 'info');
       });
     });
 
     document.getElementById('input-import-questions').addEventListener('change', (e) => {
       const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const parsed = Core.validateAndParseQuestionsImport(String(reader.result || ''));
-        if (!parsed.ok || parsed.validCount === 0) {
-          showToast(parsed.errors[0] || 'Invalid JSON question schema.', 'error');
-        } else {
-          appData.questions = parsed.questions;
-          appData.activeDate = Core.getLocalDateStr();
-          appData.settings.questionsPerQuiz = 0; // Dynamic: reflect uploaded bank count automatically
-          persistState();
-          renderAdminQuestions();
-          syncRegistrationAndBrandingUI();
-          const warn = parsed.invalidCount > 0 ? ` (${parsed.invalidCount} invalid skipped)` : '';
-          showToast(`Replaced bank with ${parsed.validCount} valid questions${warn}.`, 'success');
-        }
-        e.target.value = '';
-      };
-      reader.readAsText(file);
+      handleCourseQuestionsImport(appData.selectedCourse, file, e.target);
     });
 
     // Admin Results & Analytics Filters
@@ -1697,11 +1977,13 @@
         supabaseUrl: document.getElementById('set-supabase-url').value.trim(),
         supabaseAnonKey: document.getElementById('set-supabase-anon-key').value.trim(),
       });
+      appData.settingsUpdatedAt = new Date().toISOString();
 
       persistState();
       syncRegistrationAndBrandingUI();
       updateCloudBanner();
-      showToast('NovaQuiz settings saved.', 'success');
+      const res = Supa ? await Supa.upsertPortalSettings(appData.settings, appData.settings) : { synced: false };
+      showToast(res.synced ? 'NovaQuiz settings saved & synced live.' : 'NovaQuiz settings saved.', 'success');
     });
 
     document.getElementById('btn-reset-defaults').addEventListener('click', () => {
@@ -1711,9 +1993,13 @@
           appData.questions = appData.courseBanks.it;
         }
         appData.activeDate = Core.getLocalDateStr();
+        appData.bankUpdatedAt = appData.bankUpdatedAt || { it: '', soft: '', tailoring: '' };
+        appData.bankUpdatedAt.it = new Date().toISOString();
         persistState();
+        renderAdminCourseCards();
         renderAdminQuestions();
         syncRegistrationAndBrandingUI();
+        publishCourseBankToCloud('it', true);
         showToast('50 bilingual IT Skills questions restored!', 'success');
       });
     });
@@ -1740,6 +2026,10 @@
 
     bindEvents();
     selectCourse(appData.selectedCourse);
+    if (Supa && Supa.resolveConfig(appData.settings).configured) {
+      isInitialCloudSyncPending = true;
+      initialCloudSyncPromise = syncCourseBanksFromCloud();
+    }
     syncRegistrationAndBrandingUI();
 
     if (loadResult.migrated) {

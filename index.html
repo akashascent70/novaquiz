@@ -633,9 +633,16 @@
       <!-- TAB 2: QUESTIONS BANK -->
       <div id="admin-tab-questions" class="hidden space-y-4">
         <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <span id="daily-status-badge" class="text-sm font-semibold text-indigo-950">Active Date</span>
-          <span class="text-xs text-indigo-700 font-medium">Import JSON replaces only the selected course bank; student records remain preserved.</span>
+          <div class="space-y-0.5">
+            <span id="daily-status-badge" class="block text-sm font-semibold text-indigo-950">Active Date</span>
+            <span id="admin-banks-cloud-status" class="block text-xs text-indigo-700 font-medium">Uploaded JSON banks auto-sync live to Supabase for all student devices.</span>
+          </div>
+          <button id="btn-sync-banks-cloud" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs">
+            Sync All Banks to Cloud
+          </button>
         </div>
+
+        <div id="admin-course-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">

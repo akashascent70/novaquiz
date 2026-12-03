@@ -318,3 +318,60 @@ test('dynamic question count supports 100+ uploaded questions and upgrades v1 50
   assert.equal(Core.getEffectiveQuestionCount(state.settings, state.questions.length), 100);
 });
 
+test('import parser supports UTF-8 BOM and object-wrapped question arrays', () => {
+  const wrapped = '\uFEFF' + JSON.stringify({
+    questions: [
+      { topic: 'Soft Skills', prompt: 'Active listening means?', choices: ['A', 'B', 'C', 'D'], correctIndex: 1 },
+    ],
+  });
+  const parsed = Core.validateAndParseQuestionsImport(wrapped);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.validCount, 1);
+  assert.equal(parsed.questions[0].topic, 'Soft Skills');
+});
+
+test('applyCloudSyncPayload populates fresh student browser across all courses while protecting newer offline edits', () => {
+  const freshStudent = Core.createInitialState(IT_QUESTIONS, '2026-12-03');
+  freshStudent.settings.supabaseUrl = 'https://example.supabase.co';
+  freshStudent.settings.supabaseAnonKey = 'pub-key';
+  freshStudent.selectedCourse = 'soft';
+  freshStudent.questions = [];
+
+  const softQs = [
+    { id: 's1', topic: 'Communication', prompt: 'Q1?', choices: ['A', 'B', 'C', 'D'], correctIndex: 0 },
+    { id: 's2', topic: 'Teamwork', prompt: 'Q2?', choices: ['A', 'B', 'C', 'D'], correctIndex: 2 },
+  ];
+  const tailorQs = [
+    { id: 't1', topic: 'Stitching', prompt: 'T1?', choices: ['A', 'B', 'C', 'D'], correctIndex: 3 },
+  ];
+
+  const merged1 = Core.applyCloudSyncPayload(freshStudent, {
+    banksByCourse: {
+      soft: { questions: softQs, activeDate: '2026-12-03', updatedAt: '2026-12-03T10:00:00Z' },
+      tailoring: { questions: tailorQs, activeDate: '2026-12-03', updatedAt: '2026-12-03T10:00:00Z' },
+    },
+    portalSettings: {
+      settings: { timerMinutes: 45, passPercent: 50, questionsPerQuiz: 0, shuffleQuestions: false },
+      updatedAt: '2026-12-03T10:00:00Z',
+    },
+  });
+
+  assert.equal(merged1.changed, true);
+  assert.equal(merged1.state.courseBanks.soft.length, 2);
+  assert.equal(merged1.state.courseBanks.tailoring.length, 1);
+  assert.equal(merged1.state.questions.length, 2);
+  assert.equal(merged1.state.settings.timerMinutes, 45);
+  assert.equal(merged1.state.settings.supabaseUrl, 'https://example.supabase.co');
+  assert.equal(merged1.state.settings.supabaseAnonKey, 'pub-key');
+
+  // Protect newer local edit against stale remote payload
+  merged1.state.bankUpdatedAt.soft = '2026-12-03T12:00:00Z';
+  const merged2 = Core.applyCloudSyncPayload(merged1.state, {
+    banksByCourse: {
+      soft: { questions: [], activeDate: '2026-12-03', updatedAt: '2026-12-03T11:00:00Z' },
+    },
+  });
+  assert.equal(merged2.changed, false);
+  assert.equal(merged2.state.courseBanks.soft.length, 2);
+});
+

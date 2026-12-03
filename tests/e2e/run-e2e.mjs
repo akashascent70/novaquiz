@@ -63,10 +63,110 @@ function record(name) {
 const { server, baseUrl } = await startStaticServer();
 const browser = await launchBrowser();
 
+function createMockCloudStore() {
+  return {
+    courseBanks: {},
+    portalSettings: null,
+  };
+}
+
+async function attachMockSupabase(context, store = createMockCloudStore()) {
+  await context.route('https://*.supabase.co/**', async (route) => {
+    const req = route.request();
+    const url = req.url();
+    const method = req.method().toUpperCase();
+
+    if (url.includes('/auth/v1/token')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          access_token: 'e2e-mock-token',
+          refresh_token: 'e2e-mock-refresh',
+          expires_at: Math.floor(Date.now() / 1000) + 3600,
+          user: { id: 'e2e-admin-uid', email: 'admin@novaquiz.test' },
+        }),
+      });
+      return;
+    }
+    if (url.includes('/rest/v1/admin_users')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([{ user_id: 'e2e-admin-uid' }]),
+      });
+      return;
+    }
+    if (url.includes('/rest/v1/course_banks')) {
+      if (method === 'GET') {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(Object.values(store.courseBanks)),
+        });
+        return;
+      }
+      if (method === 'POST') {
+        const body = JSON.parse(req.postData() || '{}');
+        const row = Array.isArray(body) ? body[0] : body;
+        if (row && row.course_id) {
+          store.courseBanks[row.course_id] = {
+            course_id: row.course_id,
+            questions: row.questions || [],
+            active_date: row.active_date || '',
+            updated_at: row.updated_at || new Date().toISOString(),
+          };
+        }
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify([store.courseBanks[row.course_id]]),
+        });
+        return;
+      }
+    }
+    if (url.includes('/rest/v1/portal_settings')) {
+      if (method === 'GET') {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(store.portalSettings ? [store.portalSettings] : []),
+        });
+        return;
+      }
+      if (method === 'POST') {
+        const body = JSON.parse(req.postData() || '{}');
+        const row = Array.isArray(body) ? body[0] : body;
+        store.portalSettings = {
+          id: 'default',
+          settings: (row && row.settings) || {},
+          updated_at: (row && row.updated_at) || new Date().toISOString(),
+        };
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify([store.portalSettings]),
+        });
+        return;
+      }
+    }
+    if (url.includes('/rest/v1/quiz_attempts')) {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+      return;
+    }
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true, attempt: { id: 'e2e-stub-id' } }),
+    });
+  });
+}
+
 try {
   // ==================== TEST 1: INTERRUPTION, AUTO-RESUME, PAUSE CARD & BACK GUARD ====================
   {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await attachMockSupabase(context);
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (err) => errors.push(err.message));
@@ -126,41 +226,10 @@ try {
 
   // ==================== TEST 2: FULL SUBMISSION -> CERTIFICATE -> DAILY ACTIVITY -> LOGOUT -> ADMIN ====================
   {
+    const cloudStore = createMockCloudStore();
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+    await attachMockSupabase(context, cloudStore);
     const page = await context.newPage();
-    // Intercept Supabase requests during automated E2E so test runs remain isolated from production DB
-    await page.route('https://*.supabase.co/**', async (route) => {
-      const url = route.request().url();
-      if (url.includes('/auth/v1/token')) {
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: JSON.stringify({
-            access_token: 'e2e-mock-token',
-            expires_at: Math.floor(Date.now() / 1000) + 3600,
-            user: { id: 'e2e-admin-uid', email: 'admin@novaquiz.test' },
-          }),
-        });
-        return;
-      }
-      if (url.includes('/rest/v1/admin_users')) {
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: JSON.stringify([{ user_id: 'e2e-admin-uid' }]),
-        });
-        return;
-      }
-      if (url.includes('/rest/v1/quiz_attempts')) {
-        await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
-        return;
-      }
-      await route.fulfill({
-        status: 201,
-        contentType: 'application/json',
-        body: JSON.stringify({ ok: true, attempt: { id: 'e2e-stub-id' } }),
-      });
-    });
     const errors = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -251,6 +320,36 @@ try {
       buffer: Buffer.from(JSON.stringify(mock100), 'utf8'),
     });
     await page.waitForTimeout(200);
+
+    // Direct card upload for Sample Tailoring (25 questions) + verify cloud sync across fresh student device
+    const mockTailoring25 = Array.from({ length: 25 }, (_, i) => ({
+      topic: 'Tailoring Basics',
+      prompt: `Tailoring Q${i + 1}?`,
+      choices: ['A', 'B', 'C', 'D'],
+      correctIndex: i % 4,
+    }));
+    await page.setInputFiles('input[data-course-import="tailoring"]', {
+      name: 'tailoring_25.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(mockTailoring25), 'utf8'),
+    });
+    await page.waitForTimeout(250);
+    assert.equal(cloudStore.courseBanks.soft.questions.length, 100, 'Soft Skills bank must sync to Supabase store');
+    assert.equal(cloudStore.courseBanks.tailoring.questions.length, 25, 'Sample Tailoring bank must sync to Supabase store');
+
+    // Fresh student browser (empty localStorage) must automatically receive Soft Skills & Tailoring from cloud
+    const freshStudentCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await attachMockSupabase(freshStudentCtx, cloudStore);
+    const freshStudentPage = await freshStudentCtx.newPage();
+    await freshStudentPage.goto(`${baseUrl}/?course=soft#start`, { waitUntil: 'networkidle' });
+    assert.equal(await freshStudentPage.textContent('#info-q-count'), '100', 'Fresh student device must see 100 Soft Skills questions');
+    assert.equal(await freshStudentPage.isVisible('#empty-quiz-notice'), false, 'Empty course warning must stay hidden after cloud sync');
+    await freshStudentPage.selectOption('#reg-course', 'tailoring');
+    assert.equal(await freshStudentPage.textContent('#info-q-count'), '25', 'Fresh student device must see 25 Sample Tailoring questions');
+    assert.equal(await freshStudentPage.isVisible('#empty-quiz-notice'), false, 'Tailoring empty notice must stay hidden after cloud sync');
+    await freshStudentCtx.close();
+
+    // Verify dynamic 100-question quiz on same browser
     await page.click('#admin-logout-btn');
     await page.waitForSelector('#view-student-register:not(.hidden)');
     await page.selectOption('#reg-course', 'soft');
@@ -282,12 +381,13 @@ try {
 
     assert.equal(errors.length, 0, `Console/page errors found: ${errors.join('; ')}`);
     await context.close();
-    record('Full Student Flow, Certificate, Daily Activity, Logout, Admin Analytics & NovaQuiz Exports verified');
+    record('Full Student Flow, Certificate, Daily Activity, Logout, Admin Cloud Sync & Exports verified');
   }
 
   // ==================== TEST 3: LEGACY LOCALSTORAGE MIGRATION IN BROWSER ====================
   {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await attachMockSupabase(context);
     const page = await context.newPage();
     await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => {
@@ -327,6 +427,7 @@ try {
 
     for (const vp of viewports) {
       const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      await attachMockSupabase(context);
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', (err) => errors.push(err.message));
@@ -345,7 +446,7 @@ try {
 
       assert.equal(errors.length, 0, `${vp.name} errors: ${errors.join('; ')}`);
       await context.close();
-      record(`Responsive & Zero Console Error check passed on all 7 pages at ${vp.name} (${vp.width}x${vp.height})`);
+      record(`Responsive & Zero Console Error check passed on all ${routes.length} routes at ${vp.name} (${vp.width}x${vp.height})`);
     }
 
     // Verify unknown path returns HTTP 404 with custom NovaQuiz 404 content

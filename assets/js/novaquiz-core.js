@@ -100,7 +100,7 @@
     let parsed = input;
     if (typeof input === 'string') {
       try {
-        parsed = JSON.parse(input);
+        parsed = JSON.parse(input.replace(/^\uFEFF/, ''));
       } catch (err) {
         return {
           ok: false,
@@ -111,6 +111,12 @@
           errors: ['File is not valid JSON.'],
         };
       }
+    }
+
+    if (parsed && !Array.isArray(parsed) && typeof parsed === 'object') {
+      if (Array.isArray(parsed.questions)) parsed = parsed.questions;
+      else if (Array.isArray(parsed.items)) parsed = parsed.items;
+      else if (Array.isArray(parsed.data)) parsed = parsed.data;
     }
 
     if (!Array.isArray(parsed)) {
@@ -257,6 +263,12 @@
         soft: [],
         tailoring: [],
       },
+      bankUpdatedAt: {
+        it: '',
+        soft: '',
+        tailoring: '',
+      },
+      settingsUpdatedAt: '',
       questions: clone(itBank),
       attempts: [],
       studentSession: null,
@@ -326,6 +338,8 @@
       selectedCourse,
       activeDate: String(parsed.activeDate || todayStr || getLocalDateStr()),
       courseBanks,
+      bankUpdatedAt: { it: '', soft: '', tailoring: '' },
+      settingsUpdatedAt: '',
       questions: courseBanks[selectedCourse] || [],
       attempts,
       studentSession: null,
@@ -343,6 +357,12 @@
       it: Array.isArray(rawBanks.it) ? sanitizeCourseBank(rawBanks.it) : clone(defaultItQuestions || []),
       soft: Array.isArray(rawBanks.soft) ? sanitizeCourseBank(rawBanks.soft) : [],
       tailoring: Array.isArray(rawBanks.tailoring) ? sanitizeCourseBank(rawBanks.tailoring) : [],
+    };
+    const rawUpdated = rawState.bankUpdatedAt && typeof rawState.bankUpdatedAt === 'object' ? rawState.bankUpdatedAt : {};
+    const bankUpdatedAt = {
+      it: String(rawUpdated.it || ''),
+      soft: String(rawUpdated.soft || ''),
+      tailoring: String(rawUpdated.tailoring || ''),
     };
     const selectedCourse = normalizeCourseId(rawState.selectedCourse);
 
@@ -381,6 +401,8 @@
       selectedCourse,
       activeDate: String(rawState.activeDate || todayStr || getLocalDateStr()),
       courseBanks,
+      bankUpdatedAt,
+      settingsUpdatedAt: String(rawState.settingsUpdatedAt || ''),
       questions: courseBanks[selectedCourse] || [],
       attempts: Array.isArray(rawState.attempts)
         ? rawState.attempts.map((a, idx) => normalizeAttempt(a, idx)).filter(Boolean)
@@ -410,10 +432,91 @@
       ...state,
       activeDate: today,
       courseBanks: { it: [], soft: [], tailoring: [] },
+      bankUpdatedAt: { it: '', soft: '', tailoring: '' },
       questions: [],
       activeQuiz: null,
     };
     return { state: nextState, didReset: true };
+  }
+
+  function applyCloudSyncPayload(state, cloudPayload) {
+    if (!state || typeof state !== 'object' || !cloudPayload || typeof cloudPayload !== 'object') {
+      return { state, changed: false };
+    }
+
+    const nextCourseBanks = {
+      it: Array.isArray(state.courseBanks && state.courseBanks.it) ? [...state.courseBanks.it] : [],
+      soft: Array.isArray(state.courseBanks && state.courseBanks.soft) ? [...state.courseBanks.soft] : [],
+      tailoring: Array.isArray(state.courseBanks && state.courseBanks.tailoring) ? [...state.courseBanks.tailoring] : [],
+    };
+    const nextBankUpdatedAt = {
+      it: String((state.bankUpdatedAt && state.bankUpdatedAt.it) || ''),
+      soft: String((state.bankUpdatedAt && state.bankUpdatedAt.soft) || ''),
+      tailoring: String((state.bankUpdatedAt && state.bankUpdatedAt.tailoring) || ''),
+    };
+
+    let changed = false;
+    let nextActiveDate = state.activeDate;
+    const remoteBanks = cloudPayload.banksByCourse && typeof cloudPayload.banksByCourse === 'object'
+      ? cloudPayload.banksByCourse
+      : {};
+
+    ['it', 'soft', 'tailoring'].forEach((cid) => {
+      const remote = remoteBanks[cid];
+      if (!remote || !Array.isArray(remote.questions)) return;
+      const remoteTs = Date.parse(remote.updatedAt || '') || 0;
+      const localTs = Date.parse(nextBankUpdatedAt[cid] || '') || 0;
+      if (!localTs || remoteTs >= localTs) {
+        nextCourseBanks[cid] = sanitizeCourseBank(remote.questions);
+        if (remote.updatedAt) nextBankUpdatedAt[cid] = String(remote.updatedAt);
+        if (remote.activeDate) nextActiveDate = String(remote.activeDate);
+        changed = true;
+      }
+    });
+
+    let nextSettings = state.settings;
+    let nextSettingsUpdatedAt = String(state.settingsUpdatedAt || '');
+    const remoteSet = cloudPayload.portalSettings && typeof cloudPayload.portalSettings === 'object'
+      ? cloudPayload.portalSettings
+      : null;
+
+    if (remoteSet && remoteSet.settings && typeof remoteSet.settings === 'object') {
+      const remoteSetTs = Date.parse(remoteSet.updatedAt || '') || 0;
+      const localSetTs = Date.parse(nextSettingsUpdatedAt || '') || 0;
+      if (!localSetTs || remoteSetTs >= localSetTs) {
+        const src = remoteSet.settings;
+        nextSettings = sanitizeSettings({
+          ...state.settings,
+          centerName: src.centerName ?? state.settings.centerName,
+          subtitle: src.subtitle ?? state.settings.subtitle,
+          timerMinutes: src.timerMinutes ?? state.settings.timerMinutes,
+          passPercent: src.passPercent ?? state.settings.passPercent,
+          questionsPerQuiz: src.questionsPerQuiz ?? state.settings.questionsPerQuiz,
+          shuffleQuestions: src.shuffleQuestions ?? state.settings.shuffleQuestions,
+          autoResetNextDay: src.autoResetNextDay ?? state.settings.autoResetNextDay,
+          supabaseUrl: state.settings.supabaseUrl,
+          supabaseAnonKey: state.settings.supabaseAnonKey,
+        });
+        if (remoteSet.updatedAt) nextSettingsUpdatedAt = String(remoteSet.updatedAt);
+        changed = true;
+      }
+    }
+
+    if (!changed) {
+      return { state, changed: false };
+    }
+
+    const selectedCourse = normalizeCourseId(state.selectedCourse);
+    const nextState = {
+      ...state,
+      settings: nextSettings,
+      activeDate: nextActiveDate,
+      courseBanks: nextCourseBanks,
+      bankUpdatedAt: nextBankUpdatedAt,
+      settingsUpdatedAt: nextSettingsUpdatedAt,
+      questions: nextCourseBanks[selectedCourse] || [],
+    };
+    return { state: nextState, changed: true };
   }
 
   function loadOrMigrateState(storage, defaultItQuestions, todayStr) {
@@ -917,6 +1020,7 @@
     normalizeState,
     applyNextDayAutoReset,
     loadOrMigrateState,
+    applyCloudSyncPayload,
     shuffleArray,
     createActiveQuizState,
     restoreActiveQuizState,

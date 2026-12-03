@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Frequently Asked Questions (FAQ) | NovaQuiz</title>
+  <meta name="description" content="Answers to common questions about NovaQuiz: registration, mobile interruption auto-resume, daily streak tracking, bilingual Hindi &amp; English tests, printable PDF certificates, and Admin JSON uploads." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://akashascent70.github.io/rmbjs-quiz/faq/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="../site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NovaQuiz" />
+  <meta property="og:title" content="Frequently Asked Questions | NovaQuiz" />
+  <meta property="og:description" content="Everything students and instructors need to know about NovaQuiz practice tests, session persistence, streaks, and certificates." />
+  <meta property="og:url" content="https://akashascent70.github.io/rmbjs-quiz/faq/" />
+  <meta property="og:image" content="https://akashascent70.github.io/rmbjs-quiz/assets/img/og-novaquiz.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="NovaQuiz FAQ" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NovaQuiz FAQ" />
+  <meta name="twitter:description" content="Answers on NovaQuiz sessions, auto-resume, daily streaks, and certificates." />
+  <meta name="twitter:image" content="https://akashascent70.github.io/rmbjs-quiz/assets/img/og-novaquiz.png" />
+
+  <link rel="stylesheet" href="../assets/css/novaquiz.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "url": "https://akashascent70.github.io/rmbjs-quiz/faq/",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will I lose my quiz progress if I get a phone call or refresh the browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. NovaQuiz automatically saves your course, question order, current index, selected answers, marked-for-review flags, and remaining timer locally on every action and timer tick, restoring your quiz automatically when you return."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to register again every time I open NovaQuiz?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Once you sign in with your name and 10-digit mobile number, your student session stays active across page reloads until you explicitly click Logout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I click Logout?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clicking Logout signs out your active session (asking for confirmation if a quiz is in progress) while keeping all your previously submitted quiz attempts and daily streak records safely stored."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Daily Activity Streak counter work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each day you complete at least one quiz under your registered 10-digit mobile number counts toward your consecutive Daily Streak in the My Daily Activity dashboard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can instructors upload Soft Skills or Sample Tailoring questions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instructors can sign in to the Admin Panel, open Questions Bank, select IT Skills, Soft Skills, or Sample Tailoring, and click Import JSON (Replace) with a JSON array of questions."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "NovaQuiz Home",
+            "item": "https://akashascent70.github.io/rmbjs-quiz/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "FAQ",
+            "item": "https://akashascent70.github.io/rmbjs-quiz/faq/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script defer src="../assets/js/novaquiz-nav.js"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="../" class="flex items-center gap-2 shrink-0">
+        <img src="../assets/img/novaquiz-logo.svg" alt="NovaQuiz" width="165" height="36" class="h-9 w-auto" />
+      </a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-2">
+        <a href="../" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Home &amp; Quiz</a>
+        <a href="../it-skills-quiz/" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">IT Skills</a>
+        <a href="../soft-skills-quiz/" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Soft Skills</a>
+        <a href="../sample-tailoring-quiz/" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Tailoring</a>
+        <a href="../study-guide/" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Study Guide</a>
+        <a href="../faq/" class="px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700">FAQ</a>
+      </nav>
+      <button id="nq-mobile-menu-btn" type="button" aria-expanded="false" aria-controls="nq-mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700">☰</button>
+    </div>
+    <div id="nq-mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 flex flex-wrap gap-2 text-xs font-semibold">
+      <a href="../" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800">Home</a>
+      <a href="../it-skills-quiz/" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800">IT Skills</a>
+      <a href="../soft-skills-quiz/" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800">Soft Skills</a>
+      <a href="../sample-tailoring-quiz/" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800">Tailoring</a>
+      <a href="../study-guide/" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800">Study Guide</a>
+      <a href="../faq/" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700">FAQ</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex items-center gap-2">
+      <a href="../" class="hover:text-indigo-600">NovaQuiz Home</a>
+      <span>/</span>
+      <span class="font-semibold text-slate-800">FAQ</span>
+    </nav>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">NovaQuiz Frequently Asked Questions</h1>
+      <p class="text-sm text-slate-600 mb-6">Clear answers on registration, auto-resume protection, daily streaks, certificates, and instructor tools.</p>
+
+      <div class="divide-y divide-slate-200">
+        <div class="py-4">
+          <button type="button" data-faq-toggle="faq-q1" aria-expanded="true" class="w-full text-left flex items-center justify-between gap-2 font-bold text-slate-900">
+            <span>Will I lose my quiz progress if I get a phone call or refresh the browser?</span>
+            <span data-faq-chevron class="text-slate-400">▾</span>
+          </button>
+          <p id="faq-q1" class="mt-2 text-sm text-slate-600 leading-relaxed">No. NovaQuiz automatically saves your course, question order, current question index, selected answers, marked-for-review flags, and remaining timer locally on every click and timer tick. Returning restores your exact question and timer without re-registering.</p>
+        </div>
+
+        <div class="py-4">
+          <button type="button" data-faq-toggle="faq-q2" aria-expanded="true" class="w-full text-left flex items-center justify-between gap-2 font-bold text-slate-900">
+            <span>Do I have to register again every time I open NovaQuiz?</span>
+            <span data-faq-chevron class="text-slate-400">▾</span>
+          </button>
+          <p id="faq-q2" class="mt-2 text-sm text-slate-600 leading-relaxed">No. Once signed in with your name and 10-digit mobile number, your student session stays signed in across browser reloads and app switches until you click Logout.</p>
+        </div>
+
+        <div class="py-4">
+          <button type="button" data-faq-toggle="faq-q3" aria-expanded="true" class="w-full text-left flex items-center justify-between gap-2 font-bold text-slate-900">
+            <span>What happens when I click Logout?</span>
+            <span data-faq-chevron class="text-slate-400">▾</span>
+          </button>
+          <p id="faq-q3" class="mt-2 text-sm text-slate-600 leading-relaxed">Clicking Logout clears only your active sign-in session (prompting for confirmation if a quiz is currently running) while keeping your submitted attempt history, certificates, and daily activity safe.</p>
+        </div>
+
+        <div class="py-4">
+          <button type="button" data-faq-toggle="faq-q4" aria-expanded="true" class="w-full text-left flex items-center justify-between gap-2 font-bold text-slate-900">
+            <span>How does the Daily Activity Streak counter work?</span>
+            <span data-faq-chevron class="text-slate-400">▾</span>
+          </button>
+          <p id="faq-q4" class="mt-2 text-sm text-slate-600 leading-relaxed">Every calendar day on which you complete at least one quiz under your registered 10-digit mobile number increments your consecutive Daily Streak in the My Daily Activity dashboard.</p>
+        </div>
+
+        <div class="py-4">
+          <button type="button" data-faq-toggle="faq-q5" aria-expanded="true" class="w-full text-left flex items-center justify-between gap-2 font-bold text-slate-900">
+            <span>How can instructors upload Soft Skills or Sample Tailoring questions?</span>
+            <span data-faq-chevron class="text-slate-400">▾</span>
+          </button>
+          <p id="faq-q5" class="mt-2 text-sm text-slate-600 leading-relaxed">Open the Admin Panel, switch to Questions Bank, select the target course (IT Skills, Soft Skills, or Sample Tailoring), and click Import JSON (Replace) with an array of objects containing <code>prompt</code>, <code>choices</code> (4 strings), and <code>correctIndex</code> (0–3).</p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-6 border-t border-slate-100 flex flex-wrap gap-3">
+        <a href="../" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Go to Quiz Portal →</a>
+        <a href="../study-guide/" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold">Read Study Guide</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+      <span>NovaQuiz — Powered by RMBJS Computer Training Center</span>
+      <nav aria-label="Footer navigation" class="flex flex-wrap gap-4">
+        <a href="../" class="hover:text-indigo-600">Home</a>
+        <a href="../it-skills-quiz/" class="hover:text-indigo-600">IT Skills</a>
+        <a href="../soft-skills-quiz/" class="hover:text-indigo-600">Soft Skills</a>
+        <a href="../sample-tailoring-quiz/" class="hover:text-indigo-600">Sample Tailoring</a>
+        <a href="../study-guide/" class="hover:text-indigo-600">Study Guide</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

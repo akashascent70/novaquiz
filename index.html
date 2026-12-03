@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RMBJS Computer Training Center — Free Basic Computer Quiz</title>
-  <meta name="description" content="RMBJS Computer Training Center ka 100% Free Daily Basic Computer Online Quiz (Hindi &amp; English). 50 MCQ questions, 30-minute timer, instant result aur printable score card." />
-  <meta name="keywords" content="RMBJS, RMBJS Computer Quiz, RMBJS Computer Training Center, Free Basic Computer Quiz, Basic Computer Online Test Hindi English, CCC Practice Test Free, Computer MCQ Test" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>RMBJS Skill Assessment | IT Skills, Soft Skills & Sample Tailoring</title>
+  <meta name="description" content="RMBJS Computer Training Center: IT Skills assessments, Soft Skills and Sample Tailoring training assessments for enrolled learners. Hindi and English learning support." />
+  <meta name="keywords" content="RMBJS, skill assessment, IT skills quiz, soft skills assessment, sample tailoring training, computer training center" />
   <meta name="author" content="RMBJS Computer Training Center" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://akashascent70.github.io/rmbjs-quiz/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RMBJS Computer Quiz" />
-  <meta property="og:title" content="RMBJS Computer Training Center — Free Basic Computer Quiz" />
+  <meta property="og:title" content="RMBJS Skill Assessment — Training & Learning" />
   <meta property="og:description" content="RMBJS Computer Training Center ke students ke liye Free Basic Computer Online Quiz aur instant score card." />
   <meta property="og:url" content="https://akashascent70.github.io/rmbjs-quiz/" />
   <meta name="twitter:card" content="summary" />
@@ -25,7 +26,7 @@
         "@type": "EducationalOrganization",
         "name": "RMBJS Computer Training Center",
         "url": "https://akashascent70.github.io/rmbjs-quiz/",
-        "description": "Free Basic Computer Training Center offering daily 50-question bilingual (Hindi & English) computer quizzes for students."
+        "description": "Training and skill development assessments in IT Skills, Soft Skills and Sample Tailoring."
       },
       {
         "@type": "WebSite",
@@ -35,8 +36,8 @@
       },
       {
         "@type": "Quiz",
-        "name": "RMBJS Daily Basic Computer Quiz (Hindi & English)",
-        "about": "Basic Computer Fundamentals, Hardware, Software, MS Office, Keyboard Shortcuts, Internet and Email",
+        "name": "RMBJS IT Skills Assessment (Hindi & English)",
+        "about": "Computer Fundamentals, Hardware, Software, MS Office, Keyboard Shortcuts, Internet and Email",
         "educationalLevel": "Beginner",
         "isAccessibleForFree": true,
         "inLanguage": ["en", "hi"]
@@ -92,7 +93,7 @@
         </div>
         <div class="min-w-0">
           <div id="header-center-name" class="font-bold text-slate-900 text-sm sm:text-base leading-tight truncate">RMBJS Computer Training Center</div>
-          <div class="text-xs text-indigo-600 font-medium truncate">Basic Computer Online Test</div>
+          <div class="text-xs text-indigo-600 font-medium truncate">Training • Learning • Assessment</div>
         </div>
       </button>
 
@@ -129,13 +130,13 @@
                 RMBJS Computer Training Center
               </h1>
               <p id="hero-center-subtitle" class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-6">
-                Free Basic Computer Education &amp; Skill Development — apna Naam aur Mobile Number daalein aur apna test shuru karein.
+                Sample Tailoring, Soft Skills aur IT Skills mein apni learning assess karein. Course select karke apna test shuru karein.
               </p>
 
               <div class="grid grid-cols-3 gap-2.5 pt-4 border-t border-white/20">
                 <div class="bg-white/10 rounded-xl p-3 text-center">
                   <div id="info-q-count" class="text-lg sm:text-xl font-bold">50</div>
-                  <div class="text-[11px] text-indigo-100">Daily Qs</div>
+                  <div class="text-[11px] text-indigo-100">Questions</div>
                 </div>
                 <div class="bg-white/10 rounded-xl p-3 text-center">
                   <div id="info-time-limit" class="text-lg sm:text-xl font-bold">30 min</div>
@@ -189,11 +190,20 @@
               <i data-lucide="clock-alert" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
               <div>
                 <div class="font-bold">Aaj ka Daily Quiz abhi upload nahi hua hai</div>
-                <p class="text-xs text-amber-800 mt-0.5">Pichhle din ke questions automatically clear ho gaye hain. Kripya thodi der baad check karein jab Admin naye questions upload kar dein.</p>
+                <p class="text-xs text-amber-800 mt-0.5">Is course ka question bank abhi upload nahi hua hai. Admin se is course ke questions upload karne ko kahein.</p>
               </div>
             </div>
 
             <form id="student-register-form" class="space-y-5">
+              <div>
+                <label for="reg-course" class="block text-sm font-semibold text-slate-700 mb-1.5">Training Course (कोर्स चुनें) <span class="text-rose-500">*</span></label>
+                <select id="reg-course" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="it">IT Skills / Computer Skills</option>
+                  <option value="soft">Soft Skills</option>
+                  <option value="tailoring">Sample Tailoring</option>
+                </select>
+                <p id="course-bank-status" class="text-xs text-slate-500 mt-1.5">IT Skills question bank selected.</p>
+              </div>
               <div>
                 <label for="reg-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
                   Student Name (छात्र का नाम) <span class="text-rose-500">*</span>
@@ -210,7 +220,7 @@
               </div>
 
               <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 flex items-center justify-between text-xs sm:text-sm text-indigo-900">
-                <span class="font-medium">Today's Basic Computer Quiz</span>
+                <span class="font-medium">Selected Course Assessment</span>
                 <span id="reg-quiz-summary" class="font-bold text-indigo-700">50 Questions • 30 Mins</span>
               </div>
 
@@ -352,7 +362,7 @@
 
         <form id="admin-login-form" class="space-y-4">
           <div>
-            <label for="admin-pin-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Admin PIN / Password</label>
+            <label for="admin-pin-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Admin PIN / Password (local-only; not secure)</label>
             <input id="admin-pin-input" type="password" required placeholder="Enter Admin PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
@@ -442,6 +452,10 @@
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+            <label for="admin-course-selector" class="text-xs font-semibold text-slate-600">Course Bank</label>
+            <select id="admin-course-selector" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="it">IT Skills</option><option value="soft">Soft Skills</option><option value="tailoring">Sample Tailoring</option>
+            </select>
             <input id="q-search-input" type="text" placeholder="Search questions..." class="flex-1 min-w-[160px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             <select id="q-filter-topic" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="All">All Topics</option>
@@ -477,7 +491,7 @@
           <div class="flex items-start gap-2.5">
             <i data-lucide="cloud-off" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
             <div id="cloud-sync-banner-text">
-              <strong>Local Mode Active:</strong> Abhi sirf isi device ke results dikhenge. Sabhi students ke phones/PCs ka data live dekhne ke liye <strong>Settings → Cloud Sync URL</strong> mein apna free Google Sheets Web App URL paste karein.
+              <strong>Secure cloud backend not connected:</strong> Results are currently stored only in this browser. Public Google Sheets sync is disabled until authenticated backend setup is complete.
             </div>
           </div>
         </div>
@@ -512,6 +526,7 @@
               <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase">
                 <th class="py-3 px-4">Student Name</th>
                 <th class="py-3 px-4">Mobile Number</th>
+                <th class="py-3 px-4">Course</th>
                 <th class="py-3 px-4">Score</th>
                 <th class="py-3 px-4">Status</th>
                 <th class="py-3 px-4">Date &amp; Time</th>
@@ -552,7 +567,7 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
               <div>
-                <label for="set-admin-pin" class="block text-sm font-semibold text-slate-700 mb-1">Admin PIN / Password</label>
+                <label for="set-admin-pin" class="block text-sm font-semibold text-slate-700 mb-1">Admin PIN / Password (local-only; not secure)</label>
                 <input id="set-admin-pin" type="text" required minlength="4" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div class="space-y-2 pt-4">
@@ -569,7 +584,7 @@
             <div>
               <label for="set-cloud-url" class="block text-sm font-semibold text-slate-700 mb-1">Google Sheets Cloud Sync URL (Free Multi-Device Database)</label>
               <input id="set-cloud-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <p class="text-xs text-slate-500 mt-1">Is URL ko code mein <code>DEFAULT_CLOUD_SYNC_URL</code> mein bhi paste kar dein taaki har student ke phone ka result seedha aapke Admin Panel aur Google Sheet mein aaye.</p>
+              <p class="text-xs text-slate-500 mt-1">Public Google Apps Script URL student data ke liye secure nahi hai. Secure cloud sync ko enable karne se pehle authenticated backend configure karna zaroori hai.</p>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
               <button id="btn-reset-defaults" type="button" class="text-xs sm:text-sm font-semibold text-indigo-600 hover:underline">
@@ -742,16 +757,16 @@
 
       const STORAGE_KEY = 'rmbjs_quiz_github_v3';
       // FREE CLOUD DATABASE: Paste your Google Apps Script Web App URL below so ALL students' results sync live to Admin Panel & Google Sheets!
-      const DEFAULT_CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbxc0bxggdNLzruS9swF0QBvGNY8gtMYzKtoscJKRxVdSg9sE7nHBhGEXikgMaOzoEU/exec';
+      const DEFAULT_CLOUD_SYNC_URL = ''; // Disabled: legacy public Apps Script endpoint is not safe for student data.
       const DEFAULT_QUESTIONS = [{"id": "q1", "topic": "Computer Fundamentals", "prompt": "What is the full form of CPU? / CPU का पूरा नाम क्या होता है?", "choices": ["Central Processing Unit (सेंट्रल प्रोसेसिंग यूनिट)", "Computer Personal Unit (कंप्यूटर पर्सनल यूनिट)", "Central Program Utility (सेंट्रल प्रोग्राम यूटिलिटी)", "Control Processing Unit (कंट्रोल प्रोसेसिंग यूनिट)"], "correctIndex": 0}, {"id": "q2", "topic": "Computer Fundamentals", "prompt": "Which of the following is an Input Device? / इनमें से कौन-सा एक इनपुट डिवाइस (Input Device) है?", "choices": ["Monitor (मॉनिटर)", "Printer (प्रिंटर)", "Keyboard (कीबोर्ड)", "Speaker (स्पीकर)"], "correctIndex": 2}, {"id": "q3", "topic": "Hardware & Software", "prompt": "What is the full form of RAM? / RAM का पूरा नाम क्या है?", "choices": ["Read Access Memory (रीड एक्सेस मेमोरी)", "Random Access Memory (रैंडम एक्सेस मेमोरी)", "Run All Memory (रन ऑल मेमोरी)", "Rapid Action Memory (रैपिड एक्शन मेमोरी)"], "correctIndex": 1}, {"id": "q4", "topic": "Computer Fundamentals", "prompt": "How many Bytes are there in 1 Kilobyte (1 KB)? / 1 किलोबाइट (1 KB) में कितने बाइट्स होते हैं?", "choices": ["100 Bytes", "512 Bytes", "1000 Bytes", "1024 Bytes"], "correctIndex": 3}, {"id": "q5", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Copy selected text or files? / टेक्स्ट या फाइल को कॉपी (Copy) करने की शॉर्टकट की क्या है?", "choices": ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"], "correctIndex": 2}, {"id": "q6", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Undo the last action? / आखिरी काम को वापस (Undo) करने की शॉर्टकट की क्या है?", "choices": ["Ctrl + Z", "Ctrl + Y", "Ctrl + S", "Ctrl + P"], "correctIndex": 0}, {"id": "q7", "topic": "MS Office", "prompt": "What is the default file extension of an MS Word document? / MS Word फाइल का डिफ़ॉल्ट एक्सटेंशन क्या होता है?", "choices": [".xlsx", ".pptx", ".docx", ".pdf"], "correctIndex": 2}, {"id": "q8", "topic": "MS Office", "prompt": "Every formula in MS Excel starts with which symbol? / MS Excel में हर फॉर्मूला किस चिह्न (Symbol) से शुरू होता है?", "choices": ["+", "=", "#", "@"], "correctIndex": 1}, {"id": "q9", "topic": "MS Office", "prompt": "Which software is used to create slide presentations? / प्रेजेंटेशन (Slides) बनाने के लिए कौन-सा सॉफ्टवेयर उपयोग होता है?", "choices": ["MS Word (एमएस वर्ड)", "MS Excel (एमएस एक्सेल)", "MS PowerPoint (एमएस पावरपॉइंट)", "MS Paint (एमएस पेंट)"], "correctIndex": 2}, {"id": "q10", "topic": "Internet & Email", "prompt": "What is the full form of WWW? / WWW का पूरा नाम क्या होता है?", "choices": ["World Wide Web (वर्ल्ड वाइड वेब)", "World Web Window (वर्ल्ड वेब विंडो)", "Wide World Web (वाइड वर्ल्ड वेब)", "Web World Wide (वेब वर्ल्ड वाइड)"], "correctIndex": 0}, {"id": "q11", "topic": "Internet & Email", "prompt": "Which symbol is mandatory in every email address? / हर ईमेल एड्रेस में कौन-सा चिह्न होना ज़रूरी है?", "choices": ["#", "$", "@", "&"], "correctIndex": 2}, {"id": "q12", "topic": "Hardware & Software", "prompt": "Which of the following is an Operating System (OS)? / इनमें से कौन-सा एक ऑपरेटिंग सिस्टम (OS) है?", "choices": ["Google Chrome (गूगल क्रोम)", "Microsoft Windows (माइक्रोसॉफ्ट विंडोज)", "MS Word (एमएस वर्ड)", "Photoshop (फोटोशॉप)"], "correctIndex": 1}, {"id": "q13", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Select All text or items? / सभी टेक्स्ट या फाइलों को एक साथ चुनने (Select All) की शॉर्टकट की क्या है?", "choices": ["Ctrl + A", "Ctrl + S", "Ctrl + D", "Ctrl + F"], "correctIndex": 0}, {"id": "q14", "topic": "Computer Fundamentals", "prompt": "Who is known as the Father of Computer? / कंप्यूटर का जनक (Father of Computer) किसे कहा जाता है?", "choices": ["Bill Gates (बिल गेट्स)", "Charles Babbage (चार्ल्स बैबेज)", "Steve Jobs (स्टीव जॉब्स)", "Alan Turing (एलन ट्यूरिंग)"], "correctIndex": 1}, {"id": "q15", "topic": "Hardware & Software", "prompt": "Where do deleted files go first in Windows? / विंडोज में डिलीट की गई फाइलें सबसे पहले कहाँ जाती हैं?", "choices": ["My Documents (माय डॉक्यूमेंट्स)", "Control Panel (कंट्रोल पैनल)", "Recycle Bin (रीसाइकल बिन)", "Downloads (डाउनलोड्स)"], "correctIndex": 2}, {"id": "q16", "topic": "Hardware & Software", "prompt": "What is the full form of ROM? / ROM का पूरा नाम क्या होता है?", "choices": ["Read Only Memory (रीड ओनली मेमोरी)", "Random Only Memory (रैंडम ओनली मेमोरी)", "Run On Memory (रन ऑन मेमोरी)", "Read Output Memory (रीड आउटपुट मेमोरी)"], "correctIndex": 0}, {"id": "q17", "topic": "Computer Fundamentals", "prompt": "Which of the following is an Output Device? / इनमें से कौन-सा एक आउटपुट डिवाइस (Output Device) है?", "choices": ["Scanner (स्कैनर)", "Printer (प्रिंटर)", "Microphone (माइक्रोफोन)", "Joystick (जॉयस्टिक)"], "correctIndex": 1}, {"id": "q18", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Paste copied text? / कॉपी किए गए टेक्स्ट को पेस्ट (Paste) करने की शॉर्टकट की क्या है?", "choices": ["Ctrl + C", "Ctrl + V", "Ctrl + P", "Ctrl + X"], "correctIndex": 1}, {"id": "q19", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Cut selected text or files? / टेक्स्ट या फाइल को कट (Cut) करने की शॉर्टकट की क्या है?", "choices": ["Ctrl + C", "Ctrl + V", "Ctrl + K", "Ctrl + X"], "correctIndex": 3}, {"id": "q20", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Save a file? / फाइल को सेव (Save) करने के लिए कौन-सी शॉर्टकट की उपयोग होती है?", "choices": ["Ctrl + S", "Ctrl + A", "Ctrl + W", "Ctrl + N"], "correctIndex": 0}, {"id": "q21", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Print a document? / डॉक्यूमेंट को प्रिंट (Print) करने की शॉर्टकट की क्या है?", "choices": ["Ctrl + R", "Ctrl + T", "Ctrl + P", "Ctrl + O"], "correctIndex": 2}, {"id": "q22", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key makes selected text Bold in MS Word? / MS Word में टेक्स्ट को बोल्ड (मोटा) करने की शॉर्टकट की क्या है?", "choices": ["Ctrl + B", "Ctrl + I", "Ctrl + U", "Ctrl + M"], "correctIndex": 0}, {"id": "q23", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key makes selected text Italic? / टेक्स्ट को इटैलिक (तिरछा) करने की शॉर्टकट की क्या है?", "choices": ["Ctrl + B", "Ctrl + I", "Ctrl + L", "Ctrl + E"], "correctIndex": 1}, {"id": "q24", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Underline text? / टेक्स्ट के नीचे अंडरलाइन (Underline) लगाने की शॉर्टकट की क्या है?", "choices": ["Ctrl + L", "Ctrl + K", "Ctrl + J", "Ctrl + U"], "correctIndex": 3}, {"id": "q25", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Redo an undone action? / Undo किए गए काम को वापस Redo करने की शॉर्टकट की क्या है?", "choices": ["Ctrl + Z", "Ctrl + Y", "Ctrl + R", "Ctrl + W"], "correctIndex": 1}, {"id": "q26", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key is used to Find a word in a document? / डॉक्यूमेंट में कोई शब्द खोजने (Find) की शॉर्टकट की क्या है?", "choices": ["Ctrl + D", "Ctrl + H", "Ctrl + F", "Ctrl + G"], "correctIndex": 2}, {"id": "q27", "topic": "MS Office", "prompt": "What is the default file extension of an MS Excel file? / MS Excel फाइल का डिफ़ॉल्ट एक्सटेंशन क्या होता है?", "choices": [".xlsx", ".docx", ".pptx", ".txt"], "correctIndex": 0}, {"id": "q28", "topic": "MS Office", "prompt": "What is the default file extension of an MS PowerPoint file? / MS PowerPoint फाइल का डिफ़ॉल्ट एक्सटेंशन क्या होता है?", "choices": [".docx", ".xlsx", ".pdf", ".pptx"], "correctIndex": 3}, {"id": "q29", "topic": "Computer Fundamentals", "prompt": "How many KB are there in 1 Megabyte (1 MB)? / 1 मेगाबाइट (1 MB) में कितने KB होते हैं?", "choices": ["512 KB", "1000 KB", "1024 KB", "2048 KB"], "correctIndex": 2}, {"id": "q30", "topic": "Computer Fundamentals", "prompt": "How many MB are there in 1 Gigabyte (1 GB)? / 1 गीगाबाइट (1 GB) में कितने MB होते हैं?", "choices": ["1000 MB", "1024 MB", "512 MB", "1024 KB"], "correctIndex": 1}, {"id": "q31", "topic": "Computer Fundamentals", "prompt": "How many Bits make 1 Byte? / 1 बाइट (Byte) में कितने बिट्स (Bits) होते हैं?", "choices": ["8 Bits", "4 Bits", "16 Bits", "32 Bits"], "correctIndex": 0}, {"id": "q32", "topic": "Computer Fundamentals", "prompt": "What is the smallest unit of data in a computer? / कंप्यूटर में डेटा की सबसे छोटी इकाई (Unit) क्या होती है?", "choices": ["Byte (बाइट)", "KB (केबी)", "Nibble (निबल)", "Bit (बिट)"], "correctIndex": 3}, {"id": "q33", "topic": "Hardware & Software", "prompt": "Mouse is which type of device? / माउस (Mouse) किस प्रकार का डिवाइस है?", "choices": ["Pointing / Input Device (पॉइंटिंग / इनपुट डिवाइस)", "Output Device (आउटपुट डिवाइस)", "Storage Device (स्टोरेज डिवाइस)", "Processing Device (प्रोसेसिंग डिवाइस)"], "correctIndex": 0}, {"id": "q34", "topic": "Computer Fundamentals", "prompt": "Which part is called the Brain of the Computer? / कंप्यूटर का दिमाग (Brain of Computer) किसे कहा जाता है?", "choices": ["Monitor (मॉनिटर)", "CPU (सीपीयू)", "RAM (रैम)", "Hard Disk (हार्ड डिस्क)"], "correctIndex": 1}, {"id": "q35", "topic": "Hardware & Software", "prompt": "Which of the following is a Permanent Storage Device? / इनमें से कौन-सा स्थायी स्टोरेज डिवाइस (Permanent Storage) है?", "choices": ["RAM (रैम)", "Cache Memory (कैश मेमोरी)", "Hard Disk / SSD (हार्ड डिस्क / एसएसडी)", "Register (रजिस्टर)"], "correctIndex": 2}, {"id": "q36", "topic": "Internet & Email", "prompt": "What is the full form of URL? / URL का पूरा नाम क्या होता है?", "choices": ["Uniform Resource Locator (यूनिफॉर्म रिसोर्स लोकेटर)", "Universal Reference Link (यूनिवर्सल रेफरेंस लिंक)", "Uniform Read Locator (यूनिफॉर्म रीड लोकेटर)", "User Resource Link (यूजर रिसोर्स लिंक)"], "correctIndex": 0}, {"id": "q37", "topic": "Internet & Email", "prompt": "What is the full form of HTTP? / HTTP का पूरा नाम क्या है?", "choices": ["High Text Transfer Protocol", "HyperText Transfer Protocol", "Hyperlink Text Tool Program", "Host Transfer Text Protocol"], "correctIndex": 1}, {"id": "q38", "topic": "Computer Fundamentals", "prompt": "What is the full form of PDF? / PDF का पूरा नाम क्या होता है?", "choices": ["Personal Data File", "Printable Document File", "Portable Document Format", "Public Document Format"], "correctIndex": 2}, {"id": "q39", "topic": "Hardware & Software", "prompt": "What is the full form of USB? / USB का पूरा नाम क्या है?", "choices": ["Universal Serial Bus (यूनिवर्सल सीरियल बस)", "Unified System Bus (यूनिफाइड सिस्टम बस)", "Universal Storage Box (यूनिवर्सल स्टोरेज बॉक्स)", "User Serial Bus (यूजर सीरियल बस)"], "correctIndex": 0}, {"id": "q40", "topic": "Internet & Email", "prompt": "What is the full form of LAN? / LAN का पूरा नाम क्या होता है?", "choices": ["Large Area Network", "Long Access Network", "Line Area Network", "Local Area Network (लोकल एरिया नेटवर्क)"], "correctIndex": 3}, {"id": "q41", "topic": "Internet & Email", "prompt": "What is Google Chrome? / गूगल क्रोम (Google Chrome) क्या है?", "choices": ["Operating System (ऑपरेटिंग सिस्टम)", "Web Browser (वेब ब्राउज़र)", "Antivirus (एंटीवायरस)", "Hardware (हार्डवेयर)"], "correctIndex": 1}, {"id": "q42", "topic": "Internet & Email", "prompt": "Google, Bing and Yahoo are examples of what? / Google, Bing और Yahoo किसके उदाहरण हैं?", "choices": ["Web Browsers (वेब ब्राउज़र)", "Operating Systems (ऑपरेटिंग सिस्टम)", "Search Engines (सर्च इंजन)", "Social Media (सोशल मीडिया)"], "correctIndex": 2}, {"id": "q43", "topic": "Keyboard Shortcuts", "prompt": "Which key deletes the character to the left of the cursor? / कर्सर के बाईं (Left) तरफ का अक्षर मिटाने के लिए कौन-सी की दबाते हैं?", "choices": ["Backspace (बैकस्पेस)", "Delete (डिलीट)", "Shift (शिफ्ट)", "Tab (टैब)"], "correctIndex": 0}, {"id": "q44", "topic": "Keyboard Shortcuts", "prompt": "Which key is turned ON to type all letters in CAPITAL? / सभी अक्षरों को CAPITAL (बड़े अक्षरों) में टाइप करने के लिए कौन-सी की ऑन करते हैं?", "choices": ["Num Lock (नम लॉक)", "Caps Lock (कैप्स लॉक)", "Scroll Lock (स्क्रॉल लॉक)", "Esc (एस्केप)"], "correctIndex": 1}, {"id": "q45", "topic": "Keyboard Shortcuts", "prompt": "Which key is pressed to move to a new line while typing? / टाइपिंग करते समय नई लाइन में जाने के लिए कौन-सी की दबाते हैं?", "choices": ["Spacebar (स्पेसबार)", "Tab (टैब)", "Enter (एंटर)", "Shift (शिफ्ट)"], "correctIndex": 2}, {"id": "q46", "topic": "MS Office", "prompt": "Which shortcut key starts a Slide Show in MS PowerPoint? / MS PowerPoint में स्लाइड शो (Slide Show) शुरू करने की शॉर्टकट की क्या है?", "choices": ["F5", "F1", "F2", "F12"], "correctIndex": 0}, {"id": "q47", "topic": "Keyboard Shortcuts", "prompt": "Which key is used to Refresh a webpage or Windows desktop? / वेबपेज या डेस्कटॉप को रिफ्रेश (Refresh) करने की शॉर्टकट की क्या है?", "choices": ["F1", "F5", "F7", "F9"], "correctIndex": 1}, {"id": "q48", "topic": "Keyboard Shortcuts", "prompt": "Which shortcut key closes the currently active window or program? / चलते हुए प्रोग्राम या विंडो को बंद करने की शॉर्टकट की क्या है?", "choices": ["Ctrl + C", "Alt + Tab", "Ctrl + Shift", "Alt + F4"], "correctIndex": 3}, {"id": "q49", "topic": "MS Office", "prompt": "What is the intersection of a Row and a Column in MS Excel called? / MS Excel में रो (Row) और कॉलम (Column) के मिलने से बने बॉक्स को क्या कहते हैं?", "choices": ["Cell (सेल)", "Table (टेबल)", "Box (बॉक्स)", "Sheet (शीट)"], "correctIndex": 0}, {"id": "q50", "topic": "Internet & Email", "prompt": "What are unwanted bulk emails called? / अनचाहे (Unwanted) बल्क ईमेल्स को क्या कहा जाता है?", "choices": ["Inbox (इनबॉक्स)", "Draft (ड्राफ्ट)", "Spam (स्पैम)", "Sent (सेंट)"], "correctIndex": 2}];
 
       const DEFAULT_SETTINGS = {
         centerName: 'RMBJS Computer Training Center',
-        subtitle: 'Free Basic Computer Education & Skill Development — apna Naam aur Mobile Number daalein aur apna test shuru karein.',
+        subtitle: 'Sample Tailoring, Soft Skills aur IT Skills mein apni learning assess karein. Course select karke apna test shuru karein.',
         timerMinutes: 30,
         passPercent: 40,
         questionsPerQuiz: 50,
-        adminPin: 'rmbjs123',
+        adminPin: 'rmbjs123', // Legacy local-only PIN; NOT secure authentication. Replace with server-side auth before production use.
         shuffleQuestions: true,
         autoResetNextDay: true,
         cloudSyncUrl: DEFAULT_CLOUD_SYNC_URL
@@ -765,9 +780,13 @@
         return `${y}-${m}-${d}`;
       }
 
+      const COURSE_LABELS = { it: 'IT Skills', soft: 'Soft Skills', tailoring: 'Sample Tailoring' };
+      let selectedCourse = 'it';
       let appData = {
         settings: { ...DEFAULT_SETTINGS },
         questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)),
+        courseBanks: { it: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)), soft: [], tailoring: [] },
+        selectedCourse: 'it',
         activeDate: getTodayDateStr(),
         attempts: []
       };
@@ -786,33 +805,61 @@
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object') {
               appData.settings = { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) };
-              appData.questions = Array.isArray(parsed.questions) ? parsed.questions : JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+              const legacyQuestions = Array.isArray(parsed.questions) ? parsed.questions : JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+              appData.courseBanks = parsed.courseBanks && typeof parsed.courseBanks === 'object'
+                ? { it: Array.isArray(parsed.courseBanks.it) ? parsed.courseBanks.it : legacyQuestions, soft: Array.isArray(parsed.courseBanks.soft) ? parsed.courseBanks.soft : [], tailoring: Array.isArray(parsed.courseBanks.tailoring) ? parsed.courseBanks.tailoring : [] }
+                : { it: legacyQuestions, soft: [], tailoring: [] };
+              selectedCourse = COURSE_LABELS[parsed.selectedCourse] ? parsed.selectedCourse : 'it';
+              appData.selectedCourse = selectedCourse;
+              appData.questions = appData.courseBanks[selectedCourse];
               appData.activeDate = parsed.activeDate || getTodayDateStr();
               appData.attempts = Array.isArray(parsed.attempts) ? parsed.attempts : [];
             }
           }
         } catch (e) {}
 
-        // Automatic Next-Day Reset: clear previous day's questions while keeping Student Results safe
-        const today = getTodayDateStr();
-        if (appData.settings.autoResetNextDay && appData.activeDate && appData.activeDate !== today) {
-          appData.questions = [];
-          appData.activeDate = today;
-          saveData();
-        }
+        // Course question banks are retained across dates so uploaded course content is not silently lost.
+        appData.questions = appData.courseBanks[selectedCourse] || [];
       }
 
       function saveData() {
         try {
+          appData.courseBanks = appData.courseBanks || { it: [], soft: [], tailoring: [] };
+          appData.courseBanks[selectedCourse] = appData.questions;
+          appData.selectedCourse = selectedCourse;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
         } catch (e) {}
       }
 
+      function selectCourse(courseId) {
+        if (!COURSE_LABELS[courseId]) return;
+        if (selectedCourse !== courseId) {
+          appData.courseBanks[selectedCourse] = appData.questions;
+          selectedCourse = courseId;
+          appData.selectedCourse = courseId;
+          appData.questions = Array.isArray(appData.courseBanks[courseId]) ? appData.courseBanks[courseId] : [];
+          saveData();
+        }
+        const studentSelect = document.getElementById('reg-course');
+        const adminSelect = document.getElementById('admin-course-selector');
+        if (studentSelect) studentSelect.value = selectedCourse;
+        if (adminSelect) adminSelect.value = selectedCourse;
+        const status = document.getElementById('course-bank-status');
+        if (status) {
+          const count = appData.questions.length;
+          status.textContent = count ? `${COURSE_LABELS[selectedCourse]}: ${count} questions available.` : `${COURSE_LABELS[selectedCourse]}: question bank not uploaded yet.`;
+        }
+        syncBrandingAndRegistrationUI();
+        if (document.getElementById('admin-questions-list')) renderAdminQuestions();
+      }
+
       function getCloudUrl() {
-        return (appData.settings.cloudSyncUrl || DEFAULT_CLOUD_SYNC_URL || '').trim();
+        return ''; // Cloud sync intentionally disabled until authenticated backend is configured.
       }
 
       async function pushAttemptToCloud(attempt) {
+        // Intentionally disabled: do not send student PII to the legacy public Apps Script endpoint.
+        return;
         const url = getCloudUrl();
         if (!url || !url.startsWith('https://')) return;
         try {
@@ -837,6 +884,9 @@
       }
 
       async function syncAttemptsFromCloud(silent = false) {
+        if (!silent) showToast('Secure backend abhi configure nahi hua hai. Student data public endpoint par sync nahi kiya jayega.', 'info');
+        updateCloudBanner();
+        return;
         const url = getCloudUrl();
         if (!url || !url.startsWith('https://')) {
           if (!silent) showToast('Pehle Settings mein apna Google Sheets Cloud Sync URL daalein.', 'info');
@@ -884,14 +934,8 @@
         const banner = document.getElementById('cloud-sync-banner');
         const text = document.getElementById('cloud-sync-banner-text');
         if (!banner || !text) return;
-        const url = getCloudUrl();
-        if (url && url.startsWith('https://')) {
-          banner.className = 'rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 bg-emerald-50 border-emerald-200 text-emerald-900 text-xs sm:text-sm';
-          text.innerHTML = '<strong>Live Cloud Sync Connected:</strong> Sabhi students ke phones/PCs se submit kiye gaye results seedha aapke Google Sheet aur Admin Panel mein aa rahe hain.';
-        } else {
-          banner.className = 'rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 bg-amber-50 border-amber-200 text-amber-900 text-xs sm:text-sm';
-          text.innerHTML = '<strong>Local Mode Active:</strong> Abhi sirf isi device ke results dikhenge. Sabhi students ke phones/PCs ka data live dekhne ke liye <strong>Settings → Cloud Sync URL</strong> mein apna free Google Sheets Web App URL paste karein.';
-        }
+        banner.className = 'rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 bg-amber-50 border-amber-200 text-amber-900 text-xs sm:text-sm';
+        text.innerHTML = '<strong>Secure cloud backend not connected:</strong> Results are currently stored only in this browser. The previous public Google Apps Script endpoint has been disabled because it exposed student records. Do not enable public access until authenticated backend setup is complete.';
       }
 
       function escapeHtml(str) {
@@ -964,10 +1008,12 @@
 
         const avail = appData.questions.length;
         const maxQ = Math.min(s.questionsPerQuiz, avail);
+        const courseStatus = document.getElementById('course-bank-status');
+        if (courseStatus) courseStatus.textContent = avail ? `${COURSE_LABELS[selectedCourse]}: ${avail} questions available.` : `${COURSE_LABELS[selectedCourse]}: question bank not uploaded yet.`;
         document.getElementById('info-q-count').textContent = maxQ;
         document.getElementById('info-time-limit').textContent = `${s.timerMinutes} min`;
         document.getElementById('info-pass-mark').textContent = `${s.passPercent}%`;
-        document.getElementById('reg-quiz-summary').textContent = avail > 0 ? `${maxQ} Questions • ${s.timerMinutes} Mins` : 'Waiting for Daily Upload';
+        document.getElementById('reg-quiz-summary').textContent = avail > 0 ? `${maxQ} Questions • ${s.timerMinutes} Mins` : 'Question Bank Not Uploaded';
 
         const emptyNotice = document.getElementById('empty-quiz-notice');
         const startBtn = document.getElementById('btn-start-quiz');
@@ -993,6 +1039,7 @@
 
         activeQuiz = {
           student: studentInfo,
+          course: selectedCourse,
           questions: selectedQuestions,
           answers: new Array(selectedQuestions.length).fill(null),
           currentIndex: 0,
@@ -1109,6 +1156,7 @@
           id: 'att_' + Date.now(),
           studentName: activeQuiz.student.name,
           phone: activeQuiz.student.phone,
+          course: COURSE_LABELS[activeQuiz.course] || activeQuiz.course,
           score: score,
           total: total,
           percentage: percentage,
@@ -1259,7 +1307,7 @@
 
         const listEl = document.getElementById('admin-questions-list');
         if (filtered.length === 0) {
-          listEl.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Koi question nahi hai. <strong>Import JSON (Replace)</strong> button se aaj ke 50 questions upload karein.</div>';
+          listEl.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Is course ka question bank abhi khaali hai. <strong>Import JSON (Replace)</strong> se isi course ke questions upload karein.</div>';
           return;
         }
 
@@ -1300,13 +1348,14 @@
 
         const tbody = document.getElementById('admin-results-tbody');
         if (filtered.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-sm text-slate-500">Koi student result record nahi mila.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-sm text-slate-500">Koi student result record nahi mila.</td></tr>';
           return;
         }
         tbody.innerHTML = filtered.map(a => `
           <tr class="hover:bg-slate-50/80">
             <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(a.studentName)}</td>
             <td class="py-3 px-4 text-slate-700 font-medium">${escapeHtml(a.phone)}</td>
+            <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(a.course || 'IT Skills')}</td>
             <td class="py-3 px-4 font-bold text-slate-900">${a.score} / ${a.total} <span class="text-xs font-semibold text-indigo-600">(${a.percentage}%)</span></td>
             <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${a.passed ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${a.passed ? 'PASS' : 'FAIL'}</span></td>
             <td class="py-3 px-4 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(a.submittedAt)}</td>
@@ -1360,8 +1409,8 @@
 
       function exportResultsCsv() {
         if (appData.attempts.length === 0) { showToast('Export karne ke liye koi result nahi hai.', 'info'); return; }
-        const headers = ['Student Name', 'Mobile Number', 'Score', 'Total', 'Percentage', 'Status', 'Submitted At'];
-        const rows = appData.attempts.map(a => [a.studentName, a.phone, a.score, a.total, a.percentage + '%', a.passed ? 'PASS' : 'FAIL', a.submittedAt].map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(','));
+        const headers = ['Student Name', 'Mobile Number', 'Course', 'Score', 'Total', 'Percentage', 'Status', 'Submitted At'];
+        const rows = appData.attempts.map(a => [a.studentName, a.phone, a.course || 'IT Skills', a.score, a.total, a.percentage + '%', a.passed ? 'PASS' : 'FAIL', a.submittedAt].map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(','));
         downloadFile([headers.join(','), ...rows].join('\n'), 'rmbjs_daily_quiz_results.csv', 'text/csv;charset=utf-8;');
         showToast('Excel (CSV) file download ho gayi!', 'success');
       }
@@ -1392,6 +1441,9 @@
           if (isAdminLoggedIn) { showView('view-admin-dashboard'); switchAdminTab(currentAdminTab); }
           else { document.getElementById('admin-pin-input').value = ''; showView('view-admin-login'); }
         });
+
+        document.getElementById('reg-course').addEventListener('change', (e) => selectCourse(e.target.value));
+        document.getElementById('admin-course-selector').addEventListener('change', (e) => selectCourse(e.target.value));
 
         document.getElementById('student-register-form').addEventListener('submit', (e) => {
           e.preventDefault();
@@ -1597,7 +1649,7 @@
             const att = appData.attempts.find(a => a.id === viewBtn.getAttribute('data-view-sheet'));
             if (att) {
               document.getElementById('sheet-modal-title').textContent = `${att.studentName} — Answer Sheet`;
-              document.getElementById('sheet-modal-meta').textContent = `Mobile: ${att.phone} • Score: ${att.score}/${att.total} (${att.percentage}%) • ${att.submittedAt}`;
+              document.getElementById('sheet-modal-meta').textContent = `Course: ${att.course || 'IT Skills'} • Mobile: ${att.phone} • Score: ${att.score}/${att.total} (${att.percentage}%) • ${att.submittedAt}`;
               document.getElementById('sheet-modal-body').innerHTML = buildAnswerReviewHtml(att.answers || []);
               document.getElementById('sheet-modal').classList.remove('hidden');
             }
@@ -1650,6 +1702,7 @@
 
       loadData();
       bindEvents();
+      selectCourse(selectedCourse);
       syncBrandingAndRegistrationUI();
       showView('view-student-register');
     })();

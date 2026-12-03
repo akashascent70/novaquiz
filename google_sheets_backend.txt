@@ -1,54 +1,9 @@
-// =========================================================================
-// RMBJS FREE MULTI-DEVICE STUDENT RESULTS DATABASE (Google Apps Script)
-// =========================================================================
-// Steps (2 Minutes, 100% Free):
-// 1. Open https://sheets.new and create a new Google Sheet named "RMBJS Quiz Results"
-// 2. In the menu, click: Extensions -> Apps Script
-// 3. Delete any existing code, paste ALL code below, and click Save (Ctrl+S)
-// 4. Click Deploy -> New deployment -> Select type: Web app
-//    - Execute as: Me
-//    - Who has access: Anyone
-//    Click Deploy -> Authorize -> Copy the Web App URL (https://script.google.com/macros/s/.../exec)
-// 5. Paste that URL into index.html inside: const DEFAULT_CLOUD_SYNC_URL = 'YOUR_URL_HERE';
-//    and commit to GitHub. Now ALL students' results from ANY phone/PC will appear live!
+DEPRECATED — DO NOT DEPLOY THIS SCRIPT FOR STUDENT DATA.
 
-function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['ID', 'Student Name', 'Mobile Number', 'Score', 'Total', 'Percentage', 'Status', 'Submitted At']);
-  }
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    data.id || ('att_' + new Date().getTime()),
-    data.studentName || '',
-    "'" + String(data.phone || ''),
-    Number(data.score || 0),
-    Number(data.total || 50),
-    Number(data.percentage || 0),
-    data.passed ? 'PASS' : 'FAIL',
-    data.submittedAt || new Date().toLocaleString()
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
-}
+The previous version exposed all student result rows through an unauthenticated doGet() endpoint and accepted unauthenticated submissions. This is not appropriate for names, mobile numbers, scores, or answer records.
 
-function doGet() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var values = sheet.getDataRange().getValues();
-  var out = [];
-  for (var i = 1; i < values.length; i++) {
-    var row = values[i];
-    if (!row[1]) continue;
-    out.push({
-      id: String(row[0] || ('row_' + i)),
-      studentName: String(row[1]),
-      phone: String(row[2]).replace(/^'/, ''),
-      score: Number(row[3] || 0),
-      total: Number(row[4] || 50),
-      percentage: Number(row[5] || 0),
-      passed: String(row[6]).toUpperCase() === 'PASS',
-      submittedAt: String(row[7] || '')
-    });
-  }
-  out.reverse();
-  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
-}
+The front end now disables the legacy Google Apps Script sync endpoint. Use the Supabase secure backend foundation instead:
+- SECURE_BACKEND_SETUP.md
+- supabase/schema.sql
+
+Do not re-enable a public Google Apps Script deployment with access set to Anyone. Never publish database service-role credentials in browser code or GitHub.

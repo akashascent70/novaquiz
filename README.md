@@ -1,6 +1,6 @@
 # NovaQuiz – Free Online Quiz & Practice Tests
 
-Powered by **RMBJS Computer Training Center**, **NovaQuiz** is a fast, mobile-first, SEO-optimized bilingual (English & Hindi) online assessment portal.
+Created by **Kuldeep Kumar Yadav** for **RMBJS Computer Training Center**, **NovaQuiz** is a fast, mobile-first, SEO-optimized bilingual (English & Hindi) online assessment portal.
 
 ## Tracks & Features
 

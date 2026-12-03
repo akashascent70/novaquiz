@@ -146,6 +146,7 @@ const clientFiles = [
 for (const rel of clientFiles) {
   const txt = fs.readFileSync(path.join(root, rel), 'utf8');
   assert(!txt.includes('rmbjs123'), `${rel}: contains legacy hardcoded PIN`);
+  assert(!/antigravity/i.test(txt), `${rel}: contains internal tool reference`);
   assert(!/sb_secret_[A-Za-z0-9_-]+/.test(txt), `${rel}: contains exposed Supabase secret key`);
   assert(!/service_role\s*[:=]\s*['"][A-Za-z0-9._-]+['"]/.test(txt), `${rel}: contains hardcoded service_role credential`);
   assert(!txt.includes('script.google.com/macros/s/'), `${rel}: references legacy Google Apps Script endpoint`);

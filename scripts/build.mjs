@@ -32,6 +32,7 @@ for (const file of jsFiles) {
 
 console.log('3. Verifying required production assets...');
 const requiredFiles = [
+  '.nojekyll',
   'index.html',
   '404.html',
   'it-skills-quiz/index.html',

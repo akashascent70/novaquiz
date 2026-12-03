@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
-const SITE_BASE = 'https://akashascent70.github.io/rmbjs-quiz';
+const SITE_BASE = 'https://akashascent70.github.io/novaquiz';
 
 const INDEXABLE_PAGES = [
   { file: 'index.html', url: `${SITE_BASE}/` },

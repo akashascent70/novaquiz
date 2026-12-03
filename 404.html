@@ -90,7 +90,7 @@
   </main>
   <script>
     (function () {
-      var prefix = window.location.pathname.indexOf('/rmbjs-quiz/') === 0 ? '/rmbjs-quiz/' : '/';
+      var prefix = window.location.pathname.indexOf('/novaquiz/') === 0 ? '/novaquiz/' : '/';
       document.querySelectorAll('[data-nq-404-links] a[data-rel-href]').forEach(function (a) {
         a.setAttribute('href', prefix + a.getAttribute('data-rel-href'));
       });

@@ -28,7 +28,7 @@
     // Fix 404 relative navigation dynamically whether hosted on /rmbjs-quiz/ or /
     const rootMarker = document.querySelector('[data-nq-404-links]');
     if (rootMarker) {
-      const basePrefix = window.location.pathname.startsWith('/rmbjs-quiz/') ? '/rmbjs-quiz/' : '/';
+      const basePrefix = window.location.pathname.startsWith('/novaquiz/') ? '/novaquiz/' : '/';
       rootMarker.querySelectorAll('a[data-rel-href]').forEach((link) => {
         const rel = link.getAttribute('data-rel-href');
         link.setAttribute('href', `${basePrefix}${rel}`);

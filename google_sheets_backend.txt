@@ -1,9 +1,0 @@
-DEPRECATED — DO NOT DEPLOY THIS SCRIPT FOR STUDENT DATA.
-
-The previous version exposed all student result rows through an unauthenticated doGet() endpoint and accepted unauthenticated submissions. This is not appropriate for names, mobile numbers, scores, or answer records.
-
-The front end now disables the legacy Google Apps Script sync endpoint. Use the Supabase secure backend foundation instead:
-- SECURE_BACKEND_SETUP.md
-- supabase/schema.sql
-
-Do not re-enable a public Google Apps Script deployment with access set to Anyone. Never publish database service-role credentials in browser code or GitHub.

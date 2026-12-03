@@ -128,6 +128,14 @@ try {
   {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
     const page = await context.newPage();
+    // Intercept Supabase requests during automated E2E so test runs remain isolated from production DB
+    await page.route('https://*.supabase.co/**', async (route) => {
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true, attempt: { id: 'e2e-stub-id' } }),
+      });
+    });
     const errors = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -188,6 +196,9 @@ try {
     // Admin First-Time Setup, Question Export & Daily Analytics CSV Export
     await page.click('#nav-admin-btn');
     await page.waitForSelector('#view-admin-login:not(.hidden)');
+    if (await page.isVisible('#btn-toggle-local-admin')) {
+      await page.click('#btn-toggle-local-admin');
+    }
     assert.equal(await page.inputValue('#admin-pin-input'), '', 'Admin login must NEVER prefill any PIN');
     await page.fill('#admin-pin-input', 'SecurePass99');
     await page.fill('#admin-pin-confirm', 'SecurePass99');

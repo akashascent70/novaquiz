@@ -42,6 +42,8 @@ revoke all on public.admin_users from anon, authenticated;
 revoke all on public.quiz_attempts from anon, authenticated;
 grant select on public.admin_users to authenticated;
 grant select, delete on public.quiz_attempts to authenticated;
+grant select, insert, update, delete on public.admin_users to service_role;
+grant select, insert, update, delete on public.quiz_attempts to service_role;
 
 drop policy if exists "Admins can read their own admin membership" on public.admin_users;
 create policy "Admins can read their own admin membership"

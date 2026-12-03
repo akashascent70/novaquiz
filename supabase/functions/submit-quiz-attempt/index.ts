@@ -1,7 +1,9 @@
 // NovaQuiz Supabase Edge Function: submit-quiz-attempt
-// Validates student quiz submissions, optionally verifies Cloudflare Turnstile,
-// applies basic per-IP throttling, and inserts into public.quiz_attempts using
-// server-side SUPABASE_SERVICE_ROLE_KEY (never exposed to browser clients).
+// Validates student quiz submissions, applies per-IP rate limiting,
+// and inserts into public.quiz_attempts using server-side
+// SUPABASE_SERVICE_ROLE_KEY (never exposed to browser clients).
+
+import { createClient } from 'jsr:@supabase/supabase-js@2';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -79,17 +81,15 @@ Deno.serve(async (req: Request) => {
     return jsonResponse({ error: 'Invalid percentage' }, 400);
   }
 
-  const turnstileSecret = Deno.env.get('TURNSTILE_SECRET_KEY');
-  if (turnstileSecret) {
-    const token = String(payload.turnstile_token ?? '').trim();
+  const verifySecret = Deno.env.get('SUBMISSION_VERIFY_SECRET');
+  const verifyEndpoint = Deno.env.get('SUBMISSION_VERIFY_ENDPOINT');
+  if (verifySecret && verifyEndpoint) {
+    const token = String(payload.verification_token ?? '').trim();
     if (!token) {
       return jsonResponse({ error: 'Verification token required' }, 400);
     }
-    const form = new URLSearchParams({ secret: turnstileSecret, response: token, remoteip: clientIp });
-    const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      body: form,
-    });
+    const form = new URLSearchParams({ secret: verifySecret, response: token, remoteip: clientIp });
+    const verifyRes = await fetch(verifyEndpoint, { method: 'POST', body: form });
     const verifyJson = await verifyRes.json();
     if (!verifyJson?.success) {
       return jsonResponse({ error: 'Verification failed' }, 403);
@@ -97,20 +97,18 @@ Deno.serve(async (req: Request) => {
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || Deno.env.get('SB_SECRET_KEY') || '';
   if (!supabaseUrl || !serviceRoleKey) {
     return jsonResponse({ error: 'Server environment is not configured' }, 500);
   }
 
-  const insertRes = await fetch(`${supabaseUrl}/rest/v1/quiz_attempts`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      apikey: serviceRoleKey,
-      Authorization: `Bearer ${serviceRoleKey}`,
-      Prefer: 'return=representation',
-    },
-    body: JSON.stringify({
+  const adminClient = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  const { data, error } = await adminClient
+    .from('quiz_attempts')
+    .insert({
       student_name: studentName,
       mobile_number: mobileNumber,
       course_id: courseId,
@@ -120,14 +118,13 @@ Deno.serve(async (req: Request) => {
       passed,
       duration_seconds: durationSeconds,
       answer_review: answerReview,
-    }),
-  });
+    })
+    .select('id, student_name, course_id, score, total, percentage, passed, submitted_at')
+    .single();
 
-  if (!insertRes.ok) {
-    const errText = await insertRes.text();
-    return jsonResponse({ error: 'Failed to persist quiz attempt', details: errText.slice(0, 200) }, 502);
+  if (error) {
+    return jsonResponse({ error: 'Failed to persist quiz attempt', details: error.message.slice(0, 200) }, 502);
   }
 
-  const rows = await insertRes.json();
-  return jsonResponse({ ok: true, attempt: Array.isArray(rows) ? rows[0] : rows }, 201);
+  return jsonResponse({ ok: true, attempt: data }, 201);
 });

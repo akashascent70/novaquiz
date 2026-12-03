@@ -202,7 +202,7 @@
       } else if (syncingEmpty) {
         courseStatus.textContent = `${courseLabel}: Loading uploaded questions from cloud...`;
       } else {
-        courseStatus.textContent = `${courseLabel}: No questions uploaded yet. Upload JSON via Admin Panel or select IT Skills.`;
+        courseStatus.textContent = `${courseLabel}: This course has no uploaded questions yet.`;
       }
     }
 

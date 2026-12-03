@@ -1,0 +1,311 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const root = process.cwd();
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function startStaticServer() {
+  const server = http.createServer((req, res) => {
+    const cleanUrl = (req.url || '/').split('?')[0].split('#')[0];
+    let filePath = path.join(root, cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, ''));
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+      filePath = path.join(filePath, 'index.html');
+    }
+    if (!fs.existsSync(filePath)) {
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(fs.readFileSync(path.join(root, '404.html'), 'utf8'));
+      return;
+    }
+    const ext = path.extname(filePath).toLowerCase();
+    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    fs.createReadStream(filePath).pipe(res);
+  });
+
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      resolve({ server, baseUrl: `http://127.0.0.1:${addr.port}` });
+    });
+  });
+}
+
+async function launchBrowser() {
+  for (const opts of [{ headless: true }, { headless: true, channel: 'chrome' }, { headless: true, channel: 'msedge' }]) {
+    try {
+      return await chromium.launch(opts);
+    } catch {
+      // Try next browser channel
+    }
+  }
+  throw new Error('No Chromium, Chrome, or Edge browser available for E2E tests.');
+}
+
+const results = [];
+function record(name) {
+  results.push(name);
+  console.log(`  PASS: ${name}`);
+}
+
+const { server, baseUrl } = await startStaticServer();
+const browser = await launchBrowser();
+
+try {
+  // ==================== TEST 1: INTERRUPTION, AUTO-RESUME, PAUSE CARD & BACK GUARD ====================
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+
+    await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    await page.fill('#reg-name', 'Aarav Sharma');
+    await page.fill('#reg-phone', '9876543210');
+    await page.click('#btn-start-quiz');
+
+    await page.waitForSelector('#view-student-quiz:not(.hidden)');
+
+    // Answer Q1, Q2, Q3 and mark Q3 for review
+    await page.click('[data-option-idx="0"]');
+    await page.click('#quiz-next-btn');
+    await page.click('[data-option-idx="2"]');
+    await page.click('#quiz-next-btn');
+    await page.click('[data-option-idx="1"]');
+    await page.click('#quiz-mark-review-btn');
+
+    await page.waitForTimeout(1500);
+    const timerBeforeReload = await page.textContent('#quiz-timer-display');
+    const progressBeforeReload = await page.textContent('#quiz-progress-text');
+
+    // Simulate page reload (phone call / app switch / browser refresh)
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('#view-student-quiz:not(.hidden)');
+
+    assert.equal(await page.isVisible('#header-student-pill'), true, 'Student should remain signed in after reload');
+    assert.equal(await page.textContent('#quiz-progress-text'), progressBeforeReload, 'Should restore exact question index');
+    assert.equal(await page.textContent('#palette-answered-count'), '3/50 Answered • 1 Marked', 'Should restore 3 answers & 1 marked');
+    assert.equal(await page.getAttribute('[data-option-idx="1"]', 'aria-pressed'), 'true', 'Selected option on Q3 must remain selected');
+    assert.notEqual(await page.textContent('#quiz-timer-display'), '30:00', 'Timer should restore remaining time');
+    assert.ok(timerBeforeReload, 'Captured timer before reload');
+
+    // Simulate browser Back button while quiz is active
+    await page.goBack();
+    await page.waitForTimeout(300);
+    assert.equal(await page.isVisible('#view-student-quiz'), true, 'Back button must not drop student out of active quiz');
+    assert.equal(await page.isVisible('#quiz-back-guard-alert'), true, 'Back guard banner should appear');
+    assert.equal(await page.textContent('#palette-answered-count'), '3/50 Answered • 1 Marked', 'Answers must remain intact after Back press');
+    await page.click('#quiz-back-dismiss-btn');
+
+    // Pause & Save -> Resume Unfinished Quiz Card on Home -> Resume
+    await page.click('#quiz-pause-btn');
+    await page.waitForSelector('#resume-quiz-banner:not(.hidden)');
+    await page.click('#btn-resume-quiz');
+    await page.waitForSelector('#view-student-quiz:not(.hidden)');
+    assert.equal(await page.textContent('#palette-answered-count'), '3/50 Answered • 1 Marked', 'Resume card should restore all progress');
+
+    assert.equal(errors.length, 0, `Console/page errors found: ${errors.join('; ')}`);
+    await context.close();
+    record('Interruption Test: reload + browser Back guard + Pause/Resume card restores session, answers, marked flags, and timer');
+  }
+
+  // ==================== TEST 2: FULL SUBMISSION -> CERTIFICATE -> DAILY ACTIVITY -> LOGOUT -> ADMIN ====================
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+    const page = await context.newPage();
+    // Intercept Supabase requests during automated E2E so test runs remain isolated from production DB
+    await page.route('https://*.supabase.co/**', async (route) => {
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true, attempt: { id: 'e2e-stub-id' } }),
+      });
+    });
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+
+    await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    await page.fill('#reg-name', 'Priya Verma');
+    await page.fill('#reg-phone', '9123456780');
+    await page.click('#btn-start-quiz');
+    await page.waitForSelector('#view-student-quiz:not(.hidden)');
+
+    // Answer first 5 questions and submit
+    for (let i = 0; i < 5; i += 1) {
+      await page.click('[data-option-idx="0"]');
+      if (i < 4) await page.click('#quiz-next-btn');
+    }
+    await page.click('#quiz-submit-top-btn');
+    await page.waitForSelector('#confirm-modal:not(.hidden)');
+    await page.click('#confirm-ok-btn');
+
+    await page.waitForSelector('#view-student-result:not(.hidden)');
+    assert.ok((await page.textContent('#res-score')).includes('/ 50'), 'Result page should display score out of 50');
+    assert.equal(await page.locator('#result-topic-breakdown > div').count(), 5, 'Topic breakdown should show all 5 topics');
+    assert.equal(await page.locator('#result-review-list > div').count(), 50, 'Answer review should list all 50 questions');
+
+    // Open NovaQuiz Certificate modal
+    await page.click('#res-certificate-btn');
+    await page.waitForSelector('#certificate-modal:not(.hidden)');
+    assert.equal(await page.textContent('#cert-student-name'), 'Priya Verma');
+    assert.ok((await page.textContent('#cert-id-badge')).includes('NQ-'), 'Certificate ID must be shown');
+    await page.click('#cert-close-btn');
+
+    // Verify Daily Activity Dashboard updates immediately
+    await page.click('#res-activity-btn');
+    await page.waitForSelector('#view-student-activity:not(.hidden)');
+    assert.equal(await page.textContent('#act-today-quizzes'), '1', 'Today quizzes count should update to 1');
+    assert.equal(await page.textContent('#act-today-questions'), '50', 'Today questions practiced should update to 50');
+    assert.equal(await page.textContent('#act-streak-count'), '1 Day', 'Daily streak should update to 1 Day');
+    assert.equal(await page.locator('#act-calendar-grid > div').count(), 14, '14-day calendar should render 14 cells');
+    assert.equal(await page.locator('#act-history-list button[data-act-cert]').count(), 1, 'History log should have certificate button');
+
+    // Logout Test -> session clears cleanly while saved history remains when signing back in
+    await page.click('#header-student-logout-btn');
+    await page.waitForSelector('#view-student-register:not(.hidden)');
+    assert.equal(await page.isVisible('#header-student-pill'), false, 'Header student badge should hide after logout');
+    assert.equal(await page.isVisible('#student-guest-fields'), true, 'Registration fields should reappear after logout');
+
+    // Sign back in via Activity Gate with same mobile number -> history preserved!
+    await page.click('#nav-activity-btn');
+    await page.waitForSelector('#activity-guest-gate:not(.hidden)');
+    await page.fill('#act-signin-name', 'Priya Verma');
+    await page.fill('#act-signin-phone', '9123456780');
+    await page.click('#activity-signin-form button[type="submit"]');
+    await page.waitForSelector('#activity-dashboard-content:not(.hidden)');
+    assert.equal(await page.textContent('#act-today-quizzes'), '1', 'Submitted quiz history must remain preserved after logout/login');
+
+    // Admin First-Time Setup, Question Export & Daily Analytics CSV Export
+    await page.click('#nav-admin-btn');
+    await page.waitForSelector('#view-admin-login:not(.hidden)');
+    if (await page.isVisible('#btn-toggle-local-admin')) {
+      await page.click('#btn-toggle-local-admin');
+    }
+    assert.equal(await page.inputValue('#admin-pin-input'), '', 'Admin login must NEVER prefill any PIN');
+    await page.fill('#admin-pin-input', 'SecurePass99');
+    await page.fill('#admin-pin-confirm', 'SecurePass99');
+    await page.click('#admin-local-submit-btn');
+    await page.waitForSelector('#view-admin-dashboard:not(.hidden)');
+
+    await page.click('[data-admin-tab="questions"]');
+    await page.waitForSelector('#admin-tab-questions:not(.hidden)');
+    const [qDownload] = await Promise.all([
+      page.waitForEvent('download'),
+      page.click('#btn-export-questions'),
+    ]);
+    assert.equal(qDownload.suggestedFilename(), 'novaquiz_it_questions.json');
+
+    await page.click('[data-admin-tab="results"]');
+    await page.waitForSelector('#admin-tab-results:not(.hidden)');
+    assert.equal(await page.textContent('#admin-stat-active-students'), '1');
+    await page.selectOption('#r-filter-date', 'today');
+    assert.equal(await page.textContent('#admin-stat-attempts'), '1');
+
+    const [csvDownload] = await Promise.all([
+      page.waitForEvent('download'),
+      page.click('#btn-export-csv'),
+    ]);
+    assert.match(csvDownload.suggestedFilename(), /^novaquiz_student_results_\d{4}-\d{2}-\d{2}\.csv$/);
+
+    assert.equal(errors.length, 0, `Console/page errors found: ${errors.join('; ')}`);
+    await context.close();
+    record('Full Student Flow, Certificate, Daily Activity, Logout, Admin Analytics & NovaQuiz Exports verified');
+  }
+
+  // ==================== TEST 3: LEGACY LOCALSTORAGE MIGRATION IN BROWSER ====================
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => {
+      localStorage.clear();
+      localStorage.setItem('rmbjs_quiz_github_v3', JSON.stringify({
+        settings: { centerName: 'RMBJS Computer Training Center', timerMinutes: 30, passPercent: 40, questionsPerQuiz: 50 },
+        selectedCourse: 'it',
+        activeDate: '2026-12-02',
+        attempts: [
+          { id: 'legacy_1', studentName: 'Kiran Rao', phone: '9999988888', course: 'IT Skills', score: 35, total: 50, percentage: 70, passed: true, submittedAt: '2 Dec 2026', answers: [] },
+        ],
+      }));
+    });
+    await page.reload({ waitUntil: 'networkidle' });
+    const migratedState = await page.evaluate(() => JSON.parse(localStorage.getItem('novaquiz_app_state_v1') || 'null'));
+    assert.ok(migratedState, 'novaquiz_app_state_v1 must exist after migration');
+    assert.equal(migratedState.attempts.length, 1);
+    assert.equal(migratedState.attempts[0].studentName, 'Kiran Rao');
+    await context.close();
+    record('Legacy rmbjs_quiz_github_v3 -> novaquiz_app_state_v1 browser migration verified');
+  }
+
+  // ==================== TEST 4: MULTI-PAGE, RESPONSIVE (DESKTOP & MOBILE) & ZERO CONSOLE ERRORS ====================
+  {
+    const routes = [
+      '/',
+      '/it-skills-quiz/',
+      '/soft-skills-quiz/',
+      '/sample-tailoring-quiz/',
+      '/study-guide/',
+      '/faq/',
+      '/404.html',
+    ];
+    const viewports = [
+      { name: 'Desktop', width: 1280, height: 900 },
+      { name: 'Mobile', width: 375, height: 812 },
+    ];
+
+    for (const vp of viewports) {
+      const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', (err) => errors.push(err.message));
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') errors.push(msg.text());
+      });
+      page.on('response', (res) => {
+        if (res.status() >= 400) errors.push(`HTTP ${res.status()} on ${res.url()}`);
+      });
+
+      for (const route of routes) {
+        await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+        assert.equal(overflow, false, `${vp.name} horizontal overflow detected on ${route}`);
+      }
+
+      assert.equal(errors.length, 0, `${vp.name} errors: ${errors.join('; ')}`);
+      await context.close();
+      record(`Responsive & Zero Console Error check passed on all 7 pages at ${vp.name} (${vp.width}x${vp.height})`);
+    }
+
+    // Verify unknown path returns HTTP 404 with custom NovaQuiz 404 content
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    const res = await page.goto(`${baseUrl}/missing-route-check`, { waitUntil: 'load' });
+    assert.equal(res.status(), 404, 'Unknown path should return HTTP 404');
+    assert.ok((await page.textContent('h1')).includes('Page Not Found'));
+    await context.close();
+    record('404 fallback behavior verified');
+  }
+
+  console.log(`\nAll ${results.length} Playwright E2E test suites PASSED!`);
+} finally {
+  await browser.close();
+  server.close();
+}

@@ -1,35 +1,35 @@
-# RMBJS Quiz — Secure Backend Setup
+# NovaQuiz — Secure Backend Setup (Supabase + RLS)
 
-## Current implementation status
+## Current Security Architecture
 
-- Course-specific question banks are now separated for IT Skills, Soft Skills, and Sample Tailoring.
-- The existing 50 IT Skills questions are retained unchanged.
-- The old public Google Apps Script endpoint has been disabled in the front end. It previously returned all student rows from `doGet()` and was not suitable for private student records.
-- Quiz attempts currently remain in the browser's local storage. They are **not** shared across devices.
-- The existing Admin PIN is still a browser-side legacy gate, not real authentication. Do not treat it as secure and do not rely on it to protect student records.
-- Supabase SQL foundation is in `supabase/schema.sql`. It is not yet connected to the app.
+- Course-specific question banks are separated for **IT Skills**, **Soft Skills**, and **Sample Tailoring**.
+- All 50 bilingual IT Skills questions are preserved verbatim.
+- The legacy unauthenticated Google Apps Script endpoint (`google_sheets_backend.txt`) has been permanently removed.
+- Client-side local admin fallback uses a first-time browser setup passcode stored only as a salted **SHA-256** hash (`crypto.subtle`) — no default PIN is shipped in source code.
+- When Supabase is not configured, student attempts and daily activity continue working offline in browser `localStorage` (`novaquiz_app_state_v1`, automatically migrating any legacy records from `rmbjs_quiz_github_v3`).
 
-## What is required to finish secure multi-device storage
+## Steps to Connect Multi-Device Supabase Backend
 
-1. Create a Supabase project.
-2. Run `supabase/schema.sql` in the Supabase SQL Editor.
-3. Create the admin account using Supabase Authentication.
-4. Add that account's UUID to `public.admin_users` using the SQL Editor:
-
+1. **Create a Supabase project** (free tier).
+2. **Apply Database Schema & RLS**:
+   Run [`supabase/schema.sql`](./supabase/schema.sql) (or [`supabase/migrations/20261203000001_novaquiz_schema.sql`](./supabase/migrations/20261203000001_novaquiz_schema.sql)) in the Supabase SQL Editor.
+3. **Create Admin User & Allow-List**:
+   Create an admin account in **Supabase Authentication → Users**, copy its User UUID, and insert it into `public.admin_users`:
    ```sql
    insert into public.admin_users (user_id)
    values ('YOUR_AUTH_USER_UUID');
    ```
+4. **Deploy the Submission Edge Function**:
+   Deploy [`supabase/functions/submit-quiz-attempt/index.ts`](./supabase/functions/submit-quiz-attempt/index.ts):
+   ```bash
+   supabase functions deploy submit-quiz-attempt
+   ```
+   Optional: set `TURNSTILE_SECRET_KEY` in Edge Function secrets if you enable Cloudflare Turnstile verification.
+   Supabase automatically injects `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` inside the Edge Function runtime.
+5. **Connect the Frontend**:
+   Add only your **Supabase Project URL** and **Publishable / Anon Key** either in [`assets/js/novaquiz-config.js`](./assets/js/novaquiz-config.js) or inside **Admin Panel → Settings & Backend**.
 
-5. Deploy a Supabase Edge Function for student submissions. The function must validate the payload, apply rate limiting/CAPTCHA, and insert using the server-side `service_role` key. Do not create an anonymous INSERT policy on `quiz_attempts`.
-6. Connect the browser app to Supabase Auth for the admin dashboard and call the Edge Function for student submissions.
-7. Test that anonymous visitors cannot read or delete results, authenticated non-admins cannot read results, and only allow-listed admins can view/delete results.
+## Secret Handling Rules
 
-## Secrets
-
-- The Supabase project URL and publishable/anon key can be used in the public client when RLS is correctly configured.
-- The `service_role` key is a secret. Keep it only in Supabase Edge Function secrets. Never paste it into `index.html`, GitHub, or chat.
-
-## Before production
-
-The current front end is a static GitHub Pages app. The secure backend integration is a separate required deployment step; this project must not be described as having secure multi-device results until that step is completed and tested.
+- **Safe for browser clients (with RLS enabled):** Supabase Project URL and Publishable / Anon Key.
+- **Strictly Server-Side Only:** `service_role` key, database passwords, and `TURNSTILE_SECRET_KEY`. Never commit them to GitHub, HTML, or client JS.

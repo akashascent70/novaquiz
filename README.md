@@ -13,7 +13,7 @@ Created by **Kuldeep Kumar Yadav** for **RMBJS Computer Training Center**, **Nov
 
 ## Project Structure
 
-- `/` (`index.html`), `/it-skills-quiz/`, `/soft-skills-quiz/`, `/sample-tailoring-quiz/`, `/study-guide/`, `/faq/`, `/404.html`
+- `/` (`index.html`), `/it-skills-quiz/`, `/soft-skills-quiz/`, `/sample-tailoring-quiz/`, `/study-guide/`, `/404.html`
 - `assets/css/novaquiz.css` — Compiled & minified Tailwind CSS + custom rules (no CDN bloat)
 - `assets/js/novaquiz-core.js` — Pure scoring, storage migration (`rmbjs_quiz_github_v3` → `novaquiz_app_state_v1`), streak & analytics logic
 - `assets/js/novaquiz-questions-it.js` — 50 bilingual IT Skills questions

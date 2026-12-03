@@ -39,7 +39,6 @@ const requiredFiles = [
   'soft-skills-quiz/index.html',
   'sample-tailoring-quiz/index.html',
   'study-guide/index.html',
-  'faq/index.html',
   'favicon.svg',
   'site.webmanifest',
   'robots.txt',

@@ -10,7 +10,6 @@ const INDEXABLE_PAGES = [
   { file: 'soft-skills-quiz/index.html', url: `${SITE_BASE}/soft-skills-quiz/` },
   { file: 'sample-tailoring-quiz/index.html', url: `${SITE_BASE}/sample-tailoring-quiz/` },
   { file: 'study-guide/index.html', url: `${SITE_BASE}/study-guide/` },
-  { file: 'faq/index.html', url: `${SITE_BASE}/faq/` },
 ];
 
 const ALL_HTML_FILES = [...INDEXABLE_PAGES.map((p) => p.file), '404.html'];

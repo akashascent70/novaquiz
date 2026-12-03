@@ -318,7 +318,6 @@ try {
       '/soft-skills-quiz/',
       '/sample-tailoring-quiz/',
       '/study-guide/',
-      '/faq/',
       '/404.html',
     ];
     const viewports = [

@@ -28,12 +28,20 @@
     subtitle: 'Free bilingual (English & Hindi) online practice tests in IT Skills, Soft Skills, and Sample Tailoring — with auto-resume and daily streak tracking.',
     timerMinutes: 30,
     passPercent: 40,
-    questionsPerQuiz: 50,
+    questionsPerQuiz: 0, // 0 = Dynamic (uses all uploaded questions in the selected course bank)
     shuffleQuestions: true,
     autoResetNextDay: false,
     supabaseUrl: '',
     supabaseAnonKey: '',
   };
+
+  function getEffectiveQuestionCount(settings, availableCount) {
+    const avail = Math.max(0, Number(availableCount || 0));
+    if (avail === 0) return 0;
+    const limit = settings && settings.questionsPerQuiz !== undefined ? Number(settings.questionsPerQuiz) : 0;
+    if (!Number.isFinite(limit) || limit <= 0) return avail;
+    return Math.min(avail, Math.round(limit));
+  }
 
   function clone(value) {
     return JSON.parse(JSON.stringify(value));
@@ -214,13 +222,20 @@
 
   function sanitizeSettings(rawSettings) {
     const src = rawSettings && typeof rawSettings === 'object' ? rawSettings : {};
+    const rawLimit = src.questionsPerQuiz === undefined || src.questionsPerQuiz === null || src.questionsPerQuiz === ''
+      ? DEFAULT_SETTINGS.questionsPerQuiz
+      : Number(src.questionsPerQuiz);
+    const questionsPerQuiz = Number.isFinite(rawLimit) && rawLimit >= 0
+      ? Math.min(1000, Math.round(rawLimit))
+      : DEFAULT_SETTINGS.questionsPerQuiz;
+
     return {
       brandName: String(src.brandName || DEFAULT_SETTINGS.brandName).trim() || DEFAULT_SETTINGS.brandName,
       centerName: String(src.centerName || DEFAULT_SETTINGS.centerName).trim() || DEFAULT_SETTINGS.centerName,
       subtitle: String(src.subtitle || DEFAULT_SETTINGS.subtitle).trim() || DEFAULT_SETTINGS.subtitle,
       timerMinutes: Math.max(1, Math.min(180, Number(src.timerMinutes) || DEFAULT_SETTINGS.timerMinutes)),
       passPercent: Math.max(1, Math.min(100, Number(src.passPercent) || DEFAULT_SETTINGS.passPercent)),
-      questionsPerQuiz: Math.max(1, Math.min(200, Number(src.questionsPerQuiz) || DEFAULT_SETTINGS.questionsPerQuiz)),
+      questionsPerQuiz,
       shuffleQuestions: src.shuffleQuestions !== undefined ? Boolean(src.shuffleQuestions) : DEFAULT_SETTINGS.shuffleQuestions,
       autoResetNextDay: src.autoResetNextDay !== undefined ? Boolean(src.autoResetNextDay) : DEFAULT_SETTINGS.autoResetNextDay,
       supabaseUrl: String(src.supabaseUrl || '').trim().replace(/\/+$/, ''),
@@ -232,7 +247,7 @@
     const itBank = Array.isArray(defaultItQuestions) ? clone(defaultItQuestions) : [];
     const today = todayStr || getLocalDateStr();
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       migratedFrom: null,
       settings: clone(DEFAULT_SETTINGS),
       selectedCourse: 'it',
@@ -282,6 +297,8 @@
     const mergedSettings = sanitizeSettings({
       ...DEFAULT_SETTINGS,
       ...legacySettings,
+      // Upgrade legacy static 50-question cap to dynamic (0 = all uploaded questions)
+      questionsPerQuiz: Number(legacySettings.questionsPerQuiz) === 50 ? 0 : legacySettings.questionsPerQuiz,
       // Prevent legacy autoResetNextDay=true from wiping migrated banks unexpectedly on first load
       autoResetNextDay: false,
     });
@@ -303,7 +320,7 @@
       : [];
 
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       migratedFrom: LEGACY_STORAGE_KEY,
       settings: mergedSettings,
       selectedCourse,
@@ -352,10 +369,15 @@
       };
     }
 
+    const normalizedSettings = sanitizeSettings(rawState.settings);
+    if ((Number(rawState.schemaVersion || 1) < 2) && normalizedSettings.questionsPerQuiz === 50) {
+      normalizedSettings.questionsPerQuiz = 0;
+    }
+
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       migratedFrom: rawState.migratedFrom || null,
-      settings: sanitizeSettings(rawState.settings),
+      settings: normalizedSettings,
       selectedCourse,
       activeDate: String(rawState.activeDate || todayStr || getLocalDateStr()),
       courseBanks,
@@ -443,9 +465,9 @@
   function createActiveQuizState({ student, courseId, questionPool, settings, randomFn, now }) {
     const pool = Array.isArray(questionPool) ? questionPool : [];
     const safeCourse = normalizeCourseId(courseId);
-    const limit = Math.max(1, Number(settings && settings.questionsPerQuiz) || 50);
+    const limit = getEffectiveQuestionCount(settings, pool.length);
     const ordered = settings && settings.shuffleQuestions ? shuffleArray(pool, randomFn) : [...pool];
-    const selectedQuestions = ordered.slice(0, Math.min(limit, ordered.length));
+    const selectedQuestions = ordered.slice(0, limit);
     const totalSeconds = Math.max(60, Math.round((Number(settings && settings.timerMinutes) || 30) * 60));
     const ts = typeof now === 'number' ? now : Date.now();
 
@@ -880,6 +902,7 @@
     COURSE_LABELS,
     COURSE_FULL_LABELS,
     DEFAULT_SETTINGS,
+    getEffectiveQuestionCount,
     getLocalDateStr,
     addDaysToDateStr,
     normalizePhone,

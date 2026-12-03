@@ -281,3 +281,40 @@ test('buildResultsCsv formats and escapes CSV cells cleanly', () => {
   assert.ok(lines[1].includes('"PASS"'));
 });
 
+test('dynamic question count supports 100+ uploaded questions and upgrades v1 50-cap cleanly', () => {
+  const pool100 = Array.from({ length: 100 }, (_, i) => ({
+    id: `dyn_${i + 1}`,
+    topic: 'Basics',
+    prompt: `Dynamic Question ${i + 1}?`,
+    choices: ['A', 'B', 'C', 'D'],
+    correctIndex: i % 4,
+  }));
+
+  assert.equal(Core.getEffectiveQuestionCount({ questionsPerQuiz: 0 }, 100), 100);
+  assert.equal(Core.getEffectiveQuestionCount({ questionsPerQuiz: 0 }, 17), 17);
+  assert.equal(Core.getEffectiveQuestionCount({ questionsPerQuiz: 30 }, 100), 30);
+
+  const quiz100 = Core.createActiveQuizState({
+    student: { name: 'Riya', phone: '9876543210' },
+    courseId: 'soft',
+    questionPool: pool100,
+    settings: { questionsPerQuiz: 0, timerMinutes: 30, shuffleQuestions: false },
+  });
+  assert.equal(quiz100.questions.length, 100);
+
+  const storage = createMockStorage({
+    [Core.STORAGE_KEY]: JSON.stringify({
+      schemaVersion: 1,
+      settings: { questionsPerQuiz: 50, timerMinutes: 30, passPercent: 40 },
+      selectedCourse: 'soft',
+      activeDate: '2026-12-03',
+      courseBanks: { it: IT_QUESTIONS, soft: pool100, tailoring: [] },
+      attempts: [],
+    }),
+  });
+  const { state } = Core.loadOrMigrateState(storage, IT_QUESTIONS, '2026-12-03');
+  assert.equal(state.schemaVersion, 2);
+  assert.equal(state.settings.questionsPerQuiz, 0);
+  assert.equal(Core.getEffectiveQuestionCount(state.settings, state.questions.length), 100);
+});
+

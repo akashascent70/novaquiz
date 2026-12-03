@@ -237,6 +237,37 @@ try {
     ]);
     assert.equal(qDownload.suggestedFilename(), 'novaquiz_it_questions.json');
 
+    // Dynamic 100-question JSON upload test on Soft Skills
+    await page.selectOption('#admin-course-selector', 'soft');
+    const mock100 = Array.from({ length: 100 }, (_, i) => ({
+      topic: 'Basics',
+      prompt: `Dynamic Soft Q${i + 1}?`,
+      choices: ['Opt 1', 'Opt 2', 'Opt 3', 'Opt 4'],
+      correctIndex: i % 4,
+    }));
+    await page.setInputFiles('#input-import-questions', {
+      name: 'soft_100.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(mock100), 'utf8'),
+    });
+    await page.waitForTimeout(200);
+    await page.click('#admin-logout-btn');
+    await page.waitForSelector('#view-student-register:not(.hidden)');
+    await page.selectOption('#reg-course', 'soft');
+    assert.equal(await page.textContent('#info-q-count'), '100', 'Student panel should dynamically display 100 questions');
+    assert.equal(await page.textContent('#reg-quiz-summary'), '100 Questions • 30 Mins');
+    await page.click('#btn-start-quiz');
+    await page.waitForSelector('#view-student-quiz:not(.hidden)');
+    assert.equal(await page.locator('#quiz-palette-grid button').count(), 100, 'Active quiz palette should render all 100 uploaded questions');
+    await page.click('#header-student-logout-btn');
+    await page.waitForSelector('#confirm-modal:not(.hidden)');
+    await page.click('#confirm-ok-btn');
+    await page.click('#nav-admin-btn');
+    await page.fill('#admin-supa-email', 'admin@novaquiz.test');
+    await page.fill('#admin-supa-password', 'E2EMockPass1');
+    await page.click('#admin-supabase-login-form button[type="submit"]');
+    await page.waitForSelector('#view-admin-dashboard:not(.hidden)');
+
     await page.click('[data-admin-tab="results"]');
     await page.waitForSelector('#admin-tab-results:not(.hidden)');
     assert.equal(await page.textContent('#admin-stat-active-students'), '1');

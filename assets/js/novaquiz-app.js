@@ -186,7 +186,7 @@
     if (footerAttribution) footerAttribution.textContent = `NovaQuiz — Powered by ${s.centerName}`;
 
     const avail = appData.questions.length;
-    const maxQ = Math.min(s.questionsPerQuiz, avail);
+    const maxQ = Core.getEffectiveQuestionCount(s, avail);
     const courseLabel = Core.COURSE_LABELS[appData.selectedCourse] || 'IT Skills';
 
     const courseStatus = document.getElementById('course-bank-status');
@@ -1619,6 +1619,7 @@
         } else {
           appData.questions = parsed.questions;
           appData.activeDate = Core.getLocalDateStr();
+          appData.settings.questionsPerQuiz = 0; // Dynamic: reflect uploaded bank count automatically
           persistState();
           renderAdminQuestions();
           syncRegistrationAndBrandingUI();
@@ -1683,13 +1684,14 @@
     // Admin Settings Form
     document.getElementById('admin-settings-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const qLimitRaw = document.getElementById('set-q-limit').value;
       appData.settings = Core.sanitizeSettings({
         ...appData.settings,
         centerName: document.getElementById('set-center-name').value.trim(),
         subtitle: document.getElementById('set-center-subtitle').value.trim(),
         timerMinutes: Number(document.getElementById('set-timer').value),
         passPercent: Number(document.getElementById('set-pass').value),
-        questionsPerQuiz: Number(document.getElementById('set-q-limit').value),
+        questionsPerQuiz: qLimitRaw === '' ? 0 : Number(qLimitRaw),
         shuffleQuestions: document.getElementById('set-shuffle').checked,
         autoResetNextDay: document.getElementById('set-auto-reset').checked,
         supabaseUrl: document.getElementById('set-supabase-url').value.trim(),

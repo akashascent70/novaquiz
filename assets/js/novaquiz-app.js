@@ -1237,10 +1237,14 @@
   async function syncCourseBanksAndPublishOnAdminLogin() {
     if (!Supa || !appData) return;
     const res = await Supa.fetchCloudBanksAndSettings(appData.settings);
-    if (!res || !res.ok) return;
+    if (!res || !res.ok) {
+      showToast('Could not connect to Supabase course_banks table. Check SQL migration or connection.', 'warning');
+      return;
+    }
 
     const remoteBanks = res.banksByCourse || {};
     let autoPublishedCount = 0;
+    let publishErrorMsg = '';
 
     for (const cid of ['it', 'soft', 'tailoring']) {
       const localList = cid === appData.selectedCourse
@@ -1259,7 +1263,11 @@
 
       if (shouldPushLocal) {
         const pushRes = await publishCourseBankToCloud(cid, true);
-        if (pushRes.synced) autoPublishedCount += 1;
+        if (pushRes.synced) {
+          autoPublishedCount += 1;
+        } else if (!publishErrorMsg) {
+          publishErrorMsg = pushRes.message || pushRes.reason || 'Cloud sync failed';
+        }
       } else if (remote) {
         cloudBankSyncMap[cid] = true;
       }
@@ -1288,7 +1296,9 @@
       renderAdminQuestions();
       populateAdminSettings();
     }
-    if (autoPublishedCount > 0) {
+    if (publishErrorMsg) {
+      showToast(`Cloud publish issue: ${publishErrorMsg}`, 'warning');
+    } else if (autoPublishedCount > 0) {
       showToast(`Published ${autoPublishedCount} local uploaded course bank${autoPublishedCount > 1 ? 's' : ''} live to Supabase!`, 'success');
     }
   }
@@ -1326,8 +1336,10 @@
         const courseLabel = Core.COURSE_LABELS[safeCourse] || safeCourse;
         if (bankSyncRes.synced) {
           showToast(`Replaced ${courseLabel} with ${parsed.validCount} valid questions & synced live${warn}.`, 'success');
-        } else if (bankSyncRes.reason === 'session_expired') {
+        } else if (bankSyncRes.reason === 'session_expired' || bankSyncRes.reason === 'not_authenticated') {
           showToast(`Replaced ${courseLabel} locally (${parsed.validCount} Qs), but Admin session expired — re-login & click Sync All.`, 'warning');
+        } else if (bankSyncRes.reason === 'http_error' || bankSyncRes.reason === 'network_error') {
+          showToast(`Saved ${courseLabel} locally (${parsed.validCount} Qs), but Supabase sync failed (${bankSyncRes.status || bankSyncRes.reason}).`, 'warning');
         } else {
           showToast(`Replaced ${courseLabel} with ${parsed.validCount} valid questions${warn}.`, 'success');
         }

@@ -1,24 +1,38 @@
-# RMBJS Skill Assessment
+# NovaQuiz – Free Online Quiz & Practice Tests
 
-A static training-center assessment app for:
-- IT Skills / Computer Skills
-- Soft Skills
-- Sample Tailoring
+Powered by **RMBJS Computer Training Center**, **NovaQuiz** is a fast, mobile-first, SEO-optimized bilingual (English & Hindi) online assessment portal.
 
-## Existing IT question bank
+## Tracks & Features
 
-The original 50 IT Skills questions and their correct-answer indices are preserved exactly. Soft Skills and Sample Tailoring banks are intentionally empty until the center uploads its own question files.
+- **IT Skills / Computer Skills (`it`)**: 50 bilingual English + Hindi questions across 5 core modules (*Keyboard Shortcuts*, *Computer Fundamentals*, *Internet & Email*, *Hardware & Software*, *MS Office*).
+- **Soft Skills (`soft`)**: Configurable training-center assessment track (starts empty until imported by instructors).
+- **Sample Tailoring (`tailoring`)**: Configurable vocational assessment track (starts empty until imported by instructors).
+- **Persistent Session & Anti-Drop Auto-Resume**: Automatically saves course, question order, current index, answers, marked-for-review flags, and remaining timer across phone calls, refreshes, and Back navigation.
+- **My Daily Activity Dashboard**: Daily streak counter, today's quiz stats, 14-day practice calendar, answer key review, and printable `novaquiz_certificate_<id>.pdf` score cards.
+- **Admin Dashboard & Daily Analytics**: Date/course filters, daily active students, `novaquiz_student_results_<date>.csv` export, JSON question bank import/export (`novaquiz_<course>_questions.json`), optional next-day auto-reset (preserving student records), and Supabase RLS integration.
 
-## Run locally
+## Project Structure
 
-Open `index.html` in a modern browser or deploy the folder to GitHub Pages.
+- `/` (`index.html`), `/it-skills-quiz/`, `/soft-skills-quiz/`, `/sample-tailoring-quiz/`, `/study-guide/`, `/faq/`, `/404.html`
+- `assets/css/novaquiz.css` — Compiled & minified Tailwind CSS + custom rules (no CDN bloat)
+- `assets/js/novaquiz-core.js` — Pure scoring, storage migration (`rmbjs_quiz_github_v3` → `novaquiz_app_state_v1`), streak & analytics logic
+- `assets/js/novaquiz-questions-it.js` — 50 bilingual IT Skills questions
+- `assets/js/novaquiz-app.js` — Quiz engine, session resilience, Daily Activity & Admin UI
+- `assets/js/novaquiz-supabase.js` — Optional authenticated Supabase REST & Edge Function integration
+- `supabase/schema.sql`, `supabase/migrations/`, `supabase/functions/submit-quiz-attempt/` — Secure Postgres/RLS & Edge Function backend
 
-## Upload questions
+## Local Development & Tests
 
-Open Admin Panel → Questions Bank, choose the course bank, then use **Import JSON (Replace)**. Uploads replace only the selected course bank, not the other two banks.
+```bash
+npm install
+npm run build      # Compiles & minifies assets/css/novaquiz.css
+npm run test:unit  # Runs Node unit tests
+npm run test:seo   # Audits links, canonicals, sitemap.xml, robots.txt, JSON-LD, secrets
+npm run test:e2e   # Runs Playwright headless Chromium end-to-end suite
+```
 
-JSON format: an array of objects with `prompt` (or `question`), `choices` (or `options`, exactly four entries), and `correctIndex` (0–3). An optional `topic` is supported.
+## Security Notes
 
-## Important security status
-
-Student results are currently stored in the current browser only. The legacy public Google Apps Script sync was disabled because it exposed student records. The Supabase SQL foundation and setup instructions are in `supabase/schema.sql` and `SECURE_BACKEND_SETUP.md`; the secure backend is not yet connected. The current browser-side Admin PIN is not secure authentication.
+- Legacy unauthenticated Google Apps Script endpoints (`google_sheets_backend.txt`) have been removed.
+- No default Admin PIN or secret keys exist in client source code.
+- See [`SECURE_BACKEND_SETUP.md`](./SECURE_BACKEND_SETUP.md) to connect Supabase Auth + RLS + Edge Function submissions.

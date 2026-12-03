@@ -821,10 +821,14 @@
   }
 
   // ==================== ADMIN PANEL & SECURITY ====================
+  let preferLocalAdminMode = false;
+
   function renderAdminLoginMode() {
     const supaCfg = Supa ? Supa.resolveConfig(appData.settings) : { configured: false };
     const supaForm = document.getElementById('admin-supabase-login-form');
     const localForm = document.getElementById('admin-local-login-form');
+    const modeSwitchWrap = document.getElementById('admin-auth-mode-switch');
+    const toggleBtn = document.getElementById('btn-toggle-local-admin');
     const modeHeading = document.getElementById('admin-login-mode-title');
     const modeDesc = document.getElementById('admin-login-mode-desc');
     const localLabel = document.getElementById('admin-pin-label');
@@ -837,11 +841,21 @@
     if (confirmInput) confirmInput.value = '';
 
     if (supaCfg.configured) {
-      if (supaForm) supaForm.classList.remove('hidden');
-      if (localForm) localForm.classList.add('hidden');
-      if (modeHeading) modeHeading.textContent = 'Supabase Admin Login';
-      if (modeDesc) modeDesc.textContent = 'Sign in with your Supabase allow-listed admin email and password.';
-      return;
+      if (modeSwitchWrap) modeSwitchWrap.classList.remove('hidden');
+      if (toggleBtn) {
+        toggleBtn.textContent = preferLocalAdminMode
+          ? 'Use Supabase Cloud Admin Sign-In instead'
+          : 'Or use Local Browser Passcode (offline mode)';
+      }
+      if (!preferLocalAdminMode) {
+        if (supaForm) supaForm.classList.remove('hidden');
+        if (localForm) localForm.classList.add('hidden');
+        if (modeHeading) modeHeading.textContent = 'Supabase Admin Login';
+        if (modeDesc) modeDesc.textContent = 'Sign in with your Supabase allow-listed admin email and password.';
+        return;
+      }
+    } else if (modeSwitchWrap) {
+      modeSwitchWrap.classList.add('hidden');
     }
 
     if (supaForm) supaForm.classList.add('hidden');
@@ -1532,6 +1546,14 @@
     }
 
     // Admin Login Handlers (Local SHA-256 or Supabase Auth)
+    const toggleLocalAdminBtn = document.getElementById('btn-toggle-local-admin');
+    if (toggleLocalAdminBtn) {
+      toggleLocalAdminBtn.addEventListener('click', () => {
+        preferLocalAdminMode = !preferLocalAdminMode;
+        renderAdminLoginMode();
+      });
+    }
+
     const localLoginForm = document.getElementById('admin-local-login-form');
     if (localLoginForm) {
       localLoginForm.addEventListener('submit', async (e) => {

@@ -60,14 +60,17 @@
     }
 
     const endpoint = `${cfg.url}/functions/v1/submit-quiz-attempt`;
+    const headers = {
+      'Content-Type': 'application/json',
+      apikey: cfg.anonKey,
+    };
+    if (cfg.anonKey.startsWith('eyJ')) {
+      headers.Authorization = `Bearer ${cfg.anonKey}`;
+    }
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: cfg.anonKey,
-          Authorization: `Bearer ${cfg.anonKey}`,
-        },
+        headers,
         body: JSON.stringify({
           student_name: attempt.studentName,
           mobile_number: attempt.phone,

@@ -821,61 +821,20 @@
   }
 
   // ==================== ADMIN PANEL & SECURITY ====================
-  let preferLocalAdminMode = false;
-
   function renderAdminLoginMode() {
     const supaCfg = Supa ? Supa.resolveConfig(appData.settings) : { configured: false };
-    const supaForm = document.getElementById('admin-supabase-login-form');
-    const localForm = document.getElementById('admin-local-login-form');
-    const modeSwitchWrap = document.getElementById('admin-auth-mode-switch');
-    const toggleBtn = document.getElementById('btn-toggle-local-admin');
     const modeHeading = document.getElementById('admin-login-mode-title');
     const modeDesc = document.getElementById('admin-login-mode-desc');
-    const localLabel = document.getElementById('admin-pin-label');
-    const confirmWrap = document.getElementById('admin-pin-confirm-wrap');
-    const confirmInput = document.getElementById('admin-pin-confirm');
-    const submitBtn = document.getElementById('admin-local-submit-btn');
-    const pinInput = document.getElementById('admin-pin-input');
+    const emailInput = document.getElementById('admin-supa-email');
+    const passInput = document.getElementById('admin-supa-password');
 
-    if (pinInput) pinInput.value = '';
-    if (confirmInput) confirmInput.value = '';
-
-    if (supaCfg.configured) {
-      if (modeSwitchWrap) modeSwitchWrap.classList.remove('hidden');
-      if (toggleBtn) {
-        toggleBtn.textContent = preferLocalAdminMode
-          ? 'Use Supabase Cloud Admin Sign-In instead'
-          : 'Or use Local Browser Passcode (offline mode)';
-      }
-      if (!preferLocalAdminMode) {
-        if (supaForm) supaForm.classList.remove('hidden');
-        if (localForm) localForm.classList.add('hidden');
-        if (modeHeading) modeHeading.textContent = 'Supabase Admin Login';
-        if (modeDesc) modeDesc.textContent = 'Sign in with your Supabase allow-listed admin email and password.';
-        return;
-      }
-    } else if (modeSwitchWrap) {
-      modeSwitchWrap.classList.add('hidden');
-    }
-
-    if (supaForm) supaForm.classList.add('hidden');
-    if (localForm) localForm.classList.remove('hidden');
-
-    const isSetup = !appData.localAdminAuth;
-    if (isSetup) {
-      if (modeHeading) modeHeading.textContent = 'First-Time Local Admin Setup';
-      if (modeDesc) modeDesc.textContent = 'Create a local Admin Passcode (min 6 characters) for this browser. Stored only as a salted SHA-256 hash — never in plaintext.';
-      if (localLabel) localLabel.textContent = 'Create Admin Passcode';
-      if (confirmWrap) confirmWrap.classList.remove('hidden');
-      if (confirmInput) confirmInput.required = true;
-      if (submitBtn) submitBtn.textContent = 'Save Passcode & Open Dashboard';
-    } else {
-      if (modeHeading) modeHeading.textContent = 'Admin Panel Login';
-      if (modeDesc) modeDesc.textContent = 'Enter your local Admin Passcode to manage courses, questions, and daily analytics.';
-      if (localLabel) localLabel.textContent = 'Admin Passcode';
-      if (confirmWrap) confirmWrap.classList.add('hidden');
-      if (confirmInput) confirmInput.required = false;
-      if (submitBtn) submitBtn.textContent = 'Login as Admin';
+    if (emailInput) emailInput.value = '';
+    if (passInput) passInput.value = '';
+    if (modeHeading) modeHeading.textContent = 'Admin Panel Login';
+    if (modeDesc) {
+      modeDesc.textContent = supaCfg.configured
+        ? 'Sign in with your Supabase allow-listed admin email and password.'
+        : 'Configure Supabase URL & Anon Key in assets/js/novaquiz-config.js to sign in.';
     }
   }
 
@@ -1129,7 +1088,6 @@
     document.getElementById('set-auto-reset').checked = Boolean(s.autoResetNextDay);
     document.getElementById('set-supabase-url').value = s.supabaseUrl || '';
     document.getElementById('set-supabase-anon-key').value = s.supabaseAnonKey || '';
-    document.getElementById('set-new-admin-pass').value = '';
   }
 
   function openQuestionModal(q) {
@@ -1545,52 +1503,7 @@
       });
     }
 
-    // Admin Login Handlers (Local SHA-256 or Supabase Auth)
-    const toggleLocalAdminBtn = document.getElementById('btn-toggle-local-admin');
-    if (toggleLocalAdminBtn) {
-      toggleLocalAdminBtn.addEventListener('click', () => {
-        preferLocalAdminMode = !preferLocalAdminMode;
-        renderAdminLoginMode();
-      });
-    }
-
-    const localLoginForm = document.getElementById('admin-local-login-form');
-    if (localLoginForm) {
-      localLoginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const pass = document.getElementById('admin-pin-input').value;
-        if (!appData.localAdminAuth) {
-          const confirmPass = document.getElementById('admin-pin-confirm').value;
-          if (pass.trim().length < 6) {
-            showToast('Passcode must be at least 6 characters long.', 'error');
-            return;
-          }
-          if (pass !== confirmPass) {
-            showToast('Passcodes do not match.', 'error');
-            return;
-          }
-          const hashed = await Core.hashPasscode(pass);
-          appData.localAdminAuth = { ...hashed, updatedAt: new Date().toISOString() };
-          persistState();
-          isAdminLoggedIn = true;
-          showToast('Local Admin Passcode saved! Welcome to NovaQuiz Admin.', 'success');
-          showView('view-admin-dashboard');
-          switchAdminTab('overview');
-          return;
-        }
-
-        const valid = await Core.verifyPasscode(pass, appData.localAdminAuth);
-        if (valid) {
-          isAdminLoggedIn = true;
-          showToast('Signed in to NovaQuiz Admin Panel.', 'success');
-          showView('view-admin-dashboard');
-          switchAdminTab('overview');
-        } else {
-          showToast('Incorrect Admin Passcode.', 'error');
-        }
-      });
-    }
-
+    // Admin Login Handler (Supabase Auth)
     const supaLoginForm = document.getElementById('admin-supabase-login-form');
     if (supaLoginForm) {
       supaLoginForm.addEventListener('submit', async (e) => {
@@ -1782,17 +1695,6 @@
         supabaseUrl: document.getElementById('set-supabase-url').value.trim(),
         supabaseAnonKey: document.getElementById('set-supabase-anon-key').value.trim(),
       });
-
-      const newPass = document.getElementById('set-new-admin-pass').value;
-      if (newPass) {
-        if (newPass.trim().length < 6) {
-          showToast('New Admin Passcode must be at least 6 characters.', 'error');
-          return;
-        }
-        const hashed = await Core.hashPasscode(newPass);
-        appData.localAdminAuth = { ...hashed, updatedAt: new Date().toISOString() };
-        document.getElementById('set-new-admin-pass').value = '';
-      }
 
       persistState();
       syncRegistrationAndBrandingUI();

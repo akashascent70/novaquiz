@@ -130,6 +130,31 @@ try {
     const page = await context.newPage();
     // Intercept Supabase requests during automated E2E so test runs remain isolated from production DB
     await page.route('https://*.supabase.co/**', async (route) => {
+      const url = route.request().url();
+      if (url.includes('/auth/v1/token')) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            access_token: 'e2e-mock-token',
+            expires_at: Math.floor(Date.now() / 1000) + 3600,
+            user: { id: 'e2e-admin-uid', email: 'admin@novaquiz.test' },
+          }),
+        });
+        return;
+      }
+      if (url.includes('/rest/v1/admin_users')) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify([{ user_id: 'e2e-admin-uid' }]),
+        });
+        return;
+      }
+      if (url.includes('/rest/v1/quiz_attempts')) {
+        await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+        return;
+      }
       await route.fulfill({
         status: 201,
         contentType: 'application/json',
@@ -193,16 +218,15 @@ try {
     await page.waitForSelector('#activity-dashboard-content:not(.hidden)');
     assert.equal(await page.textContent('#act-today-quizzes'), '1', 'Submitted quiz history must remain preserved after logout/login');
 
-    // Admin First-Time Setup, Question Export & Daily Analytics CSV Export
+    // Admin Supabase Login, Question Export & Daily Analytics CSV Export (no Local Passcode toggle)
     await page.click('#nav-admin-btn');
     await page.waitForSelector('#view-admin-login:not(.hidden)');
-    if (await page.isVisible('#btn-toggle-local-admin')) {
-      await page.click('#btn-toggle-local-admin');
-    }
-    assert.equal(await page.inputValue('#admin-pin-input'), '', 'Admin login must NEVER prefill any PIN');
-    await page.fill('#admin-pin-input', 'SecurePass99');
-    await page.fill('#admin-pin-confirm', 'SecurePass99');
-    await page.click('#admin-local-submit-btn');
+    assert.equal(await page.locator('#admin-local-login-form').count(), 0, 'Local passcode form must be removed');
+    assert.equal(await page.inputValue('#admin-supa-email'), '', 'Admin email must not be prefilled');
+    assert.equal(await page.inputValue('#admin-supa-password'), '', 'Admin password must not be prefilled');
+    await page.fill('#admin-supa-email', 'admin@novaquiz.test');
+    await page.fill('#admin-supa-password', 'E2EMockPass1');
+    await page.click('#admin-supabase-login-form button[type="submit"]');
     await page.waitForSelector('#view-admin-dashboard:not(.hidden)');
 
     await page.click('[data-admin-tab="questions"]');

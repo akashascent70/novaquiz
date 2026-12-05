@@ -1,0 +1,22 @@
+[
+  {"id":"mf1","topic":"Introduction to Computers","prompt":"Computer ka 'Brain' kise kaha jata hai? / Which part is called the Brain of the Computer?","choices":["Monitor","CPU (Central Processing Unit)","Keyboard","UPS"],"correctIndex":1},
+  {"id":"mf2","topic":"Hardware & Software","prompt":"MS Word, Chrome aur Windows kis category mein aate hain? / Which category do MS Word and Windows belong to?","choices":["Hardware","Software","Output Device","Cable"],"correctIndex":1},
+  {"id":"mf3","topic":"Input & Output","prompt":"Paper document ko scan karke computer mein image banane ke liye kaun-sa device use hota hai?","choices":["Printer","Scanner","Speaker","Plotter"],"correctIndex":1},
+  {"id":"mf4","topic":"Memory Units","prompt":"1 Gigabyte (GB) kitne Megabytes (MB) ke barabar hota hai?","choices":["100 MB","512 MB","1000 MB","1024 MB"],"correctIndex":3},
+  {"id":"mf5","topic":"RAM & Storage","prompt":"Bijli jane par kis memory ka unsaved data mit jata hai (Volatile Memory)?","choices":["Hard Disk","SSD","RAM","Pen Drive"],"correctIndex":2},
+  {"id":"mf6","topic":"Operating System","prompt":"Windows mein delete ki gayi files sabse pehle kahan jati hain?","choices":["Recycle Bin","Documents","Downloads","Control Panel"],"correctIndex":0},
+  {"id":"mf7","topic":"Files & Folders","prompt":"Ek PDF document ka default file extension kya hota hai?","choices":[".docx",".pdf",".xlsx",".zip"],"correctIndex":1},
+  {"id":"mf8","topic":"Files & Folders","prompt":"Multiple files ko ek chhote single package mein compress karne ke liye kaunsa format use hota hai?","choices":[".exe",".zip",".jpg",".mp3"],"correctIndex":1},
+  {"id":"mf9","topic":"Keyboard Shortcuts","prompt":"File ko move (Cut) karne ki shortcut key kya hai?","choices":["Ctrl + C","Ctrl + V","Ctrl + X","Ctrl + Z"],"correctIndex":2},
+  {"id":"mf10","topic":"Keyboard Shortcuts","prompt":"Kisi folder mein saari files ek saath select karne ke liye kaunsi key dabate hain?","choices":["Ctrl + A","Ctrl + S","Ctrl + F","Ctrl + P"],"correctIndex":0},
+  {"id":"mf11","topic":"Keyboard Shortcuts","prompt":"Windows desktop ya webpage ko refresh karne ki Function key kaunsi hai?","choices":["F1","F2","F5","F12"],"correctIndex":2},
+  {"id":"mf12","topic":"Keyboard Shortcuts","prompt":"Kisi file ya folder ka naam badalne (Rename) ki shortcut key kya hai?","choices":["F2","F4","F8","Alt + Tab"],"correctIndex":0},
+  {"id":"mf13","topic":"Internet & Browsers","prompt":"Website address likhne ke liye browser mein upar wale box ko kya kehte hain?","choices":["Taskbar","Address Bar","Status Bar","Start Menu"],"correctIndex":1},
+  {"id":"mf14","topic":"Internet & Browsers","prompt":"URL ka full form kya hota hai?","choices":["Uniform Resource Locator","Universal Read Link","User Reference List","United Router Link"],"correctIndex":0},
+  {"id":"mf15","topic":"Email Basics","prompt":"Email bhejte waqt doosre logon ko copy bhejne ke liye (jahan sab email IDs dikhti hain) kya use karte hain?","choices":["Subject","CC (Carbon Copy)","Draft","Trash"],"correctIndex":1},
+  {"id":"mf16","topic":"Online Safety","prompt":"Kisi unknown link ya call par apna OTP aur bank password batana kya kehlata hai?","choices":["Backup","Phishing / Scam risk","Encryption","Formatting"],"correctIndex":1},
+  {"id":"mf17","topic":"MS Word","prompt":"MS Word file save karne par default extension kya lagta hai?","choices":[".xlsx",".pptx",".docx",".txt"],"correctIndex":2},
+  {"id":"mf18","topic":"MS Excel","prompt":"MS Excel mein koi bhi formula kis sign se shuru hota hai?","choices":["@","#","=","+"],"correctIndex":2},
+  {"id":"mf19","topic":"MS PowerPoint","prompt":"PowerPoint mein Full Screen Slide Show shuru karne ki key kya hai?","choices":["F1","F5","Ctrl + P","Esc"],"correctIndex":1},
+  {"id":"mf20","topic":"Troubleshooting","prompt":"Agar computer hang ho jaye aur program band na ho, toh kaunsa shortcut Task Manager kholne mein madad karta hai?","choices":["Ctrl + Shift + Esc","Ctrl + B","Alt + S","Shift + Enter"],"correctIndex":0}
+]

@@ -1,0 +1,216 @@
+{
+  "id": "other-courses",
+  "title": "Other Skill Tracks & Foundations",
+  "subtitle": "IT Skills, Soft Skills, Tailoring, Typing & Keyboard Mastery, aur Internet Digital Literacy — real bilingual study modules & direct practice assessments.",
+  "routePath": "learn/other-courses/",
+  "finalQuizId": "it",
+  "modules": [
+    {
+      "id": "ot-m1",
+      "title": "Track 1: IT Skills & Computer Literacy",
+      "lessons": [
+        {
+          "id": "ot-it-1",
+          "shortTitle": "IT Skills Quick Primer",
+          "title": "IT Skills: Core Computer, Memory & Office Concepts",
+          "objective": "50-question aur 100-question IT Skills assessment ke main topics ki fast tayyari.",
+          "intro": "IT Skills track aapko job interviews aur basic computer skill exams ke liye tayyar karta hai. Ismein Computer Fundamentals, Hardware/Software, Shortcuts, MS Office aur Internet ke practical sawaal aate hain.",
+          "steps": [
+            "CPU, RAM, ROM aur Secondary Storage (HDD/SSD) ka exact kaam yaad karein.",
+            "Memory conversions (Bit → Byte → KB → MB → GB) aur file extensions (.docx, .xlsx, .pptx, .pdf) revise karein.",
+            "Neeche diye Launch Assessment Quiz button se IT Skills Quiz attempt karein."
+          ],
+          "example": "Job test mein aksar poocha jata hai: 'Excel mein Row aur Column ke milne se kya banta hai?' — Answer hai Cell, aur har formula '=' se shuru hota hai.",
+          "visual": {
+            "type": "table",
+            "title": "IT Skills Top 5 Exam Facts",
+            "headers": ["Topic", "Key Fact"],
+            "rows": [
+              ["Fundamentals", "Bit = smallest unit; 1 Byte = 8 Bits; CPU = Brain"],
+              ["Shortcuts", "Ctrl+C/V/X/Z/Y/S/P/F, F5 (Refresh), Alt+F4 (Close)"],
+              ["MS Office", ".docx (Word), .xlsx (Excel), .pptx (PowerPoint), = (Formula)"],
+              ["Internet", "WWW, URL, HTTP/HTTPS, LAN, @ in Email, Spam"]
+            ]
+          },
+          "commonMistakes": [
+            "Ctrl+X (Cut) aur Ctrl+C (Copy) mein confuse hona.",
+            "Web Browser (Chrome) aur Search Engine (Google) ko ek manna."
+          ],
+          "quickRevision": ["IT Skills Quiz has 50–100 bilingual questions with 40% passing mark."],
+          "miniTask": "IT Skills Quiz start karne se pehle upar diye table ke saare 4 rows padhkar yaad karein.",
+          "quizId": "it",
+          "practiceQuiz": [
+            {"prompt": "Excel mein Row aur Column ke intersection se bane box ko kya kehte hain?", "choices": ["Slide", "Cell", "Document", "Folder"], "correctIndex": 1},
+            {"prompt": "PowerPoint Slide Show shuru karne ki shortcut key kya hai?", "choices": ["F2", "F5", "F7", "F12"], "correctIndex": 1},
+            {"prompt": "LAN ka poora naam kya hota hai?", "choices": ["Large Area Network", "Local Area Network", "Long Access Node", "Line Area Net"], "correctIndex": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ot-m2",
+      "title": "Track 2: Soft Skills & Workplace Communication",
+      "lessons": [
+        {
+          "id": "ot-soft-1",
+          "shortTitle": "Communication & Active Listening",
+          "title": "Workplace Communication, Etiquette & Interview Skills",
+          "objective": "Active listening, body language, teamwork, time management aur interview confidence seekhna.",
+          "intro": "Technical knowledge ke saath-saath achha vyavhaar (Soft Skills) aapki job selection aur growth mein 50% role nibhata hai. Saamne wale ki baat dhyan se sunna aur vinamrata se baat karna sabse bada skill hai.",
+          "steps": [
+            "Active Listening: Jab senior ya client bole, toh beech mein toke bina poora dhyan dein aur phone side rakhein.",
+            "Body Language: Polite eye contact, seedha posture aur halka smile confidence dikhata hai.",
+            "Time Management: Office mein samay se 10 minute pehle pahunchna aur kaam ki priority list banana.",
+            "Teamwork: Galti hone par blame karne ke bajay solution dhoondhna."
+          ],
+          "example": "Job interview mein agar aapko kisi sawaal ka answer nahi aata, toh jhooth bolne ke bajay vinamrata se kahein: 'Sir/Ma'am, is topic par abhi meri knowledge limited hai, lekin main ise jaldi seekh loonga.'",
+          "visual": {
+            "type": "table",
+            "title": "Professional Soft Skills Checklist",
+            "headers": ["Area", "Do (Karein)", "Avoid (Bachein)"],
+            "rows": [
+              ["Listening", "Eye contact & short notes", "Beech mein tokna ya phone dekhna"],
+              ["Greeting", "Polite 'Good Morning / Namaste'", "Chupchap nikal jana"],
+              ["Teamwork", "Help & clear updates", "Credit lena ya blame game"],
+              ["Interview", "Clean dress, honest answers", "Late aana ya over-confident hona"]
+            ]
+          },
+          "commonMistakes": [
+            "Interview mein late pahunchna ya company ke bare mein bina padhe jana.",
+            "Customer ya colleague se tez aawaz mein behas karna."
+          ],
+          "quickRevision": ["Active Listening = Paying full attention without interrupting.", "Soft Skills Quiz covers 100 bilingual questions."],
+          "miniTask": "Apne baare mein 4 line ka clear English/Hinglish self-introduction likhkar aaine ke saamne bolein.",
+          "quizId": "soft",
+          "practiceQuiz": [
+            {"prompt": "Active Listening ka sabse zaroori hissa kya hai?", "choices": ["Phone check karna", "Bina toke poora dhyan dekar sunna", "Beech mein bolna", "Nazar churana"], "correctIndex": 1},
+            {"prompt": "Kisi se baat karte waqt confidence kya dikhata hai?", "choices": ["Joothe dekhna", "Polite eye contact", "Gussey se dekhna", "Dheere budbudana"], "correctIndex": 1},
+            {"prompt": "Team project mein dikkat aane par sahi vyavhaar kya hai?", "choices": ["Doosron par ilzaam lagana", "Milkar solution dhoondhna aur help karna", "Kaam chhod dena", "Chhup jana"], "correctIndex": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ot-m3",
+      "title": "Track 3: Tailoring & Garment Craft",
+      "lessons": [
+        {
+          "id": "ot-tailor-1",
+          "shortTitle": "Measurements, Tools & Stitching",
+          "title": "Tailoring Basics: Inch Tape, Sewing Machine & Workshop Safety",
+          "objective": "Sahi body measurement, cutting marks, sewing machine parts aur safety rules samajhna.",
+          "intro": "Achhi silai ki shuruat sahi naap (measurement) aur sahi tools ke chayan se hoti hai. Inch tape, tailor's chalk, fabric shears aur sewing machine ke parts ko samajhna garment quality ko perfect banata hai.",
+          "steps": [
+            "Measurements: Measuring Tape (Inch Tape) se naap lein — 1 Foot = 12 Inches hote hain.",
+            "Marking: Kapde par cutting lines lagane ke liye Tailor's Chalk use karein (pen/marker ka daag nahi mit-ta).",
+            "Machine Care: Bobbin sahi se bharna, needle seedhi lagana aur machine ko samay par oil dena.",
+            "Safety: Kainchi (Shears) chalate waqt haath door rakhein aur machine chhodte waqt needle niche rakhein."
+          ],
+          "example": "Kurta ya shirt kaatne se pehle kapde ke ulte side (Wrong side) par Tailor's Chalk se seam allowance (1/2 inch extra silai margin) chhodkar hi cut lagayein.",
+          "visual": {
+            "type": "table",
+            "title": "Essential Tailoring Tools",
+            "headers": ["Tool", "Main Upyog"],
+            "rows": [
+              ["Inch Tape (Measuring Tape)", "Sahi body aur kapde ka naap lena (1 ft = 12 in)"],
+              ["Tailor's Chalk", "Kapde par mitne wale cutting marks lagana"],
+              ["Seam Ripper", "Galat silai ko bina kapda faade kholna"],
+              ["Thimble (Angustana)", "Haath ki silai mein sui chubhne se bachav"]
+            ]
+          },
+          "commonMistakes": [
+            "Kapda kaatne wali fabric shears se paper ya cardboard kaatna — isse dhar kharab hoti hai.",
+            "Seam allowance chhode bina exact naap par hi kapda kaat dena."
+          ],
+          "quickRevision": ["1 Foot = 12 Inches.", "Tailoring Quiz contains 100 bilingual questions."],
+          "miniTask": "Ek scrap cloth par Inch Tape se 6 inch × 6 inch square mark karke Seam Allowance concept check karein.",
+          "quizId": "tailoring",
+          "practiceQuiz": [
+            {"prompt": "Measuring tape mein 1 Foot mein kitne Inches hote hain?", "choices": ["10", "12", "16", "24"], "correctIndex": 1},
+            {"prompt": "Kapde par cutting ke nishan lagane ke liye kya use hota hai?", "choices": ["Tailor's Chalk", "Bobbin", "Hammer", "Oil can"], "correctIndex": 0},
+            {"prompt": "Galat lagi silai ko bina kapda kharab kiye udhedne ke liye kaunsa tool use hota hai?", "choices": ["Seam Ripper", "Inch Tape", "Presser Foot", "Bobbin Case"], "correctIndex": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ot-m4",
+      "title": "Track 4: Typing Mastery & Internet Literacy",
+      "lessons": [
+        {
+          "id": "ot-typing-1",
+          "shortTitle": "Touch Typing Speed & Accuracy",
+          "title": "Typing Speed Drills: Home Row, Top Row & Accuracy Rules",
+          "objective": "Bina keyboard dekhe 25–35 WPM accuracy ke saath type karne ki technique seekhna.",
+          "intro": "Office jobs aur data entry exams mein Typing Speed (WPM — Words Per Minute) aur Accuracy dono dekhe jate hain. Shuruat mein speed se zyada sahi finger placement (Accuracy) par dhyan dena zaroori hai.",
+          "steps": [
+            "Seedhe baithein, screen aankhon ke level par rakhein aur kalai (wrists) table par tika kar na chhodein.",
+            "Home Row (ASDF JKL;) se shuru karein, phir Top Row (QWER UIOP) aur Bottom Row (ZXCV NM,.) par ungliyan badhayein.",
+            "Har key dabane ke baad ungli turant Home Row par wapas laayein.",
+            "Roz 15 minute accuracy practice karein — 95%+ accuracy aane par speed apne-aap badh jayegi."
+          ],
+          "example": "Data entry exam mein 30 WPM with 95% accuracy wale student ka selection ho jata hai, jabki 40 WPM with 20% errors wala fail ho jata hai — isliye Accuracy sabse pehle!",
+          "visual": {
+            "type": "table",
+            "title": "Finger-to-Key Map",
+            "headers": ["Finger", "Left Hand Keys", "Right Hand Keys"],
+            "rows": [
+              ["Little Finger", "Q, A, Z", "P, ;, /"],
+              ["Ring Finger", "W, S, X", "O, L, ."],
+              ["Middle Finger", "E, D, C", "I, K, ,"],
+              ["Index Finger", "R, T, F, G, V, B", "Y, U, H, J, N, M"],
+              ["Thumb", "Spacebar", "Spacebar"]
+            ]
+          },
+          "commonMistakes": [
+            "Keyboard par neeche dekh-dekh kar type karna.",
+            "Har galat word ke baad baar-baar Backspace dabakar flow todna."
+          ],
+          "quickRevision": ["WPM = Words Per Minute.", "F & J keys have tactile bumps for Home Row."],
+          "miniTask": "5 minute tak 'The quick brown fox jumps over the lazy dog' (jismein A se Z sab letters hain) bina ruke type karein.",
+          "quizId": "mock-fundamentals",
+          "practiceQuiz": [
+            {"prompt": "Typing speed ko aamtaur par kis unit mein maapa jata hai?", "choices": ["MBPS", "WPM (Words Per Minute)", "DPI", "RPM"], "correctIndex": 1},
+            {"prompt": "Keyboard ki kis do keys par chhote ubhar (bumps) hote hain taaki bina dekhe haath set ho sake?", "choices": ["A aur L", "F aur J", "Q aur P", "Z aur M"], "correctIndex": 1},
+            {"prompt": "Kis sentence mein English ke saare 26 alphabets aate hain?", "choices": ["Hello World", "The quick brown fox jumps over the lazy dog", "Computer is smart", "Good morning India"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "ot-internet-1",
+          "shortTitle": "Digital Literacy & UPI Safety",
+          "title": "Digital Literacy: DigiLocker, UPI Safety & Cloud Storage",
+          "objective": "DigiLocker, Google Drive backup aur safe UPI/digital payments samajhna.",
+          "intro": "Digital Literacy ka matlab sirf phone chalana nahi, balki sarkari digital services (DigiLocker), cloud backup (Google Drive) aur safe UPI payments ka sahi upyog samajhna hai.",
+          "steps": [
+            "DigiLocker: Aadhaar aur Board marksheet jaise official documents digitally safe rakhne ka Govt platform.",
+            "Cloud Backup: Apne zaroori resumes aur photos ko Google Drive / OneDrive par backup rakhein taaki phone/PC kharab hone par bhi data na khoye.",
+            "UPI Golden Rule: Paise RECEIVE karne ke liye KABHI bhi UPI PIN dalna ya QR scan karna nahi padta — PIN sirf paise BHEJNE par lagta hai!"
+          ],
+          "example": "Agar koi buyer kahe 'Main aapko OLX par paise bhej raha hoon, yeh QR scan karke apna UPI PIN dalo' — toh samajh jayein yeh 100% fraud hai, kyunki paise lene ke liye PIN kabhi nahi dalte.",
+          "visual": {
+            "type": "table",
+            "title": "Digital Safety Rules",
+            "headers": ["Situation", "Sahi Niyam"],
+            "rows": [
+              ["Paise Receive Karna", "Kabhi UPI PIN nahi dalna padta"],
+              ["Paise Send Karna", "Receiver naam verify karke hi UPI PIN dalein"],
+              ["Public Wi-Fi", "Banking ya sensitive login na karein"],
+              ["Important Files", "PC + Cloud (Google Drive) par double backup rakhein"]
+            ]
+          },
+          "commonMistakes": [
+            "Kisi screen-sharing app (AnyDesk/TeamViewer) ko anjaan caller ke kehne par phone mein install kar lena."
+          ],
+          "quickRevision": ["UPI PIN is ONLY for sending money, NEVER for receiving."],
+          "miniTask": "Apne 3 digital safety rules apne family group mein share karein.",
+          "quizId": "it",
+          "practiceQuiz": [
+            {"prompt": "Kisi se UPI par paise RECEIVE karne ke liye kya aapko apna UPI PIN dalna padta hai?", "choices": ["Haan, hamesha", "Nahi, UPI PIN sirf paise bhejne (Send) par lagta hai", "Sirf bade amount par", "Sirf raat ko"], "correctIndex": 1},
+            {"prompt": "Aapke computer kharab hone par bhi documents safe rahein iske liye kahan backup rakhna chahiye?", "choices": ["Sirf Recycle Bin", "Cloud Storage (Google Drive / OneDrive) + Pen Drive", "Browser Cache", "Notepad"], "correctIndex": 1},
+            {"prompt": "Anjaan caller agar aapko phone par AnyDesk ya TeamViewer install karne ko kahe toh kya karein?", "choices": ["Turant install karein", "Bilkul mana karein — yeh screen-sharing fraud ho sakta hai", "OTP share karein", "PIN batayein"], "correctIndex": 1}
+          ]
+        }
+      ]
+    }
+  ]
+}

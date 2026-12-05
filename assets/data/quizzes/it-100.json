@@ -1,0 +1,1102 @@
+[
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "What is the full form of CPU? / CPU का पूरा नाम क्या होता है?",
+    "choices": [
+      "Central Processing Unit (सेंट्रल प्रोसेसिंग यूनिट)",
+      "Computer Personal Unit (कंप्यूटर पर्सनल यूनिट)",
+      "Central Program Utility (सेंट्रल प्रोग्राम यूटिलिटी)",
+      "Control Processing Unit (कंट्रोल प्रोसेसिंग यूनिट)"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "Which of the following is an Input Device? / इनमें से कौन-सा एक इनपुट डिवाइस है?",
+    "choices": [
+      "Printer (प्रिंटर)",
+      "Keyboard (कीबोर्ड)",
+      "Speaker (स्पीकर)",
+      "Monitor (मॉनिटर)"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "Which of the following is an Output Device? / इनमें से कौन-सा एक आउटपुट डिवाइस है?",
+    "choices": [
+      "Joystick (जॉयस्टिक)",
+      "Scanner (स्कैनर)",
+      "Printer (प्रिंटर)",
+      "Microphone (माइक्रोफोन)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "How many Bytes are there in 1 Kilobyte (1 KB)? / 1 किलोबाइट (1 KB) में कितने बाइट्स होते हैं?",
+    "choices": [
+      "100 Bytes",
+      "512 Bytes",
+      "1000 Bytes",
+      "1024 Bytes"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "How many KB are there in 1 Megabyte (1 MB)? / 1 मेगाबाइट (1 MB) में कितने KB होते हैं?",
+    "choices": [
+      "1000 KB",
+      "1024 KB",
+      "2048 KB",
+      "512 KB"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "How many MB are there in 1 Gigabyte (1 GB)? / 1 गीगाबाइट (1 GB) में कितने MB होते हैं?",
+    "choices": [
+      "1024 KB",
+      "1000 MB",
+      "1024 MB",
+      "512 MB"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "How many Bits make 1 Byte? / 1 बाइट (Byte) में कितने बिट्स होते हैं?",
+    "choices": [
+      "4 Bits",
+      "16 Bits",
+      "32 Bits",
+      "8 Bits"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "What is the smallest unit of data in a computer? / कंप्यूटर में डेटा की सबसे छोटी इकाई क्या होती है?",
+    "choices": [
+      "Bit (बिट)",
+      "Byte (बाइट)",
+      "KB (केबी)",
+      "Nibble (निबल)"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "Who is known as the Father of Computer? / कंप्यूटर का जनक किसे कहा जाता है?",
+    "choices": [
+      "Alan Turing (एलन ट्यूरिंग)",
+      "Bill Gates (बिल गेट्स)",
+      "Charles Babbage (चार्ल्स बैबेज)",
+      "Steve Jobs (स्टीव जॉब्स)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "Which part is called the Brain of the Computer? / कंप्यूटर का दिमाग किसे कहा जाता है?",
+    "choices": [
+      "RAM (रैम)",
+      "Hard Disk (हार्ड डिस्क)",
+      "Monitor (मॉनिटर)",
+      "CPU (सीपीयू)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "What is the full form of PDF? / PDF का पूरा नाम क्या होता है?",
+    "choices": [
+      "Portable Document Format",
+      "Public Document Format",
+      "Personal Data File",
+      "Printable Document File"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "How many Bits are in 1 Nibble? / 1 निबल (Nibble) में कितने बिट्स होते हैं?",
+    "choices": [
+      "2 Bits",
+      "4 Bits",
+      "8 Bits",
+      "16 Bits"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "How many GB make 1 Terabyte (1 TB)? / 1 टेराबाइट (1 TB) में कितने GB होते हैं?",
+    "choices": [
+      "512 GB",
+      "100 GB",
+      "2048 GB",
+      "1024 GB"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "Which device is used to scan paper documents into a computer? / कागज़ के डॉक्यूमेंट को कंप्यूटर में स्कैन करने के लिए किसका उपयोग होता है?",
+    "choices": [
+      "Scanner (स्कैनर)",
+      "Projector (प्रोजेक्टर)",
+      "Speaker (स्पीकर)",
+      "Plotter (प्लॉटर)"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "What is the main screen of Windows after login called? / लॉगिन के बाद दिखने वाली विंडोज की मुख्य स्क्रीन को क्या कहते हैं?",
+    "choices": [
+      "Taskbar (टास्कबार)",
+      "Desktop (डेस्कटॉप)",
+      "Start Menu (स्टार्ट मेन्यू)",
+      "Title Bar (टाइटल बार)"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "Which device provides backup power when electricity goes off? / बिजली जाने पर कंप्यूटर को बैकअप पावर कौन देता है?",
+    "choices": [
+      "USB",
+      "CPU",
+      "UPS",
+      "RAM"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "What do we call the process of starting a computer? / कंप्यूटर को शुरू (Start) करने की प्रक्रिया क्या कहलाती है?",
+    "choices": [
+      "Booting (बूटिंग)",
+      "Saving (सेविंग)",
+      "Printing (प्रिंटिंग)",
+      "Formatting (फॉर्मेटिंग)"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "Which device records voice/sound into a computer? / कंप्यूटर में आवाज़ रिकॉर्ड करने के लिए किस डिवाइस का उपयोग होता है?",
+    "choices": [
+      "Printer (प्रिंटर)",
+      "Microphone (माइक्रोफोन)",
+      "Monitor (मॉनिटर)",
+      "Mouse (माउस)"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "What are small pictures on the Desktop representing programs or files called? / डेस्कटॉप पर प्रोग्राम या फाइल दिखाने वाले छोटे चित्र क्या कहलाते हैं?",
+    "choices": [
+      "Tabs (टैब)",
+      "Pixels (पिक्सल)",
+      "Icons (आइकॉन)",
+      "Cursors (कर्सर)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Computer Fundamentals",
+    "prompt": "Which bar at the bottom of Windows shows open apps and clock? / विंडोज में नीचे की तरफ खुले प्रोग्राम और समय दिखाने वाली पट्टी क्या कहलाती है?",
+    "choices": [
+      "Status Bar (स्टेटस बार)",
+      "Menu Bar (मेन्यू बार)",
+      "Scroll Bar (स्क्रॉल बार)",
+      "Taskbar (टास्कबार)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Copy selected text or files? / टेक्स्ट या फाइल को कॉपी करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + X",
+      "Ctrl + C",
+      "Ctrl + Z",
+      "Ctrl + V"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Paste copied text? / कॉपी किए गए टेक्स्ट को पेस्ट करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + X",
+      "Ctrl + C",
+      "Ctrl + V",
+      "Ctrl + P"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Cut selected text or files? / टेक्स्ट या फाइल को कट करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + C",
+      "Ctrl + V",
+      "Ctrl + K",
+      "Ctrl + X"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Undo the last action? / आखिरी काम को वापस (Undo) करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + Z",
+      "Ctrl + Y",
+      "Ctrl + S",
+      "Ctrl + P"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Redo an undone action? / Undo किए गए काम को वापस Redo करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + W",
+      "Ctrl + Z",
+      "Ctrl + Y",
+      "Ctrl + R"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Select All text or items? / सभी टेक्स्ट या फाइलों को एक साथ चुनने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + S",
+      "Ctrl + D",
+      "Ctrl + F",
+      "Ctrl + A"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Save a file? / फाइल को सेव करने के लिए कौन-सी शॉर्टकट की उपयोग होती है?",
+    "choices": [
+      "Ctrl + S",
+      "Ctrl + A",
+      "Ctrl + W",
+      "Ctrl + N"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Print a document? / डॉक्यूमेंट को प्रिंट करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + T",
+      "Ctrl + P",
+      "Ctrl + O",
+      "Ctrl + R"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key makes selected text Bold? / टेक्स्ट को बोल्ड (मोटा) करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + I",
+      "Ctrl + U",
+      "Ctrl + M",
+      "Ctrl + B"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key makes selected text Italic? / टेक्स्ट को इटैलिक (तिरछा) करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + I",
+      "Ctrl + L",
+      "Ctrl + E",
+      "Ctrl + B"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Underline text? / टेक्स्ट के नीचे अंडरलाइन लगाने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + J",
+      "Ctrl + U",
+      "Ctrl + L",
+      "Ctrl + K"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key is used to Find a word in a document? / डॉक्यूमेंट में कोई शब्द खोजने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + D",
+      "Ctrl + H",
+      "Ctrl + F",
+      "Ctrl + G"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which key deletes the character to the left of the cursor? / कर्सर के बाईं तरफ का अक्षर मिटाने के लिए कौन-सी की दबाते हैं?",
+    "choices": [
+      "Backspace (बैकस्पेस)",
+      "Delete (डिलीट)",
+      "Shift (शिफ्ट)",
+      "Tab (टैब)"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which key turns ON typing all letters in CAPITAL? / सभी अक्षरों को CAPITAL में टाइप करने के लिए कौन-सी की ऑन करते हैं?",
+    "choices": [
+      "Num Lock",
+      "Caps Lock",
+      "Scroll Lock",
+      "Esc"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which key moves to a new line while typing? / टाइपिंग करते समय नई लाइन में जाने के लिए कौन-सी की दबाते हैं?",
+    "choices": [
+      "Spacebar",
+      "Tab",
+      "Enter",
+      "Shift"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which key is used to Refresh a webpage or Windows desktop? / वेबपेज या डेस्कटॉप को रिफ्रेश करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "F7",
+      "F9",
+      "F1",
+      "F5"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key closes the currently active window? / चलते हुए प्रोग्राम या विंडो को बंद करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + Shift",
+      "Alt + F4",
+      "Ctrl + C",
+      "Alt + Tab"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key opens a New blank document or window? / नया ब्लैंक डॉक्यूमेंट या विंडो खोलने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + P",
+      "Ctrl + S",
+      "Ctrl + N",
+      "Ctrl + O"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which shortcut key opens an existing saved file? / पहले से सेव की गई फाइल को खोलने (Open) की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + C",
+      "Ctrl + V",
+      "Ctrl + N",
+      "Ctrl + O"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Keyboard Shortcuts",
+    "prompt": "Which key gives Help in most Windows programs? / ज़्यादातर विंडोज प्रोग्राम में Help खोलने के लिए कौन-सी की दबाते हैं?",
+    "choices": [
+      "F1",
+      "F2",
+      "F5",
+      "F12"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "What is the full form of RAM? / RAM का पूरा नाम क्या है?",
+    "choices": [
+      "Rapid Action Memory",
+      "Read Access Memory",
+      "Random Access Memory",
+      "Run All Memory"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "What is the full form of ROM? / ROM का पूरा नाम क्या होता है?",
+    "choices": [
+      "Random Only Memory",
+      "Run On Memory",
+      "Read Output Memory",
+      "Read Only Memory"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which of the following is an Operating System (OS)? / इनमें से कौन-सा एक ऑपरेटिंग सिस्टम है?",
+    "choices": [
+      "Microsoft Windows",
+      "MS Word",
+      "Photoshop",
+      "Google Chrome"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Where do deleted files go first in Windows? / विंडोज में डिलीट की गई फाइलें सबसे पहले कहाँ जाती हैं?",
+    "choices": [
+      "Control Panel",
+      "Recycle Bin",
+      "Downloads",
+      "My Documents"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Mouse is which type of device? / माउस किस प्रकार का डिवाइस है?",
+    "choices": [
+      "Output Device",
+      "Storage Device",
+      "Processing Device",
+      "Pointing / Input Device"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which of the following is a Permanent Storage Device? / इनमें से कौन-सा स्थायी स्टोरेज डिवाइस है?",
+    "choices": [
+      "Hard Disk / SSD",
+      "Register",
+      "RAM",
+      "Cache Memory"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "What is the full form of USB? / USB का पूरा नाम क्या है?",
+    "choices": [
+      "User Serial Bus",
+      "Universal Serial Bus",
+      "Unified System Bus",
+      "Universal Storage Box"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Physical parts of a computer that you can touch are called? / कंप्यूटर के वे भाग जिन्हें हम छू सकते हैं क्या कहलाते हैं?",
+    "choices": [
+      "Program (प्रोग्राम)",
+      "Software (सॉफ्टवेयर)",
+      "Hardware (हार्डवेयर)",
+      "Data (डेटा)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which software protects a computer from viruses? / कंप्यूटर को वायरस से बचाने के लिए किस सॉफ्टवेयर का उपयोग होता है?",
+    "choices": [
+      "Antivirus (एंटीवायरस)",
+      "Notepad",
+      "Calculator",
+      "MS Paint"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which Windows program is used for simple drawing and coloring? / विंडोज में साधारण ड्राइंग और पेंटिंग के लिए कौन-सा प्रोग्राम होता है?",
+    "choices": [
+      "Notepad",
+      "MS Paint",
+      "MS Excel",
+      "Calculator"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which lightweight Windows app is used for plain text notes? / सादा टेक्स्ट नोट्स लिखने के लिए विंडोज में कौन-सा ऐप होता है?",
+    "choices": [
+      "VLC Player",
+      "Chrome",
+      "Notepad (नोटपैड)",
+      "MS Paint"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which portable storage device plugs directly into a USB port? / USB पोर्ट में सीधे लगने वाला पोर्टेबल स्टोरेज डिवाइस कौन-सा है?",
+    "choices": [
+      "CPU",
+      "Monitor",
+      "RAM",
+      "Pen Drive (पेन ड्राइव)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "What is the main circuit board inside a computer called? / कंप्यूटर के अंदर मुख्य सर्किट बोर्ड को क्या कहते हैं?",
+    "choices": [
+      "Speaker (स्पीकर)",
+      "Motherboard (मदरबोर्ड)",
+      "Keyboard (कीबोर्ड)",
+      "Hard Drive (हार्ड ड्राइव)"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "What holds multiple files organized together in Windows? / विंडोज में कई फाइलों को एक साथ व्यवस्थित रखने के लिए क्या बनाते हैं?",
+    "choices": [
+      "Pixel (पिक्सल)",
+      "Cursor (कर्सर)",
+      "Folder (फोल्डर)",
+      "Icon (आइकॉन)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which mouse action is generally used to open a folder? / फोल्डर खोलने के लिए माउस से सामान्यतः क्या करते हैं?",
+    "choices": [
+      "Scroll Down",
+      "Middle Click",
+      "Single Right Click",
+      "Double Left Click"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which Windows tool lets you browse drives and folders? / ड्राइव और फोल्डर देखने के लिए विंडोज में कौन-सा टूल होता है?",
+    "choices": [
+      "File Explorer (फाइल एक्सप्लोरर)",
+      "Paint",
+      "Sound Recorder",
+      "Snipping Tool"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which memory loses its data when power is turned OFF? / बिजली बंद होने पर किस मेमोरी का डेटा मिट जाता है?",
+    "choices": [
+      "ROM",
+      "Hard Disk",
+      "RAM",
+      "SSD"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which button on a mouse opens a shortcut/context menu? / माउस का कौन-सा बटन शॉर्टकट मेन्यू खोलता है?",
+    "choices": [
+      "Scroll Wheel",
+      "Spacebar",
+      "Left Button",
+      "Right Button"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which type of computer is portable with a built-in screen and battery? / बिल्ट-इन स्क्रीन और बैटरी वाला पोर्टेबल कंप्यूटर कौन-सा होता है?",
+    "choices": [
+      "Laptop (लैपटॉप)",
+      "Mainframe",
+      "Server",
+      "Desktop PC"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Hardware & Software",
+    "prompt": "Which component displays visual output to the user? / यूज़र को स्क्रीन पर आउटपुट कौन दिखाता है?",
+    "choices": [
+      "Keyboard",
+      "Monitor (मॉनिटर)",
+      "Mouse",
+      "Scanner"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "What is the default file extension of an MS Word document? / MS Word फाइल का डिफ़ॉल्ट एक्सटेंशन क्या होता है?",
+    "choices": [
+      ".pdf",
+      ".xlsx",
+      ".pptx",
+      ".docx"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Every formula in MS Excel starts with which symbol? / MS Excel में हर फॉर्मूला किस चिह्न से शुरू होता है?",
+    "choices": [
+      "=",
+      "#",
+      "@",
+      "+"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which software is used to create slide presentations? / प्रेजेंटेशन (Slides) बनाने के लिए कौन-सा सॉफ्टवेयर उपयोग होता है?",
+    "choices": [
+      "MS Excel",
+      "MS PowerPoint",
+      "MS Paint",
+      "MS Word"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "What is the default file extension of an MS Excel file? / MS Excel फाइल का डिफ़ॉल्ट एक्सटेंशन क्या होता है?",
+    "choices": [
+      ".pptx",
+      ".txt",
+      ".xlsx",
+      ".docx"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "What is the default file extension of an MS PowerPoint file? / MS PowerPoint फाइल का डिफ़ॉल्ट एक्सटेंशन क्या होता है?",
+    "choices": [
+      ".pptx",
+      ".docx",
+      ".xlsx",
+      ".pdf"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which shortcut key starts a Slide Show in MS PowerPoint? / MS PowerPoint में स्लाइड शो शुरू करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "F12",
+      "F5",
+      "F1",
+      "F2"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "What is the intersection of a Row and a Column in MS Excel called? / MS Excel में रो और कॉलम के मिलने से बने बॉक्स को क्या कहते हैं?",
+    "choices": [
+      "Box (बॉक्स)",
+      "Sheet (शीट)",
+      "Cell (सेल)",
+      "Table (टेबल)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which Excel function adds a range of numbers? / MS Excel में संख्याओं को जोड़ने के लिए कौन-सा फंक्शन उपयोग होता है?",
+    "choices": [
+      "=MIN()",
+      "=MAX()",
+      "=COUNT()",
+      "=SUM()"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which MS Office app is best for typing letters and resumes? / पत्र और बायोडाटा (Resume) टाइप करने के लिए सबसे अच्छा ऐप कौन-सा है?",
+    "choices": [
+      "MS Excel",
+      "MS Word",
+      "MS PowerPoint",
+      "MS Access"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which MS Office app is used for spreadsheets, tables, and marksheets? / स्प्रेडशीट, टेबल और मार्कशीट बनाने के लिए कौन-सा ऐप उपयोग होता है?",
+    "choices": [
+      "Notepad",
+      "MS Word",
+      "MS Excel",
+      "MS PowerPoint"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "In MS Word, which shortcut aligns text to the Center? / MS Word में टेक्स्ट को बीच (Center) में करने की शॉर्टकट की क्या है?",
+    "choices": [
+      "Ctrl + J",
+      "Ctrl + L",
+      "Ctrl + R",
+      "Ctrl + E"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "In MS Excel, Columns are labeled using what? / MS Excel में कॉलम (Columns) किससे दर्शाए जाते हैं?",
+    "choices": [
+      "Letters (A, B, C)",
+      "Symbols (@, #)",
+      "Roman (I, II)",
+      "Numbers (1, 2, 3)"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "In MS Excel, Rows are labeled using what? / MS Excel में रो (Rows) किससे दर्शाई जाती हैं?",
+    "choices": [
+      "Stars",
+      "Letters (A, B, C)",
+      "Numbers (1, 2, 3)",
+      "Dots"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which shortcut saves a file with a new name (Save As) in Office? / MS Office में Save As के लिए कौन-सी फंक्शन की उपयोग होती है?",
+    "choices": [
+      "F2",
+      "F1",
+      "F5",
+      "F12"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which option checks spelling mistakes in MS Word? / MS Word में स्पेलिंग की गलती जांचने के लिए कौन-सी की उपयोग होती है?",
+    "choices": [
+      "F7",
+      "F3",
+      "F5",
+      "F10"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which tab in MS Word contains options like Bold, Font, and Size? / MS Word में Bold, Font और Size विकल्प किस टैब में होते हैं?",
+    "choices": [
+      "Insert",
+      "Home",
+      "View",
+      "Mailings"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which tab in MS Word is used to add Pictures and Tables? / MS Word में पिक्चर और टेबल जोड़ने के लिए कौन-सा टैब उपयोग होता है?",
+    "choices": [
+      "Design",
+      "Review",
+      "Home",
+      "Insert"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "In MS PowerPoint, each single page of a presentation is called? / MS PowerPoint में प्रेजेंटेशन के हर पेज को क्या कहते हैं?",
+    "choices": [
+      "Slide (स्लाइड)",
+      "Document (डॉक्यूमेंट)",
+      "Cell (सेल)",
+      "Sheet (शीट)"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "Which Excel function finds the highest number in a range? / MS Excel में सबसे बड़ी संख्या निकालने का फंक्शन कौन-सा है?",
+    "choices": [
+      "=MIN()",
+      "=MAX()",
+      "=SUM()",
+      "=AVG()"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "MS Office",
+    "prompt": "In MS Word, what appears at the very top of every printed page? / MS Word में हर पेज के सबसे ऊपर दिखने वाले भाग को क्या कहते हैं?",
+    "choices": [
+      "Gutter (गटर)",
+      "Footer (फुटर)",
+      "Header (हेडर)",
+      "Margin (मार्जिन)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is the full form of WWW? / WWW का पूरा नाम क्या होता है?",
+    "choices": [
+      "World Wide Web",
+      "World Web Window",
+      "Wide World Web",
+      "Web World Wide"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "Which symbol is mandatory in every email address? / हर ईमेल एड्रेस में कौन-सा चिह्न होना ज़रूरी है?",
+    "choices": [
+      "$",
+      "@",
+      "&",
+      "#"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is the full form of URL? / URL का पूरा नाम क्या होता है?",
+    "choices": [
+      "Uniform Read Locator",
+      "User Resource Link",
+      "Uniform Resource Locator",
+      "Universal Reference Link"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is the full form of HTTP? / HTTP का पूरा नाम क्या है?",
+    "choices": [
+      "Hyperlink Text Tool Program",
+      "Host Transfer Text Protocol",
+      "High Text Transfer Protocol",
+      "HyperText Transfer Protocol"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is the full form of LAN? / LAN का पूरा नाम क्या होता है?",
+    "choices": [
+      "Line Area Network",
+      "Local Area Network",
+      "Large Area Network",
+      "Long Access Network"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is Google Chrome? / गूगल क्रोम क्या है?",
+    "choices": [
+      "Hardware",
+      "Operating System",
+      "Web Browser (वेब ब्राउज़र)",
+      "Antivirus"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "Google, Bing and Yahoo are examples of what? / Google, Bing और Yahoo किसके उदाहरण हैं?",
+    "choices": [
+      "Social Media",
+      "Web Browsers",
+      "Operating Systems",
+      "Search Engines (सर्च इंजन)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What are unwanted bulk emails called? / अनचाहे बल्क ईमेल्स को क्या कहा जाता है?",
+    "choices": [
+      "Spam (स्पैम)",
+      "Sent",
+      "Inbox",
+      "Draft"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "Where do newly received emails arrive? / नए आए हुए ईमेल किस फोल्डर में दिखते हैं?",
+    "choices": [
+      "Sent",
+      "Drafts",
+      "Inbox (इनबॉक्स)",
+      "Trash"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "Where is an unfinished email saved before sending? / भेजने से पहले अधूरा लिखा ईमेल कहाँ सेव होता है?",
+    "choices": [
+      "Spam",
+      "Sent",
+      "Inbox",
+      "Drafts (ड्राफ्ट्स)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is sending a file (like PDF or photo) along with an email called? / ईमेल के साथ फाइल या फोटो जोड़कर भेजने को क्या कहते हैं?",
+    "choices": [
+      "Attachment (अटैचमेंट)",
+      "History",
+      "Cache",
+      "Bookmark"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What does the \"S\" in HTTPS stand for? / HTTPS में \"S\" का क्या मतलब होता है?",
+    "choices": [
+      "Simple",
+      "Secure (सुरक्षित)",
+      "Server",
+      "System"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is copying a file from the internet to your device called? / इंटरनेट से फाइल को अपने डिवाइस में सेव करने को क्या कहते हैं?",
+    "choices": [
+      "Browsing",
+      "Sharing",
+      "Uploading",
+      "Downloading (डाउनलोडिंग)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is sending a file from your device to the internet called? / अपने डिवाइस से फाइल को इंटरनेट पर भेजने को क्या कहते हैं?",
+    "choices": [
+      "Uploading (अपलोडिंग)",
+      "Deleting",
+      "Printing",
+      "Downloading"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "Which technology connects devices to internet wirelessly in a room/office? / बिना तार के इंटरनेट से जुड़ने की तकनीक कौन-सी है?",
+    "choices": [
+      "USB",
+      "Wi-Fi",
+      "HDMI",
+      "VGA"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is the full form of Email? / Email का पूरा नाम क्या है?",
+    "choices": [
+      "Every Mail",
+      "Easy Mail",
+      "Electronic Mail",
+      "Express Mail"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "Which email folder stores emails you have deleted? / डिलीट किए गए ईमेल किस फोल्डर में जाते हैं?",
+    "choices": [
+      "Trash / Bin",
+      "Drafts",
+      "Sent",
+      "Inbox"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What should you NEVER share with strangers online? / ऑनलाइन अनजान लोगों के साथ क्या कभी शेयर नहीं करना चाहिए?",
+    "choices": [
+      "Weather news",
+      "OTP and Passwords",
+      "Website address",
+      "Public holiday date"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "What is the first page of a website called? / किसी वेबसाइट के पहले मुख्य पेज को क्या कहते हैं?",
+    "choices": [
+      "Print Page",
+      "Last Page",
+      "Home Page (होम पेज)",
+      "Error Page"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Internet & Email",
+    "prompt": "Which field in an email holds the topic/title of the message? / ईमेल में संदेश का विषय लिखने वाली जगह को क्या कहते हैं?",
+    "choices": [
+      "Attachment",
+      "Trash",
+      "To",
+      "Subject (सब्जेक्ट)"
+    ],
+    "correctIndex": 3
+  }
+]

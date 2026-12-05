@@ -1,0 +1,2 @@
+/verify/* /verify/index.html 200
+/certificate/* /verify/index.html 301

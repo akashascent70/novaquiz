@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="NovaQuiz">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="QuizSthal">
   <defs>
-    <linearGradient id="nq-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4f46e5"/>
-      <stop offset="55%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#0ea5e9"/>
+    <linearGradient id="qs-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3730a3"/>
+      <stop offset="55%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#0d9488"/>
     </linearGradient>
-    <linearGradient id="nq-spark" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="qs-accent" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fde047"/>
       <stop offset="100%" stop-color="#f59e0b"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nq-grad)"/>
-  <path d="M18 46V18h7.2l13.6 17.5V18H46v28h-7.2L25.2 28.5V46H18z" fill="#ffffff"/>
-  <path d="M48 10l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2L48 10z" fill="url(#nq-spark)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#qs-bg)"/>
+  <circle cx="30" cy="31" r="15" fill="none" stroke="#ffffff" stroke-width="5.5"/>
+  <path d="M36 36 L47 47" stroke="url(#qs-accent)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M24 31 L28.5 35.5 L37 26" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

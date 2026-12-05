@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root-prefix="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Student Quiz Portal — IT Skills, Soft Skills, Tailoring & Mock Tests | QuizSthal</title>
+  <meta name="description" content="Attempt free bilingual online quizzes on QuizSthal with question palette, countdown timer, mark for review, auto-resume, server-side scoring, and certificates." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://quizsthal.pages.dev/quiz/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="../site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QuizSthal" />
+  <meta property="og:title" content="Student Quiz Portal — IT Skills, Soft Skills, Tailoring & Mock Tests | QuizSthal" />
+  <meta property="og:description" content="Attempt free bilingual online quizzes on QuizSthal with question palette, countdown timer, mark for review, auto-resume, server-side scoring, and certificates." />
+  <meta property="og:url" content="https://quizsthal.pages.dev/quiz/" />
+  <meta property="og:image" content="https://quizsthal.pages.dev/assets/img/og-quizsthal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Student Quiz Portal — IT Skills, Soft Skills, Tailoring & Mock Tests | QuizSthal" />
+  <meta name="twitter:description" content="Attempt free bilingual online quizzes on QuizSthal with question palette, countdown timer, mark for review, auto-resume, server-side scoring, and certificates." />
+  <meta name="twitter:image" content="https://quizsthal.pages.dev/assets/img/og-quizsthal.png" />
+
+  <link rel="stylesheet" href="../assets/css/quizsthal.css" />
+  <script defer src="../assets/js/quizsthal-config.js"></script>
+  <script defer src="../assets/js/quizsthal-core.js"></script>
+  <script defer src="../assets/js/quizsthal-supabase.js"></script>
+  <script defer src="../assets/js/quizsthal-shell.js"></script>
+  <script defer src="../assets/js/quizsthal-questions-it.js"></script>
+  <script defer src="../assets/js/quizsthal-certificate.js"></script>
+  <script defer src="../assets/js/quizsthal-quiz.js"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="../" class="flex items-center gap-2 shrink-0" aria-label="QuizSthal Home">
+        <img src="../assets/img/quizsthal-logo.svg" alt="QuizSthal — Learn. Practice. Achieve." width="185" height="38" class="h-9 w-auto" />
+      </a>
+
+      <!-- Primary Student Learning Navigation: Strictly TWO Primary Sections -->
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+        <a href="../quiz/" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-xs">Student Quiz</a>
+        <a href="../learn/" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">Learning Path</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="qs-header-guest-actions" class="hidden sm:flex items-center gap-2">
+          <a href="../auth/" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200">Login</a>
+          <a href="../auth/?mode=register" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white">Register</a>
+        </div>
+
+        <div id="qs-header-student-pill" class="hidden items-center gap-2 pl-2 pr-1.5 py-1 rounded-full bg-indigo-50 border border-indigo-200">
+          <span id="qs-header-student-avatar" class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">QS</span>
+          <a href="../dashboard/" id="qs-header-student-name" class="text-xs font-bold text-slate-900 max-w-[110px] truncate hover:underline">Student</a>
+          <a href="../dashboard/" class="px-2 py-1 rounded-full bg-white text-indigo-700 border border-indigo-200 text-[11px] font-semibold">Dashboard</a>
+          <button id="qs-header-logout-btn" type="button" class="px-2 py-1 rounded-full bg-white text-rose-600 border border-rose-200 text-[11px] font-semibold hover:bg-rose-50">Logout</button>
+        </div>
+
+        <button id="qs-mobile-menu-btn" type="button" aria-expanded="false" aria-controls="qs-mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="qs-mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="../quiz/" class="px-3 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 text-center">Student Quiz</a>
+        <a href="../learn/" class="px-3 py-2 rounded-lg text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 text-center">Learning Path</a>
+      </div>
+      <div id="qs-mobile-guest-actions" class="grid grid-cols-2 gap-2">
+        <a href="../auth/" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 text-center">Login</a>
+        <a href="../auth/?mode=register" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white text-center">Register</a>
+      </div>
+      <div id="qs-mobile-student-actions" class="hidden grid grid-cols-2 gap-2">
+        <a href="../dashboard/" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white text-center">My Dashboard</a>
+        <button id="qs-mobile-logout-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <div id="quiz-view-catalog" class="space-y-6">
+      <div id="quiz-resume-banner" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-xs font-bold mb-1">Auto-Saved Attempt Found</span>
+          <h2 class="text-base font-extrabold text-slate-900">Resume Your Unfinished Quiz</h2>
+          <p id="quiz-resume-meta" class="text-xs text-slate-700 mt-0.5"></p>
+        </div>
+        <div class="flex gap-2">
+          <button id="quiz-resume-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold">Resume Quiz</button>
+          <button id="quiz-discard-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold">Discard</button>
+        </div>
+      </div>
+
+      <section class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">Student Quiz</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Practice Tests &amp; Skill Assessments</h1>
+          <p class="text-sm text-slate-600 mt-1">Select a quiz below. Progress auto-saves on every answer and scores are verified cleanly.</p>
+        </div>
+        <div id="quiz-category-filters" class="flex flex-wrap gap-1.5"></div>
+      </section>
+
+      <section id="quiz-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+        <h2 class="text-base font-extrabold text-slate-900">Recent Student Quiz Attempts</h2>
+        <div id="quiz-history-list" class="space-y-2.5"></div>
+      </section>
+    </div>
+
+    <section id="quiz-view-instructions" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
+      <button id="inst-back-btn" type="button" class="text-xs font-semibold text-indigo-600 hover:underline">← Back to All Quizzes</button>
+      <div>
+        <span id="inst-quiz-category" class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">Quiz</span>
+        <h2 id="inst-quiz-title" class="text-2xl font-extrabold text-slate-900">Quiz Instructions</h2>
+        <p id="inst-quiz-desc" class="text-sm text-slate-600 mt-1"></p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Questions</div>
+          <div id="inst-q-count" class="text-base font-extrabold text-slate-900 mt-0.5">—</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Duration</div>
+          <div id="inst-time" class="text-base font-extrabold text-slate-900 mt-0.5">—</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Passing</div>
+          <div id="inst-pass" class="text-base font-extrabold text-emerald-700 mt-0.5">—</div>
+        </div>
+      </div>
+
+      <div id="inst-signedin-info" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 p-3.5 text-xs sm:text-sm text-indigo-900">
+        Taking quiz as: <strong id="inst-signedin-name">Student</strong>
+      </div>
+
+      <form id="inst-start-form" class="space-y-4">
+        <div id="inst-guest-fields" class="space-y-3">
+          <p class="text-xs text-slate-500">Enter your details below (or <a href="../auth/" class="text-indigo-600 font-semibold hover:underline">Login to your account</a>):</p>
+          <div>
+            <label for="inst-reg-name" class="block text-xs font-bold text-slate-700 mb-1">Full Name <span class="text-rose-500">*</span></label>
+            <input id="inst-reg-name" type="text" required placeholder="e.g. Rahul Kumar" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="inst-reg-phone" class="block text-xs font-bold text-slate-700 mb-1">10-Digit Mobile <span class="text-rose-500">*</span></label>
+              <input id="inst-reg-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label for="inst-reg-email" class="block text-xs font-bold text-slate-700 mb-1">Email (Optional)</label>
+              <input id="inst-reg-email" type="email" placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+        </div>
+        <button id="inst-start-btn" type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-bold text-sm">Start Quiz Now →</button>
+      </form>
+    </section>
+
+    <section id="quiz-view-live" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 sticky top-[4.25rem] z-20">
+        <div>
+          <h2 id="live-quiz-title" class="font-extrabold text-sm sm:text-base text-slate-900">Quiz</h2>
+          <div id="live-quiz-student" class="text-xs text-slate-500">Student</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="live-timer-box" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-sm">
+            <span id="live-timer-text">30:00</span>
+          </div>
+          <button id="live-pause-btn" type="button" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold">Pause</button>
+          <button id="live-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Submit Quiz</button>
+        </div>
+      </div>
+
+      <div id="live-back-alert" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3 text-xs text-amber-900">
+        Back navigation was paused to protect your active quiz progress. Use <strong>Pause</strong> or <strong>Submit Quiz</strong> when ready.
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500 mb-2">
+            <span id="live-progress-label">Question 1 of 10</span>
+            <div class="flex items-center gap-2">
+              <span id="live-topic-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Topic</span>
+              <button id="live-mark-btn" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200">Mark for Review</button>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+            <div id="live-progress-bar" class="h-full bg-indigo-600 rounded-full" style="width: 5%"></div>
+          </div>
+
+          <h3 id="live-question-prompt" class="text-lg font-bold text-slate-900 mb-5">Question...</h3>
+          <div id="live-options-list" class="space-y-3 mb-6"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-100">
+            <button id="live-prev-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold disabled:opacity-40">← Previous</button>
+            <button id="live-clear-btn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Clear Choice</button>
+            <button id="live-next-btn" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Next →</button>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Question Palette</h3>
+            <span id="live-palette-summary" class="text-xs font-semibold text-indigo-600">0/0</span>
+          </div>
+          <div id="live-palette-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-72 overflow-y-auto"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="quiz-view-result" class="hidden space-y-6 max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs text-center">
+        <span id="res-status-pill" class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 mb-2">PASSED</span>
+        <h2 id="res-headline" class="text-2xl font-extrabold text-slate-900">Result Summary</h2>
+        <p id="res-subline" class="text-xs sm:text-sm text-slate-500 mt-1 mb-5"></p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div id="res-score" class="text-xl font-extrabold text-indigo-600">0/0</div><div class="text-xs text-slate-500">Score</div></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div id="res-percent" class="text-xl font-extrabold text-slate-900">0%</div><div class="text-xs text-slate-500">Percentage</div></div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100"><div id="res-correct" class="text-xl font-extrabold text-emerald-700">0</div><div class="text-xs text-emerald-700">Correct</div></div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-100"><div id="res-wrong" class="text-xl font-extrabold text-rose-700">0</div><div class="text-xs text-rose-700">Wrong</div></div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="res-claim-cert-btn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">Download PDF Certificate</button>
+          <a href="../dashboard/" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">Open Dashboard</a>
+          <button id="res-back-catalog-btn" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">All Quizzes</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+        <h3 class="text-base font-extrabold text-slate-900">Topic Breakdown</h3>
+        <div id="res-topic-breakdown" class="space-y-3"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">Answer Review</h3>
+          <div class="flex gap-1.5">
+            <button type="button" data-res-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">All</button>
+            <button type="button" data-res-filter="wrong" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600">Wrong</button>
+            <button type="button" data-res-filter="marked" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600">Marked</button>
+          </div>
+        </div>
+        <div id="res-answer-review" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-7 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+      <div>
+        <strong class="text-slate-900">QuizSthal</strong> — Learn. Practice. Achieve.
+        <span class="mx-2 text-slate-300">•</span>
+        <span>100% Free Educational Platform</span>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-4">
+        <a href="../verify/" class="font-semibold text-indigo-700 hover:underline">Verify Certificate</a>
+        <a href="../about/" class="hover:text-indigo-600">About</a>
+        <a href="../contact/" class="hover:text-indigo-600">Contact</a>
+        <a href="../privacy/" class="hover:text-indigo-600">Privacy Policy</a>
+        <a href="../terms/" class="hover:text-indigo-600">Terms &amp; Conditions</a>
+        <a href="../admin/" class="hover:text-indigo-600">Admin</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

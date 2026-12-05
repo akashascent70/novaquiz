@@ -1,0 +1,1102 @@
+[
+  {
+    "topic": "Communication Basics",
+    "prompt": "What is the most important part of active listening? / ध्यान से सुनने (Active Listening) का सबसे ज़रूरी हिस्सा क्या है?",
+    "choices": [
+      "Paying full attention without interrupting (बिना टोके पूरा ध्यान देना)",
+      "Checking mobile phone (फोन देखना)",
+      "Looking away (नज़रें चुराना)",
+      "Interrupting quickly (बीच में टोकना)"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "What shows confidence and interest while speaking to someone? / किसी से बात करते समय आत्मविश्वास और रुचि क्या दर्शाता है?",
+    "choices": [
+      "Looking at shoes (जूते देखना)",
+      "Polite eye contact (विनम्र आई कॉन्टैक्ट)",
+      "Crossed arms and frown (गुस्सा दिखाना)",
+      "Whispering (फुसफुसाना)"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "How should you greet a trainer or senior in the morning? / सुबह ट्रेनर या सीनियर का अभिवादन कैसे करना चाहिए?",
+    "choices": [
+      "Shout from afar (दूर से चिल्लाना)",
+      "Ignore them (अनदेखा करना)",
+      "Say \"Good Morning\" politely (विनम्रता से Good Morning कहना)",
+      "Walk past silently (चुपचाप निकल जाना)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "What should you do if you did not understand an instruction? / यदि आपको कोई निर्देश समझ नहीं आया तो क्या करना चाहिए?",
+    "choices": [
+      "Stay silent and do nothing (चुप बैठना)",
+      "Blame the speaker (बोलने वाले को दोष देना)",
+      "Guess randomly (अंदाज़ा लगाना)",
+      "Ask politely for clarification (विनम्रता से दोबारा पूछना)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "Which of these is an example of Non-Verbal communication? / इनमें से कौन-सा नॉन-वर्बल (अशाब्दिक) संवाद का उदाहरण है?",
+    "choices": [
+      "Reading a book (किताब पढ़ना)",
+      "Smile and posture (मुस्कान और बॉडी लैंग्वेज)",
+      "Writing an essay (निबंध लिखना)",
+      "Sending an email (ईमेल भेजना)"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "When someone is speaking in a group, what is good manners? / जब समूह में कोई बोल रहा हो, तो अच्छा व्यवहार क्या है?",
+    "choices": [
+      "Laugh at mistakes (गलती पर हंसना)",
+      "Leave immediately (तुरंत चले जाना)",
+      "Wait for your turn to speak (अपनी बारी का इंतज़ार करना)",
+      "Talk loudly over them (ज़ोर से बोलना)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "Which tone of voice is best in a professional workplace? / कार्यस्थल पर बातचीत का सबसे अच्छा लहज़ा कैसा होना चाहिए?",
+    "choices": [
+      "Sarcastic (व्यंग्यपूर्ण)",
+      "Very sleepy (आलसी)",
+      "Angry and loud (गुस्से वाला)",
+      "Calm, clear, and respectful (शांत, स्पष्ट और सम्मानजनक)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "What is Empathy? / सहानुभूति (Empathy) क्या है?",
+    "choices": [
+      "Understanding others feelings and viewpoint (दूसरों की भावनाओं को समझना)",
+      "Arguing always",
+      "Speaking fast",
+      "Ignoring others problems"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "Before ending a phone call with a client or teacher, you should? / कॉल समाप्त करने से पहले आपको क्या करना चाहिए?",
+    "choices": [
+      "Drop the phone (फोन रख देना)",
+      "Hang up suddenly (अचानक फोन काटना)",
+      "Thank them and say goodbye politely (धन्यवाद और विनम्र अलविदा कहना)",
+      "Stay silent (चुप रहना)"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "Which phrase sounds polite when requesting help? / मदद मांगते समय कौन-सा वाक्य विनम्र लगता है?",
+    "choices": [
+      "Why did you stop?",
+      "Fix it fast!",
+      "Do this right now!",
+      "Could you please help me with this? / कृपया मेरी मदद करें?"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "Why is summarizing key points after a meeting helpful? / मीटिंग के बाद मुख्य बातें दोहराना क्यों उपयोगी है?",
+    "choices": [
+      "Confirms everyone understood the same plan (सभी को स्पष्ट समझ सुनिश्चित होती है)",
+      "Shows anger",
+      "Avoids work",
+      "Wastes time"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "What does nodding gently while someone explains mean? / किसी की बात सुनते समय हल्का सिर हिलाना क्या दर्शाता है?",
+    "choices": [
+      "Disrespect",
+      "You are listening attentively (आप ध्यान से सुन रहे हैं)",
+      "You want to sleep",
+      "You are angry"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "How should written messages or emails be written? / लिखित संदेश या ईमेल कैसे होने चाहिए?",
+    "choices": [
+      "Full of slang",
+      "Without greeting",
+      "All in CAPITAL letters",
+      "Clear, short, and polite (स्पष्ट, संक्षिप्त और विनम्र)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "What happens when you speak too fast during a presentation? / प्रेजेंटेशन में बहुत तेज़ बोलने से क्या होता है?",
+    "choices": [
+      "Listeners may miss important details (सुनने वाले मुख्य बातें चूक सकते हैं)",
+      "Slides improve",
+      "Time increases",
+      "Everyone understands better"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "Which is a barrier to good communication? / अच्छे संवाद (Communication) में कौन-सी बाधा है?",
+    "choices": [
+      "Clear words",
+      "Distractions and noise (शोर और ध्यान भटकना)",
+      "Eye contact",
+      "Patience"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "When receiving constructive feedback, what should you do? / रचनात्मक सुझाव (Feedback) मिलने पर क्या करना चाहिए?",
+    "choices": [
+      "Ignore it forever",
+      "Get defensive and argue",
+      "Listen calmly and learn how to improve (शांत मन से सुनकर सुधार सीखना)",
+      "Walk away angry"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "How do you answer a professional phone call? / प्रोफेशनल फोन कॉल कैसे उठानी चाहिए?",
+    "choices": [
+      "Greet politely and introduce yourself (विनम्र नमस्ते और अपना परिचय दें)",
+      "Say nothing",
+      "Hang up",
+      "Say \"Who is it?\" rudely"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "Which gesture makes you look approachable and friendly? / कौन-सा हाव-भाव आपको मिलनसार दिखाता है?",
+    "choices": [
+      "Yawning loudly",
+      "Warm smile (सौम्य मुस्कान)",
+      "Rolling eyes (आंखें घुमाना)",
+      "Staring angrily"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "What does \"Two-way communication\" mean? / दो-तरफ़ा संवाद का क्या अर्थ है?",
+    "choices": [
+      "Writing silently",
+      "Only one person talks",
+      "Both speaker and listener share and understand ideas (दोनों पक्ष बात साझा करते हैं)",
+      "Speaking to yourself"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Communication Basics",
+    "prompt": "Why should you avoid slang words in formal conversations? / औपचारिक बातचीत में अपशब्द या स्लैंग से क्यों बचना चाहिए?",
+    "choices": [
+      "They are too polite",
+      "They improve respect",
+      "They are mandatory",
+      "They sound unprofessional (वे अव्यवसायिक लगते हैं)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "What is the golden rule of punctuality at a training center or job? / ट्रेनिंग सेंटर या नौकरी में समय की पाबंदी का नियम क्या है?",
+    "choices": [
+      "Reach 30 minutes late",
+      "Arrive on time or 5–10 minutes early (समय पर या 5-10 मिनट पहले पहुंचें)",
+      "Skip mornings",
+      "Come whenever you want"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "How should your mobile phone be kept during class or meetings? / क्लास या मीटिंग के दौरान आपका मोबाइल कैसा होना चाहिए?",
+    "choices": [
+      "On speakerphone",
+      "Loud ringtone on",
+      "On Silent or Vibrate mode (साइलेंट या वाइब्रेट मोड पर)",
+      "Playing music"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "What should you do after using a lab computer or workstation? / लैब कंप्यूटर उपयोग करने के बाद क्या करना चाहिए?",
+    "choices": [
+      "Unplug wires forcefully",
+      "Leave monitor on overnight",
+      "Leave trash on desk",
+      "Log out, shut down properly, and keep desk tidy (लॉगआउट व साफ-सुथरा रखें)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "If you accidentally make a mistake at work, what is best? / काम में गलती होने पर सबसे सही क्या है?",
+    "choices": [
+      "Accept honestly, apologize, and fix it (ईमानदारी से मानकर सुधारें)",
+      "Run away",
+      "Lie to supervisor",
+      "Hide it and blame others"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "Why is neat and clean dressing important? / साफ-सुथरा पहनावा क्यों ज़रूरी है?",
+    "choices": [
+      "Replaces skills",
+      "Is only for parties",
+      "Shows self-respect and professionalism (आत्म-सम्मान और प्रोफेशनलिज़्म दिखता है)",
+      "Costs millions"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "What should you do before borrowing a colleague’s pen or notebook? / किसी साथी की चीज़ लेने से पहले क्या करना चाहिए?",
+    "choices": [
+      "Hide it",
+      "Keep it permanently",
+      "Take silently without asking",
+      "Ask permission politely (विनम्रता से अनुमति लें)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "Why should workplace gossip be avoided? / कार्यस्थल पर गॉसिप (अफवाह) से क्यों बचना चाहिए?",
+    "choices": [
+      "It harms relationships and wastes time (यह रिश्ते खराब करता है और समय बर्बाद करता है)",
+      "It increases salary",
+      "It solves tasks",
+      "It builds trust"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "What two magic words make workplace communication respectful? / कार्यस्थल पर सम्मान बढ़ाने वाले दो शब्द कौन-से हैं?",
+    "choices": [
+      "\"Never\" and \"Wait\"",
+      "\"Please\" and \"Thank you\" (कृपया और धन्यवाद)",
+      "\"Hurry\" and \"Stop\"",
+      "\"No\" and \"Why\""
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "When entering someone’s cabin or office room, you should? / किसी के केबिन या ऑफिस में जाने से पहले क्या करना चाहिए?",
+    "choices": [
+      "Stare through window",
+      "Walk in without knocking",
+      "Push the door open loudly",
+      "Knock gently and ask permission (\"May I come in?\")"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "How should student or company data (names, phone numbers) be treated? / छात्र या कंपनी के डेटा (नाम, नंबर) को कैसे रखना चाहिए?",
+    "choices": [
+      "Keep confidential and secure (गोपनीय और सुरक्षित रखें)",
+      "Share with strangers",
+      "Sell it",
+      "Post publicly on social media"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "If you will be late due to an emergency, what should you do? / किसी आपात स्थिति में देर होने पर क्या करना चाहिए?",
+    "choices": [
+      "Stay silent all day",
+      "Inform your trainer/manager in advance (पहले से सूचित करें)",
+      "Turn off phone",
+      "Blame traffic angrily"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "What shows respect toward all staff members regardless of role? / हर कर्मचारी के प्रति सम्मान कैसे दिखता है?",
+    "choices": [
+      "Ignoring support staff",
+      "Using harsh tone",
+      "Talking politely to everyone equally (सभी से समान विनम्रता से बात करना)",
+      "Respecting only bosses"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "What should you do with paper scraps or wrappers in class? / क्लास में रद्दी कागज़ या रैपर का क्या करना चाहिए?",
+    "choices": [
+      "Put them in the dustbin (डस्टबिन में डालें)",
+      "Leave on keyboard",
+      "Hide in drawer",
+      "Throw under the chair"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "What is Digital Etiquette (Netiquette)? / डिजिटल शिष्टाचार क्या है?",
+    "choices": [
+      "Typing in all CAPS angrily",
+      "Being polite and respectful in emails and online chats (ऑनलाइन संवाद में विनम्र रहना)",
+      "Sending spam links",
+      "Ignoring replies forever"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "Why is keeping promises and deadlines important? / वादे और समय-सीमा निभाना क्यों ज़रूरी है?",
+    "choices": [
+      "It wastes paper",
+      "It creates confusion",
+      "Others trust and rely on you (लोग आप पर भरोसा करते हैं)",
+      "It reduces skills"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "How should you sit during a training session or office work? / ट्रेनिंग या काम के समय कैसे बैठना चाहिए?",
+    "choices": [
+      "Feet on table",
+      "Facing backwards",
+      "Slouched lazily on desk",
+      "Upright and attentive posture (सीधे और सतर्क मुद्रा में)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "What should you do if a new student joins your batch? / यदि कोई नया छात्र आपके बैच में जुड़े तो क्या करना चाहिए?",
+    "choices": [
+      "Ignore them",
+      "Welcome them and help them settle in (स्वागत करें और मदद करें)",
+      "Laugh at them",
+      "Give wrong directions"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "Which attitude helps most when learning a new skill? / नया कौशल सीखते समय कौन-सा रवैया सबसे ज़्यादा मदद करता है?",
+    "choices": [
+      "Complaining daily",
+      "Saying \"I already know everything\"",
+      "Curiosity and willingness to practice (सीखने की इच्छा और अभ्यास)",
+      "Giving up on first try"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "If you finish your assignment early, what is good practice? / काम समय से पहले पूरा होने पर अच्छी आदत क्या है?",
+    "choices": [
+      "Make noise",
+      "Leave without permission",
+      "Disturb classmates",
+      "Review your work or assist a teammate (काम जांचें या साथी की मदद करें)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Workplace Etiquette",
+    "prompt": "Why should you save electricity/resources in the center? / ट्रेनिंग सेंटर में बिजली और संसाधन क्यों बचाने चाहिए?",
+    "choices": [
+      "Shows responsibility and care (यह जिम्मेदारी दिखाता है)",
+      "Makes room dark always",
+      "Is unnecessary",
+      "Breaks computers"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What is the main benefit of teamwork? / टीमवर्क का मुख्य लाभ क्या है?",
+    "choices": [
+      "More arguments",
+      "Work takes longer",
+      "Combined skills achieve better results faster (मिलकर काम बेहतर और जल्दी होता है)",
+      "Only one person works"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "In a good team, how should work be divided? / अच्छी टीम में काम कैसे बांटा जाना चाहिए?",
+    "choices": [
+      "No plan at all",
+      "Random fighting",
+      "Give everything to one person",
+      "Fairly based on strengths and roles (क्षमता के अनुसार बराबर)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What should you do if a teammate is struggling with a task? / यदि टीम का साथी किसी काम में अटक जाए तो क्या करना चाहिए?",
+    "choices": [
+      "Offer support and guide patiently (मदद और मार्गदर्शन करें)",
+      "Complain loudly",
+      "Do nothing",
+      "Mock them"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "When a team succeeds, who deserves credit? / टीम की सफलता का श्रेय किसे मिलना चाहिए?",
+    "choices": [
+      "Only the loudest person",
+      "The entire team together (पूरी टीम को)",
+      "Nobody",
+      "Outsiders"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "How should disagreements inside a team be solved? / टीम में मतभेद होने पर कैसे सुलझाना चाहिए?",
+    "choices": [
+      "Stopping work",
+      "Gossiping",
+      "Shouting loudly",
+      "Calm discussion focusing on solutions (समाधान पर शांत चर्चा से)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What makes a team member reliable (विश्वसनीय)? / टीम के सदस्य को भरोसेमंद क्या बनाता है?",
+    "choices": [
+      "Completing assigned work on time (अपना काम समय पर पूरा करना)",
+      "Making excuses daily",
+      "Hiding mistakes",
+      "Being absent"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "Why is listening to every team member’s idea important? / टीम के हर सदस्य का विचार सुनना क्यों ज़रूरी है?",
+    "choices": [
+      "It creates noise",
+      "New perspectives lead to better solutions (नए विचारों से बेहतर हल मिलता है)",
+      "It wastes time",
+      "Only one idea is allowed"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "If you notice you might miss a team deadline, when should you inform the team? / यदि काम में देरी होने लगे तो टीम को कब बताना चाहिए?",
+    "choices": [
+      "Next month",
+      "After the deadline passes",
+      "As early as possible (जितनी जल्दी हो सके)",
+      "Never"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What is Brainstorming in a team? / टीम में ब्रेनस्टॉर्मिंग क्या होती है?",
+    "choices": [
+      "Sharing many creative ideas openly without criticism (खुलकर नए विचार साझा करना)",
+      "Sleeping together",
+      "Copying old files",
+      "Fighting over rules"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What destroys team trust fastest? / टीम का भरोसा सबसे जल्दी किससे टूटता है?",
+    "choices": [
+      "Honesty",
+      "Blaming others and breaking promises (दूसरों पर दोष मढ़ना और वादा तोड़ना)",
+      "Helping peers",
+      "Clear roles"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What is \"Accountability\" in teamwork? / टीमवर्क में जिम्मेदारी (Accountability) का क्या अर्थ है?",
+    "choices": [
+      "Waiting for others",
+      "Hiding work",
+      "Taking ownership of your own tasks and results (अपने काम की जिम्मेदारी लेना)",
+      "Blaming teammates"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "How should you give feedback to a teammate? / टीम के साथी को फीडबैक कैसे देना चाहिए?",
+    "choices": [
+      "Sarcastic jokes",
+      "Angry text",
+      "Insulting in front of everyone",
+      "Polite, specific, and focused on improvement (विनम्र और सुधार पर केंद्रित)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What happens when a team shares a clear goal? / जब पूरी टीम का लक्ष्य स्पष्ट होता है तो क्या होता है?",
+    "choices": [
+      "Confusion increases",
+      "Everyone works in the same direction efficiently (सब एक दिशा में बेहतर काम करते हैं)",
+      "Nobody participates",
+      "Work stops"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "Which attitude builds a positive team environment? / सकारात्मक टीम माहौल किस रवैये से बनता है?",
+    "choices": [
+      "Working secretly alone",
+      "Comparing harshly",
+      "Encouraging and thanking teammates (साथियों को प्रोत्साहित और धन्यवाद देना)",
+      "Complaining constantly"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What is Compromise in healthy teamwork? / टीमवर्क में स्वस्थ समझौता क्या है?",
+    "choices": [
+      "Doing zero work",
+      "Quitting the group",
+      "Always forcing your own way",
+      "Finding a balanced middle solution that helps the team goal (टीम के हित में संतुलित हल)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "Why is diversity of skills good in a project team? / प्रोजेक्ट टीम में अलग-अलग कौशल होना अच्छा क्यों है?",
+    "choices": [
+      "Different strengths cover all project needs (विभिन्न कौशल हर जरूरत पूरी करते हैं)",
+      "Nobody understands anything",
+      "Makes work impossible",
+      "Causes delays"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What should a good team leader do? / एक अच्छे टीम लीडर को क्या करना चाहिए?",
+    "choices": [
+      "Ignore progress",
+      "Take all credit and blame others",
+      "Guide, support, and listen to the team (मार्गदर्शन, सहायता और सुनवाई करें)",
+      "Do everything silently"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "How do you handle a teammate who speaks softly in meetings? / मीटिंग में कम बोलने वाले साथी के साथ कैसा व्यवहार करें?",
+    "choices": [
+      "Laugh at them",
+      "Ignore them",
+      "Talk over them",
+      "Invite their opinion politely and listen (विनम्रता से उनकी राय पूछें)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "What keeps group projects organized? / ग्रुप प्रोजेक्ट को व्यवस्थित क्या रखता है?",
+    "choices": [
+      "Clear task list and regular check-ins (स्पष्ट कार्य सूची और नियमित समीक्षा)",
+      "No planning",
+      "Last-minute panic",
+      "Secret changes"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Teamwork & Collaboration",
+    "prompt": "Which skill is essential for smooth collaboration? / सहज सहयोग के लिए कौन-सा कौशल ज़रूरी है?",
+    "choices": [
+      "Isolation",
+      "Clear communication and patience (स्पष्ट संवाद और धैर्य)",
+      "Stubbornness",
+      "Anger"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "What is the first step to manage your day effectively? / अपने दिन का समय सही से प्रबंधित करने का पहला कदम क्या है?",
+    "choices": [
+      "Do random tasks",
+      "Check social media first",
+      "Sleep all morning",
+      "Create a prioritized daily To-Do list (प्राथमिकता के साथ कार्य सूची बनाएं)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "What is Procrastination? / टालमटोल (Procrastination) क्या है?",
+    "choices": [
+      "Delaying important tasks unnecessarily (ज़रूरी काम बेवजह टालना)",
+      "Helping friends",
+      "Planning ahead",
+      "Finishing work early"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "How should you tackle a big, difficult project? / बड़े और कठिन प्रोजेक्ट को कैसे पूरा करना चाहिए?",
+    "choices": [
+      "Wait until the last night",
+      "Break it into small manageable steps (छोटे-छोटे हिस्सों में बांटकर)",
+      "Quit immediately",
+      "Panic"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "Which habit steals the most study/work time silently? / कौन-सी आदत पढ़ाई या काम का सबसे ज़्यादा समय बर्बाद करती है?",
+    "choices": [
+      "Revising daily",
+      "Taking short notes",
+      "Unnecessary scrolling on social media (मोबाइल पर बेवजह स्क्रॉलिंग)",
+      "Asking questions"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "What does \"Prioritizing\" mean? / प्राथमिकता तय करने (Prioritizing) का क्या अर्थ है?",
+    "choices": [
+      "Doing the most important and urgent tasks first (सबसे ज़रूरी काम पहले करना)",
+      "Doing zero work",
+      "Skipping deadlines",
+      "Doing unimportant tasks first"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "How long does it take to build a strong daily practice habit? / नियमित अभ्यास की आदत बनाने में क्या सबसे ज़रूरी है?",
+    "choices": [
+      "Practicing once a month",
+      "Consistent small daily effort (हर दिन थोड़ा-थोड़ा नियमित अभ्यास)",
+      "Studying 15 hours once and stopping",
+      "Never starting"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "Why is taking short 5-minute breaks during long study helpful? / लंबी पढ़ाई के बीच छोटे ब्रेक लेना क्यों फायदेमंद है?",
+    "choices": [
+      "Is forbidden",
+      "Wastes entire day",
+      "Refreshes focus and prevents tiredness (ध्यान ताज़ा रहता है और थकान घटती है)",
+      "Makes you forget everything"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "What is Self-Discipline? / आत्म-अनुशासन (Self-Discipline) क्या है?",
+    "choices": [
+      "Breaking rules",
+      "Sleeping in class",
+      "Working only when forced",
+      "Doing what needs to be done even without supervision (बिना दबाव के सही काम समय पर करना)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "How can you avoid forgetting important deadlines? / ज़रूरी तारीखें या डेडलाइन न भूलने के लिए क्या करें?",
+    "choices": [
+      "Keep everything in memory only",
+      "Write reminders in a planner or calendar (कैलेंडर या नोटबुक में लिखें)",
+      "Ignore dates",
+      "Ask after deadline"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "What is a SMART goal? / स्पष्ट लक्ष्य (SMART Goal) कैसा होना चाहिए?",
+    "choices": [
+      "Without any deadline",
+      "Vague and impossible",
+      "Specific, Measurable, Achievable, Relevant, Time-bound",
+      "Secret and unmeasured"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "Why is multitasking on two difficult tasks often slow? / एक साथ दो कठिन काम करने से गति क्यों धीमी हो सकती है?",
+    "choices": [
+      "Computers stop working",
+      "Paper runs out",
+      "Time doubles",
+      "Switching focus causes errors and delays (ध्यान बंटने से गलतियां बढ़ती हैं)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "What helps you stay calm during an exam or deadline? / परीक्षा या डेडलाइन के समय शांत रहने में क्या मदद करता है?",
+    "choices": [
+      "Early preparation and deep breathing (पहले से तैयारी और गहरी सांस)",
+      "Last-minute panic",
+      "Skipping sleep completely",
+      "Complaining"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "When is the best time to prepare your bag/notes for next day’s class? / अगली सुबह की क्लास के लिए तैयारी कब करनी चाहिए?",
+    "choices": [
+      "Next week",
+      "After class starts",
+      "The night before (एक रात पहले)",
+      "Never"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "What is Positive Self-Talk? / सकारात्मक आत्म-संवाद क्या है?",
+    "choices": [
+      "Blaming others",
+      "Ignoring mistakes",
+      "Saying \"I can never learn\"",
+      "Encouraging yourself (\"With practice, I can improve\")"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "How does daily practice tracking (like NovaQuiz streaks) help learners? / डेली प्रैक्टिस स्ट्रीक से छात्रों को क्या लाभ होता है?",
+    "choices": [
+      "Builds consistency and shows steady progress (नियमितता और प्रगति दिखती है)",
+      "Deletes scores",
+      "Slows learning",
+      "Hides mistakes"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "What should you do when you fail a practice test? / प्रैक्टिस टेस्ट में कम अंक आने पर क्या करना चाहिए?",
+    "choices": [
+      "Stop learning",
+      "Review wrong answers and practice weak topics (गलत उत्तर देखकर दोहराएं)",
+      "Blame the keyboard",
+      "Delete notes"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "Why is proper sleep important for students? / छात्रों के लिए अच्छी नींद क्यों ज़रूरी है?",
+    "choices": [
+      "Wastes life",
+      "Stops learning",
+      "Weakens eyes",
+      "Improves memory, focus, and mood (याददाश्त और ध्यान बेहतर होता है)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "How should you organize your study notes? / अपने स्टडी नोट्स कैसे रखने चाहिए?",
+    "choices": [
+      "Sorted by topic and date in a folder/notebook (विषय और तारीख के अनुसार)",
+      "Thrown away",
+      "Hidden",
+      "Scattered loose papers"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "What does \"Time Blocking\" mean? / टाइम ब्लॉकिंग का क्या मतलब है?",
+    "choices": [
+      "Turning off clocks",
+      "Setting fixed time slots for specific tasks (हर काम के लिए निश्चित समय तय करना)",
+      "Blocking friends",
+      "Working randomly"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Time & Self Management",
+    "prompt": "Which mindset supports lifelong career growth? / जीवन भर करियर में आगे बढ़ने में कौन-सी सोच मदद करती है?",
+    "choices": [
+      "Fearful mindset",
+      "Fixed mindset (\"I cannot change\")",
+      "Growth mindset (\"I can learn new skills anytime\")",
+      "Lazy mindset"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "How early should you reach for a job interview? / जॉब इंटरव्यू के लिए कितनी देर पहले पहुंचना चाहिए?",
+    "choices": [
+      "10–15 minutes early (10-15 मिनट पहले)",
+      "Exact last second",
+      "Next day",
+      "30 minutes late"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "What should you carry in a neat folder to an interview? / इंटरव्यू में साफ फोल्डर में क्या लेकर जाना चाहिए?",
+    "choices": [
+      "Old grocery bills",
+      "Updated Resume copies and certificate copies (अपडेटेड रिज्यूमे और प्रमाणपत्र)",
+      "Empty notebook only",
+      "Games"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "When entering the interview room, when should you sit down? / इंटरव्यू रूम में जाने पर कब बैठना चाहिए?",
+    "choices": [
+      "Sit on the table",
+      "Immediately before greeting",
+      "Wait until the interviewer offers a seat (जब इंटरव्यूअर बैठने को कहें)",
+      "Stand all time even if asked"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "What should your mobile phone status be during an interview? / इंटरव्यू के दौरान आपका मोबाइल कैसा होना चाहिए?",
+    "choices": [
+      "Full volume",
+      "Checking messages",
+      "Playing videos",
+      "Switched off or completely Silent (बंद या पूरी तरह साइलेंट)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "How should you answer \"Tell me about yourself\"? / \"Tell me about yourself\" का जवाब कैसे देना चाहिए?",
+    "choices": [
+      "Tell life childhood stories for 20 minutes",
+      "Give a crisp summary of education, skills, and strengths (शिक्षा, कौशल और खूबियां संक्षेप में बताएं)",
+      "Say \"Read my resume\"",
+      "Stay silent"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "What should you do if you do not know the answer to an interview question? / इंटरव्यू में किसी सवाल का जवाब न आने पर क्या करें?",
+    "choices": [
+      "Change the topic",
+      "Make up fake stories",
+      "Accept politely and honestly (\"I am not sure yet, but I am eager to learn\")",
+      "Get angry"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "What kind of attire is best for a formal interview? / फॉर्मल इंटरव्यू के लिए कैसे कपड़े पहनने चाहिए?",
+    "choices": [
+      "Party glitter outfit",
+      "Gym shorts",
+      "Dirty t-shirt and slippers",
+      "Clean, ironed, neat formal clothes (साफ, प्रेस किए हुए फॉर्मल कपड़े)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "Why should you research basic facts about the company before an interview? / इंटरव्यू से पहले कंपनी के बारे में बेसिक जानकारी क्यों पढ़नी चाहिए?",
+    "choices": [
+      "Shows genuine interest and preparation (आपकी तैयारी और रुचि दिखाता है)",
+      "Is useless",
+      "Wastes data",
+      "Is only for managers"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "What is a Resume / CV? / रिज्यूमे (Resume) क्या होता है?",
+    "choices": [
+      "A bill",
+      "A shopping receipt",
+      "A summary of your education, skills, and experience (आपकी योग्यता और कौशल का विवरण)",
+      "A movie ticket"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "Which information MUST be accurate on your Resume? / रिज्यूमे में कौन-सी जानकारी बिल्कुल सही होनी चाहिए?",
+    "choices": [
+      "Favorite movie",
+      "Fake awards",
+      "Friends phone numbers",
+      "Phone number, email, and qualifications (फोन, ईमेल और योग्यता)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "How should you handle a question about your weaknesses? / अपनी कमज़ोरी (Weakness) वाले सवाल का जवाब कैसे दें?",
+    "choices": [
+      "Share a real area you are actively improving (सुधार की कोशिश के साथ ईमानदार उत्तर)",
+      "List 10 bad habits",
+      "Blame teachers",
+      "Say \"I have no weaknesses\""
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "At the end of an interview, when asked \"Do you have any questions?\", what is good? / इंटरव्यू के अंत में सवाल पूछने के मौके पर क्या करना अच्छा है?",
+    "choices": [
+      "Ask \"When do I get free holidays?\"",
+      "Ask a thoughtful question about role or training (काम या ट्रेनिंग से जुड़ा अच्छा सवाल पूछें)",
+      "Say \"Give me money\"",
+      "Leave without saying bye"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "What should you say when leaving the interview room? / इंटरव्यू रूम से बाहर निकलते समय क्या कहना चाहिए?",
+    "choices": [
+      "Slam the door",
+      "Ask \"Am I hired now?\"",
+      "Nothing at all",
+      "Say \"Thank you for your time\" politely (विनम्रता से धन्यवाद कहें)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "Why is honesty important on a Resume? / रिज्यूमे में ईमानदारी क्यों ज़रूरी है?",
+    "choices": [
+      "Fake skills get caught in tests/interviews (झूठे कौशल टेस्ट में पकड़े जाते हैं)",
+      "Honesty is outdated",
+      "Nobody checks resumes",
+      "Faking is faster"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "What does a firm, polite greeting and smile communicate? / विनम्र अभिवादन और मुस्कान क्या दर्शाता है?",
+    "choices": [
+      "Nervous anger",
+      "Confidence and professionalism (आत्मविश्वास और विनम्रता)",
+      "Laziness",
+      "Disinterest"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "Which email ID looks most professional on a Resume? / रिज्यूमे पर कौन-सा ईमेल एड्रेस सबसे प्रोफेशनल लगता है?",
+    "choices": [
+      "sleepyboy@...",
+      "cooldude999@...",
+      "firstname.lastname@gmail.com",
+      "kingofworld007@..."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "How should you handle customer complaints in a service role? / ग्राहक की शिकायत आने पर कैसा व्यवहार करना चाहिए?",
+    "choices": [
+      "Listen patiently, apologize politely, and help solve it (शांति से सुनें और हल करें)",
+      "Disconnect call",
+      "Ignore customer",
+      "Argue back loudly"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "Why is adapting to new tools/software valued by employers? / नए टूल्स और सॉफ्टवेयर सीखने की क्षमता नियोक्ताओं को क्यों पसंद आती है?",
+    "choices": [
+      "Is bad",
+      "Shows flexibility and growth potential (बदलाव के साथ सीखने की क्षमता दिखती है)",
+      "Increases errors",
+      "Slows team"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "What should you avoid saying about your previous school or employer? / पिछले स्कूल या कंपनी के बारे में क्या बोलने से बचना चाहिए?",
+    "choices": [
+      "Your skills",
+      "What you learned",
+      "Speaking negatively or complaining bitterly (बुराई या नकारात्मक बातें करना)",
+      "Your projects"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Interview & Career Readiness",
+    "prompt": "What turns basic training into a strong career? / बेसिक ट्रेनिंग को मजबूत करियर में क्या बदलता है?",
+    "choices": [
+      "Waiting without effort",
+      "Forgetting notes",
+      "Avoiding tests",
+      "Practice, discipline, and continuous improvement (अभ्यास, अनुशासन और निरंतर सुधार)"
+    ],
+    "correctIndex": 3
+  }
+]

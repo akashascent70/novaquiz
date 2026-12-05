@@ -2,17 +2,27 @@
 
 @source "../index.html";
 @source "../404.html";
+@source "../quiz/index.html";
+@source "../learn/index.html";
+@source "../learn/**/*.html";
+@source "../auth/index.html";
+@source "../dashboard/index.html";
+@source "../admin/index.html";
+@source "../verify/index.html";
+@source "../about/index.html";
+@source "../contact/index.html";
+@source "../privacy/index.html";
+@source "../terms/index.html";
 @source "../it-skills-quiz/index.html";
 @source "../soft-skills-quiz/index.html";
 @source "../sample-tailoring-quiz/index.html";
 @source "../study-guide/index.html";
-@source "../assets/js/novaquiz-app.js";
-@source "../assets/js/novaquiz-nav.js";
+@source "../assets/js/*.js";
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
   }
 
   body {
@@ -32,7 +42,7 @@
 }
 
 .option-card {
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
 }
 
 .option-card:hover {
@@ -46,25 +56,7 @@
   box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
 }
 
-.fade-in {
-  animation: nqFadeIn 0.2s ease-out;
-}
-
-@keyframes nqFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .fade-in {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }
@@ -74,19 +66,15 @@
   body * {
     visibility: hidden;
   }
-  #printable-certificate,
-  #printable-certificate * {
+  #qs-cert-sheet,
+  #qs-cert-sheet * {
     visibility: visible;
   }
-  #printable-certificate {
+  #qs-cert-sheet {
     position: fixed;
     inset: 0;
     background: #ffffff;
-    padding: 32px;
+    padding: 24px;
     z-index: 9999;
-    border: 4px double #4f46e5;
-  }
-  .no-print {
-    display: none !important;
   }
 }

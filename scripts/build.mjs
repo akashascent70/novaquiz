@@ -139,4 +139,54 @@ for (const rel of requiredFiles) {
     throw new Error(`Missing required build asset: ${rel}`);
   }
 }
+
+console.log('4. Assembling clean production dist/ bundle for Cloudflare Pages...');
+const distDir = path.join(root, 'dist');
+fs.rmSync(distDir, { recursive: true, force: true });
+fs.mkdirSync(distDir, { recursive: true });
+const distRoots = [
+  'index.html',
+  '404.html',
+  'favicon.svg',
+  'google62d981af2d10b8a8.html',
+  'robots.txt',
+  'site.webmanifest',
+  'sitemap.xml',
+  '_headers',
+  '_redirects',
+  'quiz',
+  'learn',
+  'auth',
+  'dashboard',
+  'admin',
+  'verify',
+  'about',
+  'contact',
+  'privacy',
+  'terms',
+  'it-skills-quiz',
+  'soft-skills-quiz',
+  'sample-tailoring-quiz',
+  'study-guide',
+  'assets',
+];
+let distCount = 0;
+function copyToDist(rel) {
+  const src = path.join(root, rel);
+  const dst = path.join(distDir, rel);
+  if (!fs.existsSync(src)) return;
+  const st = fs.statSync(src);
+  if (st.isDirectory()) {
+    fs.mkdirSync(dst, { recursive: true });
+    for (const child of fs.readdirSync(src)) {
+      copyToDist(path.join(rel, child));
+    }
+  } else {
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(src, dst);
+    distCount += 1;
+  }
+}
+for (const entry of distRoots) copyToDist(entry);
+console.log(`   Assembled ${distCount} clean files into dist/`);
 console.log('QuizSthal production build verified with 0 errors.');

@@ -2,6 +2,10 @@
   "name": "quizsthal",
   "version": "3.0.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akashascent70/quizsthal.git"
+  },
   "description": "QuizSthal — Learn. Practice. Achieve. Free lightweight educational platform with learning roadmaps, student quizzes, 30-day computer challenge, MS Office course, and verifiable PDF certificates.",
   "scripts": {
     "build:css": "tailwindcss -i src/styles.css -o assets/css/quizsthal.css --minify",

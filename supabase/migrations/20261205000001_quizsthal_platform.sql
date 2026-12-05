@@ -37,9 +37,26 @@ stable
 security definer
 set search_path = public
 as $$
-  select exists (
-    select 1 from public.admin_users au where au.user_id = uid
-  );
+  select
+    coalesce(uid, auth.uid()) = auth.uid()
+    and exists (
+      select 1 from public.admin_users au where au.user_id = auth.uid()
+    );
+$$;
+
+-- Helper function to check current account_status safely without self-referencing RLS recursion
+create or replace function public.get_student_account_status(uid uuid default auth.uid())
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select sp.account_status
+  from public.student_profiles sp
+  where sp.id = auth.uid()
+    and (uid is null or uid = auth.uid())
+  limit 1;
 $$;
 
 -- Trigger on auth.users to auto-create student_profiles on registration
@@ -85,6 +102,12 @@ create trigger on_auth_user_created_quizsthal
   after insert on auth.users
   for each row execute function public.handle_new_auth_user();
 
+revoke all on function public.handle_new_auth_user() from public, anon, authenticated;
+revoke all on function public.is_quizsthal_admin(uuid) from public, anon;
+grant execute on function public.is_quizsthal_admin(uuid) to authenticated, service_role;
+revoke all on function public.get_student_account_status(uuid) from public, anon;
+grant execute on function public.get_student_account_status(uuid) to authenticated, service_role;
+
 alter table public.student_profiles enable row level security;
 revoke all on public.student_profiles from anon, authenticated;
 grant select, insert, update on public.student_profiles to authenticated;
@@ -93,20 +116,20 @@ grant select, insert, update, delete on public.student_profiles to service_role;
 drop policy if exists "Students read own profile" on public.student_profiles;
 create policy "Students read own profile"
   on public.student_profiles for select to authenticated
-  using (id = auth.uid() or public.is_quizsthal_admin(auth.uid()));
+  using (id = (select auth.uid()) or public.is_quizsthal_admin((select auth.uid())));
 
 drop policy if exists "Students insert own profile" on public.student_profiles;
 create policy "Students insert own profile"
   on public.student_profiles for insert to authenticated
-  with check (id = auth.uid() and role = 'student' and account_status = 'active');
+  with check (id = (select auth.uid()) and role = 'student' and account_status = 'active');
 
 drop policy if exists "Students update own profile" on public.student_profiles;
 create policy "Students update own profile"
   on public.student_profiles for update to authenticated
-  using (id = auth.uid() or public.is_quizsthal_admin(auth.uid()))
+  using (id = (select auth.uid()) or public.is_quizsthal_admin((select auth.uid())))
   with check (
-    public.is_quizsthal_admin(auth.uid())
-    or (id = auth.uid() and role = 'student' and account_status = (select sp.account_status from public.student_profiles sp where sp.id = auth.uid()))
+    public.is_quizsthal_admin((select auth.uid()))
+    or (id = (select auth.uid()) and role = 'student' and account_status = coalesce(public.get_student_account_status((select auth.uid())), 'active'))
   );
 
 -- 3. Extend course_banks & quiz_attempts non-destructively to support additional quizzes & student user_id
@@ -120,10 +143,11 @@ alter table public.quiz_attempts
 create index if not exists quiz_attempts_user_id_idx
   on public.quiz_attempts (user_id, submitted_at desc);
 
+drop policy if exists "Admins can read quiz attempts" on public.quiz_attempts;
 drop policy if exists "Students can read own quiz attempts" on public.quiz_attempts;
 create policy "Students can read own quiz attempts"
   on public.quiz_attempts for select to authenticated
-  using (user_id = auth.uid() or public.is_quizsthal_admin(auth.uid()));
+  using (user_id = (select auth.uid()) or public.is_quizsthal_admin((select auth.uid())));
 
 -- 4. Quizzes catalog (supports Student Quiz + Course Final Assessments + Admin CRUD)
 create table if not exists public.quizzes (
@@ -151,8 +175,8 @@ grant select, insert, update, delete on public.quizzes to service_role;
 drop policy if exists "Admins manage quizzes" on public.quizzes;
 create policy "Admins manage quizzes"
   on public.quizzes for all to authenticated
-  using (public.is_quizsthal_admin(auth.uid()))
-  with check (public.is_quizsthal_admin(auth.uid()));
+  using (public.is_quizsthal_admin((select auth.uid())))
+  with check (public.is_quizsthal_admin((select auth.uid())));
 
 -- Note: Public quiz papers (without correctIndex) are fetched via Edge Function fetch-quiz-paper
 -- or sanitized RPC so correct answers cannot be scraped during active exams.
@@ -215,13 +239,13 @@ grant select, insert, update, delete on public.courses to service_role;
 drop policy if exists "Public can read published courses" on public.courses;
 create policy "Public can read published courses"
   on public.courses for select to anon, authenticated
-  using (is_published = true or public.is_quizsthal_admin(auth.uid()));
+  using (is_published = true or public.is_quizsthal_admin((select auth.uid())));
 
 drop policy if exists "Admins manage courses" on public.courses;
 create policy "Admins manage courses"
   on public.courses for all to authenticated
-  using (public.is_quizsthal_admin(auth.uid()))
-  with check (public.is_quizsthal_admin(auth.uid()));
+  using (public.is_quizsthal_admin((select auth.uid())))
+  with check (public.is_quizsthal_admin((select auth.uid())));
 
 -- 6. Student Enrollments & Lesson/30-Day Challenge Progress
 create table if not exists public.enrollments (
@@ -244,8 +268,8 @@ grant select, insert, update, delete on public.enrollments to service_role;
 drop policy if exists "Students manage own enrollments" on public.enrollments;
 create policy "Students manage own enrollments"
   on public.enrollments for all to authenticated
-  using (user_id = auth.uid() or public.is_quizsthal_admin(auth.uid()))
-  with check (user_id = auth.uid() or public.is_quizsthal_admin(auth.uid()));
+  using (user_id = (select auth.uid()) or public.is_quizsthal_admin((select auth.uid())))
+  with check (user_id = (select auth.uid()) or public.is_quizsthal_admin((select auth.uid())));
 
 create table if not exists public.lesson_progress (
   id uuid primary key default gen_random_uuid(),
@@ -275,7 +299,7 @@ grant select, insert, update, delete on public.lesson_progress to service_role;
 drop policy if exists "Students read own lesson progress" on public.lesson_progress;
 create policy "Students read own lesson progress"
   on public.lesson_progress for select to authenticated
-  using (user_id = auth.uid() or public.is_quizsthal_admin(auth.uid()));
+  using (user_id = (select auth.uid()) or public.is_quizsthal_admin((select auth.uid())));
 
 -- 7. Official Certificates & Zero-PII Public Verification
 create table if not exists public.certificates (
@@ -309,13 +333,13 @@ grant select, insert, update, delete on public.certificates to service_role;
 drop policy if exists "Students read own certificates and admins read all" on public.certificates;
 create policy "Students read own certificates and admins read all"
   on public.certificates for select to authenticated
-  using (user_id = auth.uid() or public.is_quizsthal_admin(auth.uid()));
+  using (user_id = (select auth.uid()) or public.is_quizsthal_admin((select auth.uid())));
 
 drop policy if exists "Admins can revoke or update certificates" on public.certificates;
 create policy "Admins can revoke or update certificates"
   on public.certificates for update to authenticated
-  using (public.is_quizsthal_admin(auth.uid()))
-  with check (public.is_quizsthal_admin(auth.uid()));
+  using (public.is_quizsthal_admin((select auth.uid())))
+  with check (public.is_quizsthal_admin((select auth.uid())));
 
 -- Public zero-PII verification function (never returns email, mobile, or user_id)
 create or replace function public.verify_certificate_public(cert_no text)
@@ -372,3 +396,27 @@ begin
   return 'QS-' || to_char(now(), 'YYYY') || '-' || lpad(seq_val::text, 6, '0');
 end;
 $$;
+
+revoke all on function public.next_certificate_number() from public, anon, authenticated;
+grant execute on function public.next_certificate_number() to service_role;
+
+-- Backfill any pre-existing auth.users non-destructively into student_profiles
+insert into public.student_profiles (id, full_name, email, mobile_number, role, account_status)
+select
+  u.id,
+  left(coalesce(
+    nullif(trim(u.raw_user_meta_data->>'full_name'), ''),
+    nullif(trim(u.raw_user_meta_data->>'name'), ''),
+    split_part(coalesce(nullif(trim(u.email), ''), u.id::text), '@', 1),
+    'QuizSthal User'
+  ), 120),
+  lower(coalesce(nullif(trim(u.email), ''), u.id::text || '@student.quizsthal.local')),
+  case
+    when nullif(regexp_replace(coalesce(u.raw_user_meta_data->>'mobile_number', ''), '\D', '', 'g'), '') ~ '^[0-9]{10}$'
+      then nullif(regexp_replace(coalesce(u.raw_user_meta_data->>'mobile_number', ''), '\D', '', 'g'), '')
+    else null
+  end,
+  case when exists (select 1 from public.admin_users au where au.user_id = u.id) then 'admin' else 'student' end,
+  'active'
+from auth.users u
+on conflict (id) do nothing;

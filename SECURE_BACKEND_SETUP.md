@@ -2,7 +2,7 @@
 
 ## Zero-Cost Stack Overview
 
-- **Source Control Only:** GitHub (`https://github.com/akashascent70/novaquiz`) — DO NOT host on `*.github.io`.
+- **Source Control Only:** GitHub (`https://github.com/akashascent70/quizsthal`) — DO NOT host on `*.github.io`.
 - **Static Hosting + Free HTTPS + Free SSL:** **Cloudflare Pages** (project name `quizsthal`, e.g. `https://quizsthal.pages.dev`) with Universal SSL.
 - **Custom Domain Ready:** Set the `SITE_URL` environment variable at build time (default `https://quizsthal.pages.dev`) to automatically update canonical links, `sitemap.xml`, `robots.txt`, Open Graph tags, auth redirects, and certificate QR verification URLs.
 - **Database, Auth & Serverless Functions:** **Supabase Free Tier** (PostgreSQL + Row Level Security + Auth + Deno Edge Functions).

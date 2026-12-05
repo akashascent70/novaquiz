@@ -20,7 +20,7 @@ A 100% free, ultra-lightweight educational platform featuring structured `roadma
 
 ## 100% Free Hosting & Deployment Architecture
 
-- **Source Control Only:** GitHub (`https://github.com/akashascent70/novaquiz`) — NOT hosted on GitHub Pages.
+- **Source Control Only:** GitHub (`https://github.com/akashascent70/quizsthal`) — NOT hosted on GitHub Pages.
 - **Hosting + Free SSL + Custom-Domain Ready:** Cloudflare Pages (`quizsthal.pages.dev`) driven by `SITE_URL` environment variable (`_headers` + `_redirects`).
 - **Database, Auth & Serverless Functions:** Supabase Free (PostgreSQL + Auth + RLS + Deno Edge Functions in `supabase/`).
 

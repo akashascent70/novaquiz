@@ -815,7 +815,7 @@
   },
   {
     "topic": "Time & Self Management",
-    "prompt": "How does daily practice tracking (like NovaQuiz streaks) help learners? / डेली प्रैक्टिस स्ट्रीक से छात्रों को क्या लाभ होता है?",
+    "prompt": "How does daily practice tracking (like QuizSthal streaks) help learners? / डेली प्रैक्टिस स्ट्रीक से छात्रों को क्या लाभ होता है?",
     "choices": [
       "Builds consistency and shows steady progress (नियमितता और प्रगति दिखती है)",
       "Deletes scores",

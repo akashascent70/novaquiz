@@ -135,3 +135,33 @@ test('evaluateQuizAttempt, streaks, verification URL & CSV export work accuratel
   assert.equal(Core.buildVerificationUrl('https://quizsthal.pages.dev/', 'QS-2026-000101'), 'https://quizsthal.pages.dev/verify/QS-2026-000101');
   assert.equal(Core.computeGrade(92), 'A+ (Distinction)');
 });
+
+test('YouTube URL parsing, URL sanitization & dynamic course eligibility work accurately', () => {
+  assert.equal(Core.extractYouTubeVideoId('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=12s'), 'dQw4w9WgXcQ');
+  assert.equal(Core.extractYouTubeVideoId('https://youtu.be/dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+  assert.equal(Core.extractYouTubeVideoId('https://www.youtube.com/embed/dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+  assert.equal(Core.extractYouTubeVideoId('https://www.youtube.com/shorts/dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+  assert.equal(Core.extractYouTubeVideoId('dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+  assert.equal(Core.extractYouTubeVideoId('https://evil.example.com/watch?v=dQw4w9WgXcQ'), '');
+  assert.equal(Core.extractYouTubeVideoId('not-a-valid-video'), '');
+
+  assert.equal(Core.buildYouTubeThumbnailUrl('dQw4w9WgXcQ', ''), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+  assert.equal(Core.buildYouTubeEmbedUrl('dQw4w9WgXcQ'), 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&autoplay=1');
+  assert.equal(Core.sanitizeExternalUrl('javascript:alert(1)', true), '');
+  assert.equal(Core.sanitizeExternalUrl('https://quizsthal.pages.dev/notes.pdf', true), 'https://quizsthal.pages.dev/notes.pdf');
+  assert.equal(Core.slugifyCourseId('MS Word — Complete Course!'), 'ms-word-complete-course');
+
+  const meta = { requiredLessons: 1, finalQuizId: 'ms-word-final', title: 'Microsoft Word', templateType: 'ms_word', durationLabel: '4 Weeks' };
+  const sess = { id: 'u1', name: 'Asha' };
+  const denied = Core.checkCertificateEligibility('ms-word', {}, [], sess, meta);
+  assert.equal(denied.eligible, false);
+  const ok = Core.checkCertificateEligibility(
+    'ms-word',
+    { 'ms-word': { 'ms-word-m1-l1': { completed: true } } },
+    [{ userId: 'u1', courseId: 'ms-word-final', passed: true, percentage: 85 }],
+    sess,
+    meta
+  );
+  assert.equal(ok.eligible, true);
+  assert.equal(ok.rule.templateType, 'ms_word');
+});

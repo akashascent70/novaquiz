@@ -7,6 +7,7 @@
 
   let courseData = null;
   let activeCourseId = '';
+  let activeCourseMeta = null;
   let activeLesson = null;
   let currentPracticeAnswers = {};
 
@@ -19,7 +20,11 @@
     if (!courseData || !Array.isArray(courseData.modules)) return [];
     const list = [];
     courseData.modules.forEach((mod) => {
-      (mod.lessons || []).forEach((lesson) => list.push({ ...lesson, moduleTitle: mod.title }));
+      (mod.lessons || []).forEach((lesson) => {
+        if (lesson && lesson.isPublished !== false) {
+          list.push({ ...lesson, moduleTitle: mod.title, moduleId: mod.id });
+        }
+      });
     });
     return list;
   }
@@ -74,7 +79,7 @@
     const certBtn = document.getElementById('rm-claim-cert-btn');
     const certHint = document.getElementById('rm-cert-hint');
     if (certBtn && certHint) {
-      const elig = Core.checkCertificateEligibility(activeCourseId, st.lessonProgress, st.attempts, st.studentSession);
+      const elig = Core.checkCertificateEligibility(activeCourseId, st.lessonProgress, st.attempts, st.studentSession, activeCourseMeta);
       certBtn.disabled = !elig.eligible;
       certHint.textContent = elig.eligible
         ? 'Eligible! Click below to view & download your Landscape A4 PDF Certificate.'
@@ -180,6 +185,56 @@
     return '';
   }
 
+  function renderVideoSection(target) {
+    const vidId = Core.extractYouTubeVideoId(target.youtubeVideoId || target.youtubeUrl);
+    if (!vidId || target.videoPublished === false) return '';
+    const thumbUrl = Core.buildYouTubeThumbnailUrl(vidId, target.thumbnailUrl);
+    const embedUrl = Core.buildYouTubeEmbedUrl(vidId);
+    const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(vidId)}`;
+    const vidTitle = target.videoTitle || target.title;
+    const vidDur = target.videoDuration || 'Video Lesson';
+    const vidDesc = target.videoDescription || target.objective || '';
+
+    return `
+      <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-950 text-white">
+        <div id="rm-video-stage" class="relative w-full aspect-video bg-slate-900">
+          <img src="${Shell.escapeHtml(thumbUrl)}" alt="${Shell.escapeHtml(vidTitle)}" loading="lazy" class="w-full h-full object-cover opacity-85" />
+          <div class="absolute inset-0 bg-slate-950/35 flex flex-col items-center justify-center p-4 text-center">
+            <button id="rm-play-video-btn" type="button" data-embed-url="${Shell.escapeHtml(embedUrl)}" data-video-title="${Shell.escapeHtml(vidTitle)}" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold shadow-lg cursor-pointer transition-transform hover:scale-105">
+              <span aria-hidden="true">▶</span>
+              <span>Watch Video Lesson (${Shell.escapeHtml(vidDur)})</span>
+            </button>
+          </div>
+        </div>
+        <div class="p-3.5 sm:p-4 bg-slate-900 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-bold text-white">${Shell.escapeHtml(vidTitle)}</div>
+            ${vidDesc ? `<div class="text-slate-300 mt-0.5">${Shell.escapeHtml(vidDesc)}</div>` : ''}
+          </div>
+          <a href="${Shell.escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold shrink-0">Watch on YouTube ↗</a>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHtmlSandboxSection(target) {
+    const enabled = Boolean(target.hasHtmlSandbox || (courseData && courseData.enableHtmlSandbox));
+    if (!enabled) return '';
+    const starter = target.starterHtml || '<!DOCTYPE html>\n<html>\n<body>\n  <h2>Hello QuizSthal!</h2>\n  <p>Edit this HTML code and click Run Code.</p>\n</body>\n</html>';
+    return `
+      <div class="rounded-2xl border border-slate-300 bg-slate-50 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Interactive HTML Live Editor &amp; Preview</h3>
+          <button id="rm-run-html-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Run Code ▶</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <textarea id="rm-html-editor" rows="8" aria-label="HTML code editor" class="w-full p-3 rounded-xl border border-slate-300 bg-white font-mono text-xs text-slate-900">${Shell.escapeHtml(starter)}</textarea>
+          <iframe id="rm-html-preview" title="HTML live preview" sandbox="allow-scripts" class="w-full min-h-[190px] rounded-xl border border-slate-300 bg-white"></iframe>
+        </div>
+      </div>
+    `;
+  }
+
   function selectLesson(lessonId) {
     const flatLessons = getFlatLessons();
     const progMap = getProgressMap();
@@ -194,10 +249,12 @@
     currentPracticeAnswers = {};
 
     const st = Shell.getState();
+    const routePath = courseData.routePath || `learn/course/?course=${encodeURIComponent(activeCourseId)}`;
+    const joiner = routePath.includes('?') ? '&' : '?';
     st.lastLearningTarget = {
       courseId: activeCourseId,
       lessonId: target.id,
-      url: `${courseData.routePath}?lesson=${encodeURIComponent(target.id)}`,
+      url: `${routePath}${joiner}lesson=${encodeURIComponent(target.id)}`,
       label: `${courseData.title} — ${target.title}`,
     };
     Shell.saveState(st);
@@ -205,6 +262,11 @@
     const reader = document.getElementById('rm-lesson-reader');
     const isCompleted = Boolean(progMap[target.id] && progMap[target.id].completed);
     const quizList = Array.isArray(target.practiceQuiz) ? target.practiceQuiz : [];
+    const safeNotesUrl = Core.sanitizeExternalUrl(target.notesUrl, true);
+    const safePracticeFileUrl = Core.sanitizeExternalUrl(target.practiceFileUrl, true);
+    const videoHtml = renderVideoSection(target);
+    const sandboxHtml = renderHtmlSandboxSection(target);
+    const revItems = Array.isArray(target.importantPoints) && target.importantPoints.length > 0 ? target.importantPoints : (target.quickRevision || []);
 
     reader.innerHTML = `
       <div class="space-y-6">
@@ -219,30 +281,36 @@
           </span>
         </div>
 
-        <!-- 1. Topic Introduction & Why Useful -->
+        ${videoHtml}
+
+        <!-- Learn Theory -->
         <div class="space-y-1.5">
-          <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wide">1. Topic Introduction (यह क्यों ज़रूरी है?)</h3>
-          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${Shell.escapeHtml(target.intro)}</p>
+          <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wide">Learn Theory &amp; Topic Introduction</h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${Shell.escapeHtml(target.intro || target.theory || '')}</p>
         </div>
 
-        <!-- 2. Simple Step-by-Step Instructions -->
+        <!-- Step-by-Step Instructions -->
+        ${(target.steps && target.steps.length) ? `
         <div class="space-y-2">
-          <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wide">2. Step-by-Step Instructions (आसान स्टेप्स)</h3>
+          <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wide">Step-by-Step Instructions (आसान स्टेप्स)</h3>
           <ol class="space-y-2 list-decimal pl-5 text-sm text-slate-700">
-            ${(target.steps || []).map((step) => `<li>${Shell.escapeHtml(step)}</li>`).join('')}
+            ${target.steps.map((step) => `<li>${Shell.escapeHtml(step)}</li>`).join('')}
           </ol>
-        </div>
+        </div>` : ''}
 
-        <!-- 3. Sticky Real-Life Practical Example -->
+        <!-- Practical Example -->
+        ${target.example ? `
         <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 space-y-1.5">
-          <h3 class="text-sm font-extrabold text-amber-900">3. Real-Life Practical Example (असली ज़िंदगी का उदाहरण)</h3>
+          <h3 class="text-sm font-extrabold text-amber-900">Practical Example (असली ज़िंदगी का उदाहरण)</h3>
           <p class="text-sm text-amber-950 leading-relaxed">${Shell.escapeHtml(target.example)}</p>
-        </div>
+        </div>` : ''}
 
-        <!-- 4. Static Visual Diagram / Shortcut Table -->
+        <!-- Visual Diagram / Shortcut Table -->
         ${renderVisualDiagramOrTable(target.visual)}
 
-        <!-- 5. Common Mistakes + Quick Revision -->
+        ${sandboxHtml}
+
+        <!-- Important Points + Common Mistakes -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-4 space-y-1.5">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-800">Common Mistakes (इन गलतियों से बचें)</h3>
@@ -251,22 +319,28 @@
             </ul>
           </div>
           <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-1.5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Quick Revision (फटाफट दोहराएं)</h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Important Points &amp; Quick Revision</h3>
             <ul class="text-xs sm:text-sm text-emerald-950 space-y-1 list-disc pl-4">
-              ${(target.quickRevision || []).map((r) => `<li>${Shell.escapeHtml(r)}</li>`).join('')}
+              ${revItems.map((r) => `<li>${Shell.escapeHtml(r)}</li>`).join('')}
             </ul>
           </div>
         </div>
 
-        <!-- 6. Practical Mini-Task + Short Practice Questions -->
+        ${(safeNotesUrl || safePracticeFileUrl) ? `
+        <div class="flex flex-wrap gap-2">
+          ${safeNotesUrl ? `<a href="${Shell.escapeHtml(safeNotesUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-xs font-bold hover:bg-indigo-100">Download Lesson Notes (PDF) ↗</a>` : ''}
+          ${safePracticeFileUrl ? `<a href="${Shell.escapeHtml(safePracticeFileUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-teal-200 bg-teal-50 text-teal-800 text-xs font-bold hover:bg-teal-100">Download Practice File ↗</a>` : ''}
+        </div>` : ''}
+
+        <!-- Practice Task + Quick Quiz -->
         <div class="rounded-2xl border-2 border-indigo-100 bg-indigo-50/30 p-5 space-y-4">
-          <h3 class="text-base font-extrabold text-slate-900">6. Practical Mini-Task &amp; Practice Check</h3>
+          <h3 class="text-base font-extrabold text-slate-900">Practice Task &amp; Quick Quiz</h3>
 
           ${target.miniTask ? `
             <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-indigo-200 cursor-pointer">
               <input id="rm-practical-check" type="checkbox" ${isCompleted ? 'checked' : ''} class="mt-0.5 w-4 h-4 text-indigo-600 rounded border-slate-300" />
               <span class="text-xs sm:text-sm text-slate-800">
-                <strong class="block text-indigo-800">Hands-On Mini-Task:</strong>
+                <strong class="block text-indigo-800">Practice Task:</strong>
                 ${Shell.escapeHtml(target.miniTask)}
               </span>
             </label>
@@ -299,6 +373,27 @@
         </div>
       </div>
     `;
+
+    const playBtn = document.getElementById('rm-play-video-btn');
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        const stage = document.getElementById('rm-video-stage');
+        const embed = playBtn.getAttribute('data-embed-url');
+        const vTitle = playBtn.getAttribute('data-video-title') || 'QuizSthal Video Lesson';
+        if (stage && embed) {
+          stage.innerHTML = `<iframe src="${Shell.escapeHtml(embed)}" title="${Shell.escapeHtml(vTitle)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        }
+      });
+    }
+
+    const htmlRunBtn = document.getElementById('rm-run-html-btn');
+    const htmlEditor = document.getElementById('rm-html-editor');
+    const htmlPreview = document.getElementById('rm-html-preview');
+    if (htmlEditor && htmlPreview) {
+      const renderHtml = () => { htmlPreview.srcdoc = htmlEditor.value; };
+      renderHtml();
+      if (htmlRunBtn) htmlRunBtn.addEventListener('click', renderHtml);
+    }
 
     reader.querySelectorAll('input[data-pq-idx]').forEach((radio) => {
       radio.addEventListener('change', (e) => {
@@ -398,7 +493,7 @@
       return;
     }
 
-    const elig = Core.checkCertificateEligibility(activeCourseId, st.lessonProgress, st.attempts, st.studentSession);
+    const elig = Core.checkCertificateEligibility(activeCourseId, st.lessonProgress, st.attempts, st.studentSession, activeCourseMeta);
     if (!elig.eligible) return Shell.showToast(elig.reason, 'warning');
 
     let cert = null;
@@ -439,20 +534,128 @@
     if (window.QuizSthalCertificate) window.QuizSthalCertificate.openCertificatePreview(cert);
   }
 
+  async function initLearnHubDynamicCatalog() {
+    const grid = document.getElementById('learn-dynamic-courses');
+    const wrap = document.getElementById('learn-dynamic-section');
+    if (!grid || !wrap || !Supa) return;
+    const st = Shell.getState();
+    const res = await Supa.fetchPublishedCourses(st.settings);
+    const baseline = new Set(['computer-basics', '30-days-challenge', 'ms-office', 'other-courses']);
+    const extras = (res.rows || []).filter((c) => c && c.is_published && !baseline.has(c.id));
+    if (extras.length === 0) return;
+
+    wrap.classList.remove('hidden');
+    grid.innerHTML = extras.map((c) => {
+      const slug = encodeURIComponent(c.slug || c.id);
+      const cur = c.curriculum && typeof c.curriculum === 'object' ? c.curriculum : {};
+      const badge = cur.badgeLabel || c.badge_label || c.category || 'Course';
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">${Shell.escapeHtml(badge)}</span>
+            <h3 class="text-xl font-extrabold text-slate-900">${Shell.escapeHtml(c.title)}</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${Shell.escapeHtml(c.subtitle || 'Structured Hindi/English modules with video lessons & verification.')}</p>
+          </div>
+          <a href="./course/?course=${slug}" class="inline-flex justify-center py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">Open Course Roadmap →</a>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function mergeVideosIntoCourse(courseObj, videoRows) {
+    if (!courseObj || !Array.isArray(courseObj.modules) || !Array.isArray(videoRows) || videoRows.length === 0) return;
+    const byLesson = new Map();
+    videoRows.forEach((v) => {
+      if (v && v.lesson_id && v.is_published !== false) byLesson.set(v.lesson_id, v);
+    });
+    courseObj.modules.forEach((mod) => {
+      (mod.lessons || []).forEach((lesson) => {
+        const v = byLesson.get(lesson.id);
+        if (v) {
+          lesson.youtubeUrl = v.youtube_url || lesson.youtubeUrl || '';
+          lesson.youtubeVideoId = v.youtube_video_id || lesson.youtubeVideoId || '';
+          lesson.videoTitle = v.video_title || lesson.videoTitle || '';
+          lesson.thumbnailUrl = v.thumbnail_url || lesson.thumbnailUrl || '';
+          lesson.videoDuration = v.duration_label || lesson.videoDuration || '';
+          lesson.videoDescription = v.description || lesson.videoDescription || '';
+          lesson.videoPublished = true;
+        }
+      });
+    });
+  }
+
   async function initRoadmapPage() {
+    await initLearnHubDynamicCatalog();
+
     const rootEl = document.getElementById('rm-course-root');
     if (!rootEl) return;
     const dataFile = rootEl.getAttribute('data-course-json');
-    activeCourseId = rootEl.getAttribute('data-course-id');
-    if (!dataFile || !activeCourseId) return;
+    const configuredId = rootEl.getAttribute('data-course-id');
+    const params = new URLSearchParams(window.location.search);
+    const queryCourse = (params.get('course') || '').trim().toLowerCase();
+    const st = Shell.getState();
 
     await Shell.syncStudentCloudProgress();
 
-    try {
-      courseData = await Shell.fetchJson(dataFile);
-    } catch {
-      document.getElementById('rm-lesson-reader').innerHTML = '<p class="text-rose-600 font-semibold">Failed to load course curriculum. Please reload the page.</p>';
-      return;
+    if (configuredId === 'dynamic') {
+      if (!queryCourse || !Supa) {
+        document.getElementById('rm-lesson-reader').innerHTML = '<p class="text-slate-600 font-semibold">Select a course from <a href="../" class="text-indigo-600 underline">Learning Path</a>.</p>';
+        return;
+      }
+      activeCourseId = queryCourse;
+      const cloudRes = await Supa.fetchCourseByIdOrSlug(queryCourse, st.settings);
+      const row = cloudRes.course;
+      if (!row || row.is_published === false) {
+        document.getElementById('rm-course-title').textContent = 'Course Not Found or Unpublished';
+        document.getElementById('rm-lesson-reader').innerHTML = '<p class="text-rose-600 font-semibold">This course is either unpublished (Draft) or does not exist.</p>';
+        return;
+      }
+      const cur = row.curriculum && typeof row.curriculum === 'object' ? row.curriculum : {};
+      courseData = {
+        id: row.id,
+        title: row.title,
+        subtitle: row.subtitle || '',
+        routePath: `learn/course/?course=${encodeURIComponent(row.slug || row.id)}`,
+        finalQuizId: row.final_quiz_id || cur.finalQuizId || row.id,
+        enableHtmlSandbox: Boolean(cur.enableHtmlSandbox),
+        modules: Array.isArray(cur.modules) ? cur.modules : [],
+      };
+      const vids = await Supa.fetchCourseVideos(row.id, false, st.settings);
+      mergeVideosIntoCourse(courseData, vids.rows);
+      const publishedCount = getFlatLessons().length;
+      activeCourseMeta = {
+        requiredLessons: publishedCount > 0 ? publishedCount : Number(row.total_lessons || 0),
+        finalQuizId: courseData.finalQuizId,
+        title: row.title,
+        templateType: row.template_type || cur.templateType || 'course_assessment',
+        durationLabel: row.duration_label || 'Self-Paced Track',
+      };
+    } else {
+      activeCourseId = configuredId;
+      if (!dataFile || !activeCourseId) return;
+      try {
+        courseData = await Shell.fetchJson(dataFile);
+      } catch {
+        document.getElementById('rm-lesson-reader').innerHTML = '<p class="text-rose-600 font-semibold">Failed to load course curriculum. Please reload the page.</p>';
+        return;
+      }
+      if (Supa) {
+        const [cloudRes, vids] = await Promise.all([
+          Supa.fetchCourseByIdOrSlug(activeCourseId, st.settings),
+          Supa.fetchCourseVideos(activeCourseId, false, st.settings),
+        ]);
+        const row = cloudRes && cloudRes.course;
+        if (row && row.curriculum && Array.isArray(row.curriculum.modules) && row.curriculum.modules.length > 0) {
+          courseData.modules = row.curriculum.modules;
+          if (row.title) courseData.title = row.title;
+          if (row.subtitle) courseData.subtitle = row.subtitle;
+          if (row.curriculum.finalQuizId || row.final_quiz_id) {
+            courseData.finalQuizId = row.final_quiz_id || row.curriculum.finalQuizId;
+          }
+          courseData.enableHtmlSandbox = Boolean(row.curriculum.enableHtmlSandbox);
+        }
+        mergeVideosIntoCourse(courseData, vids.rows);
+      }
     }
 
     document.getElementById('rm-roadmap-tree').addEventListener('click', (e) => {
@@ -460,13 +663,13 @@
       if (btn) selectLesson(btn.getAttribute('data-lesson-id'));
     });
 
-    const params = new URLSearchParams(window.location.search);
     const reqLesson = params.get('lesson');
     const flat = getFlatLessons();
     const progMap = getProgressMap();
     const initialLesson = (reqLesson && flat.find((l) => l.id === reqLesson)) || findResumeLesson(flat, progMap);
     renderRoadmap();
     if (initialLesson) selectLesson(initialLesson.id);
+    else document.getElementById('rm-lesson-reader').innerHTML = '<p class="text-slate-500 text-sm">No published lessons added to this course yet.</p>';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRoadmapPage);

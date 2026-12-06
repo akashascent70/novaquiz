@@ -57,6 +57,7 @@ export function getLearningPages(siteUrl) {
       title: 'Learning Path — Structured Computer & MS Office Roadmaps | QuizSthal',
       description: 'Explore QuizSthal structured learning paths in simple Hindi & Hinglish: Computer Basics (Zero to Hero), 30 Days Computer Challenge, Complete MS Office Course, and Vocational Tracks.',
       activeNav: 'learn',
+      extraScripts: ['assets/js/quizsthal-roadmap.js'],
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -116,6 +117,14 @@ export function getLearningPages(siteUrl) {
         </div>
         <a href="./other-courses/" class="inline-flex justify-center py-2.5 px-4 rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-50 text-sm font-bold">Open Skill Tracks →</a>
       </article>
+    </section>
+
+    <section id="learn-dynamic-section" class="hidden mt-8 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-extrabold text-slate-900">Course Catalog</h2>
+        <span class="text-xs font-semibold text-teal-700">Published Video &amp; Roadmap Courses</span>
+      </div>
+      <div id="learn-dynamic-courses" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>`,
     },
     {
@@ -176,6 +185,21 @@ export function getLearningPages(siteUrl) {
         badge: 'Skill & Vocational Tracks',
         title: 'Other Skill Tracks & Foundations',
         subtitle: 'IT Skills, Soft Skills, Tailoring, Typing & Internet Digital Literacy linked directly to practice assessments.',
+      }),
+    },
+    {
+      relPath: 'learn/course/index.html',
+      rootPrefix: '../../',
+      title: 'Course Roadmap & Video Lessons | QuizSthal',
+      description: 'Watch lazy-loaded Hindi 2D explainer YouTube lessons, read structured theory, practice real tasks, run HTML code exercises, and earn verified QuizSthal certificates.',
+      activeNav: 'learn',
+      extraScripts: ['assets/js/quizsthal-certificate.js', 'assets/js/quizsthal-roadmap.js'],
+      contentHtml: renderRoadmapShell({
+        courseId: 'dynamic',
+        jsonPath: '',
+        badge: 'QuizSthal Course',
+        title: 'Loading Course...',
+        subtitle: 'Loading course modules, video lessons, theory notes, practical tasks, and final assessment.',
       }),
     },
   ];

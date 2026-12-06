@@ -64,6 +64,8 @@ function createMockBackendStore() {
     enrollments: [],
     lessonProgress: [],
     certificates: [],
+    courses: [],
+    courseVideos: [],
     courseBanks: {
       it: { course_id: 'it', questions: itQuestions, active_date: '2026-12-05', updated_at: '2026-12-05T10:00:00Z' },
     },
@@ -283,6 +285,44 @@ async function attachMockSupabase(context, store) {
     if (url.includes('/rest/v1/lesson_progress')) {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(store.lessonProgress) });
     }
+    if (url.includes('/rest/v1/courses')) {
+      if (method === 'GET') {
+        const isPubOnly = url.includes('is_published=eq.true');
+        const orMatch = url.match(/or=\(id\.eq\.([^,]+),/);
+        let list = store.courses.filter((c) => (!isPubOnly || c.is_published !== false));
+        if (orMatch) {
+          const key = decodeURIComponent(orMatch[1]);
+          list = list.filter((c) => c.id === key || c.slug === key);
+        }
+        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(list) });
+      }
+      if (method === 'POST') {
+        const body = JSON.parse(req.postData() || '{}');
+        const idx = store.courses.findIndex((c) => c.id === body.id);
+        const rec = { updated_at: new Date().toISOString(), ...body };
+        if (idx >= 0) store.courses[idx] = rec;
+        else store.courses.push(rec);
+        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([rec]) });
+      }
+    }
+    if (url.includes('/rest/v1/course_videos')) {
+      if (method === 'GET') {
+        const cidMatch = url.match(/course_id=eq\.([^&]+)/);
+        const cid = cidMatch ? decodeURIComponent(cidMatch[1]) : '';
+        const list = store.courseVideos.filter((v) => !cid || v.course_id === cid);
+        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(list) });
+      }
+      if (method === 'POST') {
+        const body = JSON.parse(req.postData() || '{}');
+        const idx = store.courseVideos.findIndex((v) => v.course_id === body.course_id && v.lesson_id === body.lesson_id);
+        if (idx >= 0) store.courseVideos[idx] = body;
+        else store.courseVideos.push(body);
+        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([body]) });
+      }
+      if (method === 'DELETE') {
+        return route.fulfill({ status: 204, body: '' });
+      }
+    }
 
     return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
   });
@@ -466,7 +506,7 @@ try {
     assert.ok((await page.textContent('h1')).includes('Page Not Found'));
 
     // Check all routes on Desktop & Mobile for zero console/HTTP errors & zero horizontal overflow
-    const routes = ['/', '/quiz/', '/learn/', '/learn/computer-basics/', '/learn/30-days-challenge/', '/learn/ms-office/', '/learn/other-courses/', '/auth/', '/dashboard/', '/verify/', '/about/', '/contact/', '/privacy/', '/terms/'];
+    const routes = ['/', '/quiz/', '/learn/', '/learn/computer-basics/', '/learn/30-days-challenge/', '/learn/ms-office/', '/learn/other-courses/', '/learn/course/', '/auth/', '/dashboard/', '/verify/', '/about/', '/contact/', '/privacy/', '/terms/'];
     for (const vp of [{ name: 'Desktop', width: 1280, height: 900 }, { name: 'Mobile', width: 375, height: 812 }]) {
       const rCtx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
       await attachMockSupabase(rCtx, store);
@@ -486,7 +526,82 @@ try {
     }
 
     await ctx.close();
-    pass('30-Day Challenge Anti-Cheat Lock + All 14 Routes Responsive & Zero Console Error Check verified');
+    pass('30-Day Challenge Anti-Cheat Lock + All 15 Routes Responsive & Zero Console Error Check verified');
+  }
+
+  // ==================== TEST 4: COURSE & YOUTUBE VIDEO CMS + LAZY EMBED + DRAFT ISOLATION + HTML SANDBOX ====================
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await attachMockSupabase(ctx, store);
+    const page = await ctx.newPage();
+
+    await page.goto(`${baseUrl}/admin/`, { waitUntil: 'networkidle' });
+    await page.fill('#adm-login-email', 'admin@quizsthal.test');
+    await page.fill('#adm-login-password', 'AdminPass123');
+    await page.click('#adm-login-form button[type="submit"]');
+    await page.waitForSelector('#adm-dashboard-view:not(.hidden)');
+
+    await page.click('[data-admin-tab="courses"]');
+    await page.waitForSelector('#admin-tab-courses:not(.hidden)');
+
+    // Create unpublished Draft course
+    await page.fill('#adm-c-id', 'html-starter');
+    await page.fill('#adm-c-title', 'HTML Beginner Track');
+    await page.fill('#adm-c-badge', 'HTML5 • Draft');
+    await page.click('#adm-course-form button[type="submit"]');
+    await page.waitForSelector('#adm-courses-list button[data-open-studio="html-starter"]');
+
+    // Draft course must NOT appear in student /learn/ hub yet
+    const stuPage = await ctx.newPage();
+    await stuPage.goto(`${baseUrl}/learn/`, { waitUntil: 'networkidle' });
+    assert.equal(await stuPage.isVisible('#learn-dynamic-section'), false, 'Unpublished Draft course must stay hidden from /learn/');
+    await stuPage.goto(`${baseUrl}/learn/course/?course=html-starter`, { waitUntil: 'networkidle' });
+    assert.ok((await stuPage.textContent('#rm-course-title')).includes('Unpublished'), 'Draft course must be blocked for students');
+
+    // Open Admin and student pages with YouTube thumbnail/embed mocked offline
+    await page.route('https://i.ytimg.com/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: '' }));
+    await page.route('https://www.youtube-nocookie.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>YouTube Mock</body></html>' }));
+    await stuPage.route('https://i.ytimg.com/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: '' }));
+    await stuPage.route('https://www.youtube-nocookie.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>YouTube Mock</body></html>' }));
+
+    // Open Studio in Admin, add Module, add Lesson with YouTube URL + HTML Sandbox
+    await page.click('button[data-open-studio="html-starter"]');
+    await page.waitForSelector('#adm-course-studio:not(.hidden)');
+    await page.fill('#adm-mod-title-input', 'Module 1: HTML Basics');
+    await page.click('#adm-add-module-form button[type="submit"]');
+    await page.waitForSelector('#adm-modules-list button[data-select-mod="0"]');
+
+    await page.click('#adm-new-lesson-btn');
+    await page.check('#adm-l-pub');
+    await page.fill('#adm-l-id', 'html-m1-l1');
+    await page.fill('#adm-l-title', 'Lesson 1: First Web Page');
+    await page.fill('#adm-l-yt-url', 'https://youtu.be/dQw4w9WgXcQ');
+    assert.ok((await page.textContent('#adm-l-yt-status')).includes('Valid Video ID: dQw4w9WgXcQ'), 'YouTube Video ID validator must match');
+    await page.click('#adm-l-yt-preview-btn');
+    assert.ok(await page.isVisible('#adm-l-yt-preview-box iframe'), 'Admin Preview Video must mount YouTube embed');
+
+    await page.fill('#adm-l-intro', 'HTML webpages ka skeleton banata hai.');
+    await page.check('#adm-l-html');
+    await page.fill('#adm-l-starter-html', '<h1>Hello QuizSthal</h1>');
+    await page.click('#adm-lesson-form button[type="submit"]');
+    await page.waitForTimeout(200);
+
+    // Publish the course -> Student now sees it cleanly with lazy thumbnail first!
+    await page.click('button[data-toggle-course-pub="html-starter"]');
+    await page.waitForTimeout(200);
+
+    await stuPage.goto(`${baseUrl}/learn/`, { waitUntil: 'networkidle' });
+    assert.equal(await stuPage.isVisible('#learn-dynamic-section'), true, 'Published dynamic course must appear on /learn/');
+    await stuPage.goto(`${baseUrl}/learn/course/?course=html-starter`, { waitUntil: 'networkidle' });
+    await stuPage.waitForSelector('#rm-play-video-btn');
+    assert.equal(await stuPage.locator('#rm-video-stage iframe').count(), 0, 'Lazy YouTube: zero iframe before Play click');
+    await stuPage.click('#rm-play-video-btn');
+    assert.equal(await stuPage.locator('#rm-video-stage iframe').count(), 1, 'Clicking Play mounts YouTube iframe');
+    assert.ok((await stuPage.getAttribute('#rm-video-stage iframe', 'src')).includes('youtube-nocookie.com/embed/dQw4w9WgXcQ'));
+    assert.equal(await stuPage.locator('#rm-html-preview').count(), 1, 'HTML interactive sandbox must render');
+
+    await ctx.close();
+    pass('Course & YouTube CMS, Draft Isolation, Lazy Video Embed & HTML Sandbox verified');
   }
 
   console.log(`\nAll ${results.length} QuizSthal Playwright E2E suites PASSED!`);

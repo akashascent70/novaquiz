@@ -88,7 +88,7 @@
         <p id="qs-confirm-message" class="text-sm text-slate-600 mb-5">Are you sure?</p>
         <div class="flex items-center justify-end gap-2">
           <button id="qs-confirm-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold">Cancel</button>
-          <button id="qs-confirm-ok" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Confirm</button>
+          <button id="qs-confirm-ok" type="button" class="px-4 py-2 rounded-xl bg-[#172B4D] hover:bg-[#243B5A] text-white text-sm font-semibold">Confirm</button>
         </div>
       </div>
     `;
@@ -110,7 +110,7 @@
     okBtn.textContent = okLabel || 'Confirm';
     okBtn.className = isDanger
       ? 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold'
-      : 'px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold';
+      : 'px-4 py-2 rounded-xl bg-[#172B4D] hover:bg-[#243B5A] text-white text-sm font-semibold';
     confirmCallback = onConfirm;
     modal.classList.remove('hidden');
   }

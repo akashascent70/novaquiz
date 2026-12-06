@@ -53,19 +53,19 @@
       const prog = Core.computeCourseProgress(c.id, c.totalLessons, st.lessonProgress);
       const elig = Core.checkCertificateEligibility(c.id, st.lessonProgress, st.attempts, session, c.meta || null);
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+        <div class="bg-white rounded-2xl border border-[#E4E9F0] p-5 shadow-xs space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-bold text-slate-900 text-sm sm:text-base">${Shell.escapeHtml(c.title)}</h3>
-            <span class="text-xs font-extrabold text-indigo-600">${prog.percentage}%</span>
+            <span class="text-xs font-extrabold text-[#0F766E]">${prog.percentage}%</span>
           </div>
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-indigo-600 rounded-full" style="width:${prog.percentage}%"></div>
+            <div class="h-full bg-[#172B4D] rounded-full" style="width:${prog.percentage}%"></div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
             <span class="text-slate-500">${prog.completedCount}/${c.totalLessons} Lessons Done</span>
             <div class="flex items-center gap-2">
               ${elig.eligible ? `<button type="button" data-claim-course="${c.id}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">Claim Certificate</button>` : ''}
-              <a href="${Shell.resolveAssetUrl(c.url)}" class="px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-700 hover:bg-indigo-50 font-semibold">Open Roadmap →</a>
+              <a href="${Shell.resolveAssetUrl(c.url)}" class="px-3 py-1.5 rounded-lg border border-[#99F6E4] text-[#0F766E] hover:bg-[#F0FDFA] font-semibold">Open Roadmap →</a>
             </div>
           </div>
         </div>
@@ -85,10 +85,10 @@
 
     const resultsEl = document.getElementById('dash-results-list');
     if (studentAttempts.length === 0) {
-      resultsEl.innerHTML = '<p class="text-sm text-slate-500 py-4 text-center">You have not attempted any quizzes yet. <a href="' + Shell.resolveAssetUrl('quiz/') + '" class="text-indigo-600 font-semibold hover:underline">Take a Quiz →</a></p>';
+      resultsEl.innerHTML = '<p class="text-sm text-slate-500 py-4 text-center">You have not attempted any quizzes yet. <a href="' + Shell.resolveAssetUrl('quiz/') + '" class="text-[#0F766E] font-semibold hover:underline">Take a Quiz →</a></p>';
     } else {
       resultsEl.innerHTML = studentAttempts.slice(0, 8).map((a) => `
-        <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl border border-[#E4E9F0] bg-slate-50/50">
           <div>
             <div class="font-bold text-sm text-slate-900">${Shell.escapeHtml(a.course)}</div>
             <div class="text-xs text-slate-500">${a.score}/${a.total} (${a.percentage}%) • ${Shell.escapeHtml(a.submittedAt)}</div>
@@ -110,16 +110,16 @@
       certsEl.innerHTML = '<p class="text-sm text-slate-500 py-4 text-center">Complete a course + final assessment or pass a qualifying quiz to earn your downloadable PDF certificate.</p>';
     } else {
       certsEl.innerHTML = myCerts.map((c) => `
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-[#E4E9F0] bg-white">
           <div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-sm text-slate-900">${Shell.escapeHtml(c.course_title)}</span>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">${Shell.escapeHtml(c.certificate_number)}</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#F0FDFA] text-[#0F766E] font-bold">${Shell.escapeHtml(c.certificate_number)}</span>
             </div>
             <div class="text-xs text-slate-500 mt-1">Issued ${Shell.formatDateIN(c.issued_at)} • Score: ${c.score}/${c.total} (${c.percentage}%)</div>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" data-dl-cert="${Shell.escapeHtml(c.certificate_number)}" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Download PDF</button>
+            <button type="button" data-dl-cert="${Shell.escapeHtml(c.certificate_number)}" class="px-3 py-1.5 rounded-lg bg-[#172B4D] hover:bg-[#243B5A] text-white text-xs font-semibold">Download PDF</button>
             <a href="${Shell.resolveAssetUrl(`verify/?id=${encodeURIComponent(c.certificate_number)}`)}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold">Verify</a>
           </div>
         </div>

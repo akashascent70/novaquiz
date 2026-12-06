@@ -96,7 +96,7 @@
       const nodesHtml = lessons.map((lesson, lIdx) => {
         const status = getLessonStatus(lesson, flatLessons, progMap, activeTargetId);
         const isSelected = activeLesson && activeLesson.id === lesson.id;
-        let cardCls = 'border-slate-200 bg-white text-slate-800 hover:border-indigo-400';
+        let cardCls = 'border-[#E4E9F0] bg-white text-slate-800 hover:border-indigo-400';
         let badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Upcoming</span>';
         let dotCls = 'bg-white border-2 border-slate-300 text-slate-500';
 
@@ -105,11 +105,11 @@
           badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Completed</span>';
           dotCls = 'bg-emerald-600 border-2 border-emerald-600 text-white';
         } else if (status === 'current') {
-          cardCls = 'border-indigo-500 bg-indigo-50/70 text-slate-900 ring-2 ring-indigo-200';
-          badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">In Progress</span>';
-          dotCls = 'bg-indigo-600 border-2 border-indigo-600 text-white';
+          cardCls = 'border-indigo-500 bg-[#F0FDFA]/70 text-slate-900 ring-2 ring-indigo-200';
+          badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#172B4D] text-white">In Progress</span>';
+          dotCls = 'bg-[#172B4D] border-2 border-indigo-600 text-white';
         } else if (status === 'locked') {
-          cardCls = 'border-dashed border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed';
+          cardCls = 'border-dashed border-[#E4E9F0] bg-slate-50 text-slate-400 cursor-not-allowed';
           badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Locked</span>';
           dotCls = 'bg-slate-200 border-2 border-slate-300 text-slate-500';
         }
@@ -154,8 +154,8 @@
     if (!visual) return '';
     if (visual.type === 'table' && Array.isArray(visual.headers) && Array.isArray(visual.rows)) {
       return `
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-2">${Shell.escapeHtml(visual.title || 'Quick Reference Table')}</div>
+        <div class="bg-slate-50 border border-[#E4E9F0] rounded-xl p-4 overflow-x-auto">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E] mb-2">${Shell.escapeHtml(visual.title || 'Quick Reference Table')}</div>
           <table class="w-full text-left text-xs sm:text-sm border-collapse">
             <thead>
               <tr class="border-b border-slate-300 text-slate-700">
@@ -171,11 +171,11 @@
     }
     if (visual.type === 'flow' && Array.isArray(visual.boxes)) {
       return `
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-3">${Shell.escapeHtml(visual.title || 'Visual Layout')}</div>
+        <div class="bg-slate-50 border border-[#E4E9F0] rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E] mb-3">${Shell.escapeHtml(visual.title || 'Visual Layout')}</div>
           <div class="flex flex-wrap items-center gap-2">
             ${visual.boxes.map((b, i) => `
-              <div class="px-3 py-2 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-800">${Shell.escapeHtml(b)}</div>
+              <div class="px-3 py-2 rounded-lg bg-white border border-[#99F6E4] text-xs font-bold text-slate-800">${Shell.escapeHtml(b)}</div>
               ${i < visual.boxes.length - 1 ? '<span class="text-indigo-500 font-bold" aria-hidden="true">→</span>' : ''}
             `).join('')}
           </div>
@@ -196,7 +196,7 @@
     const vidDesc = target.videoDescription || target.objective || '';
 
     return `
-      <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-950 text-white">
+      <div class="rounded-2xl border border-[#E4E9F0] overflow-hidden bg-slate-950 text-white">
         <div id="rm-video-stage" class="relative w-full aspect-video bg-slate-900">
           <img src="${Shell.escapeHtml(thumbUrl)}" alt="${Shell.escapeHtml(vidTitle)}" loading="lazy" class="w-full h-full object-cover opacity-85" />
           <div class="absolute inset-0 bg-slate-950/35 flex flex-col items-center justify-center p-4 text-center">
@@ -225,7 +225,7 @@
       <div class="rounded-2xl border border-slate-300 bg-slate-50 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Interactive HTML Live Editor &amp; Preview</h3>
-          <button id="rm-run-html-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Run Code ▶</button>
+          <button id="rm-run-html-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#172B4D] hover:bg-[#243B5A] text-white text-xs font-bold">Run Code ▶</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <textarea id="rm-html-editor" rows="8" aria-label="HTML code editor" class="w-full p-3 rounded-xl border border-slate-300 bg-white font-mono text-xs text-slate-900">${Shell.escapeHtml(starter)}</textarea>
@@ -270,9 +270,9 @@
 
     reader.innerHTML = `
       <div class="space-y-6">
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#E4E9F0] pb-4">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">${Shell.escapeHtml(target.moduleTitle || courseData.title)}</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] text-xs font-bold mb-2">${Shell.escapeHtml(target.moduleTitle || courseData.title)}</span>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${Shell.escapeHtml(target.title)}</h2>
             ${target.objective ? `<p class="text-xs sm:text-sm text-teal-700 font-semibold mt-1">Objective: ${Shell.escapeHtml(target.objective)}</p>` : ''}
           </div>
@@ -328,17 +328,17 @@
 
         ${(safeNotesUrl || safePracticeFileUrl) ? `
         <div class="flex flex-wrap gap-2">
-          ${safeNotesUrl ? `<a href="${Shell.escapeHtml(safeNotesUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-xs font-bold hover:bg-indigo-100">Download Lesson Notes (PDF) ↗</a>` : ''}
+          ${safeNotesUrl ? `<a href="${Shell.escapeHtml(safeNotesUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-[#99F6E4] bg-[#F0FDFA] text-indigo-800 text-xs font-bold hover:bg-indigo-100">Download Lesson Notes (PDF) ↗</a>` : ''}
           ${safePracticeFileUrl ? `<a href="${Shell.escapeHtml(safePracticeFileUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-teal-200 bg-teal-50 text-teal-800 text-xs font-bold hover:bg-teal-100">Download Practice File ↗</a>` : ''}
         </div>` : ''}
 
         <!-- Practice Task + Quick Quiz -->
-        <div class="rounded-2xl border-2 border-indigo-100 bg-indigo-50/30 p-5 space-y-4">
+        <div class="rounded-2xl border-2 border-indigo-100 bg-[#F0FDFA]/30 p-5 space-y-4">
           <h3 class="text-base font-extrabold text-slate-900">Practice Task &amp; Quick Quiz</h3>
 
           ${target.miniTask ? `
-            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-indigo-200 cursor-pointer">
-              <input id="rm-practical-check" type="checkbox" ${isCompleted ? 'checked' : ''} class="mt-0.5 w-4 h-4 text-indigo-600 rounded border-slate-300" />
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-[#99F6E4] cursor-pointer">
+              <input id="rm-practical-check" type="checkbox" ${isCompleted ? 'checked' : ''} class="mt-0.5 w-4 h-4 text-[#0F766E] rounded border-slate-300" />
               <span class="text-xs sm:text-sm text-slate-800">
                 <strong class="block text-indigo-800">Practice Task:</strong>
                 ${Shell.escapeHtml(target.miniTask)}
@@ -348,12 +348,12 @@
 
           <div id="rm-practice-questions" class="space-y-4">
             ${quizList.map((q, qIdx) => `
-              <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2.5">
+              <div class="bg-white rounded-xl border border-[#E4E9F0] p-4 space-y-2.5">
                 <div class="font-bold text-sm text-slate-900">${qIdx + 1}. ${Shell.escapeHtml(q.prompt)}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   ${q.choices.map((opt, cIdx) => `
-                    <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-indigo-50 cursor-pointer text-xs sm:text-sm">
-                      <input type="radio" name="rm-pq-${qIdx}" value="${cIdx}" data-pq-idx="${qIdx}" class="text-indigo-600" />
+                    <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[#E4E9F0] hover:bg-[#F0FDFA] cursor-pointer text-xs sm:text-sm">
+                      <input type="radio" name="rm-pq-${qIdx}" value="${cIdx}" data-pq-idx="${qIdx}" class="text-[#0F766E]" />
                       <span>${Shell.escapeHtml(opt)}</span>
                     </label>
                   `).join('')}
@@ -365,8 +365,8 @@
           <div id="rm-practice-feedback" class="hidden text-xs sm:text-sm font-semibold rounded-xl p-3"></div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-            ${target.quizId ? `<a href="${Shell.resolveAssetUrl(`quiz/?quiz=${encodeURIComponent(target.quizId)}`)}" class="px-4 py-2.5 rounded-xl border border-indigo-300 bg-white text-indigo-700 hover:bg-indigo-50 text-xs sm:text-sm font-semibold">Launch Assessment Quiz →</a>` : '<span></span>'}
-            <button id="rm-mark-complete-btn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">
+            ${target.quizId ? `<a href="${Shell.resolveAssetUrl(`quiz/?quiz=${encodeURIComponent(target.quizId)}`)}" class="px-4 py-2.5 rounded-xl border border-indigo-300 bg-white text-[#0F766E] hover:bg-[#F0FDFA] text-xs sm:text-sm font-semibold">Launch Assessment Quiz →</a>` : '<span></span>'}
+            <button id="rm-mark-complete-btn" type="button" class="px-5 py-2.5 rounded-xl bg-[#172B4D] hover:bg-[#243B5A] text-white text-sm font-semibold shadow-sm">
               ${isCompleted ? 'Completed ✓ (Re-verify)' : 'Check Answers & Mark Lesson Complete'}
             </button>
           </div>
@@ -550,13 +550,13 @@
       const cur = c.curriculum && typeof c.curriculum === 'object' ? c.curriculum : {};
       const badge = cur.badgeLabel || c.badge_label || c.category || 'Course';
       return `
-        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-4">
+        <article class="bg-white rounded-2xl border border-[#E4E9F0] p-6 shadow-xs flex flex-col justify-between gap-4">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">${Shell.escapeHtml(badge)}</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] text-xs font-bold mb-2">${Shell.escapeHtml(badge)}</span>
             <h3 class="text-xl font-extrabold text-slate-900">${Shell.escapeHtml(c.title)}</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">${Shell.escapeHtml(c.subtitle || 'Structured Hindi/English modules with video lessons & verification.')}</p>
           </div>
-          <a href="./course/?course=${slug}" class="inline-flex justify-center py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">Open Course Roadmap →</a>
+          <a href="./course/?course=${slug}" class="inline-flex justify-center py-2.5 px-4 rounded-xl bg-[#172B4D] hover:bg-[#243B5A] text-white text-sm font-bold">Open Course Roadmap →</a>
         </article>
       `;
     }).join('');
@@ -599,7 +599,7 @@
 
     if (configuredId === 'dynamic') {
       if (!queryCourse || !Supa) {
-        document.getElementById('rm-lesson-reader').innerHTML = '<p class="text-slate-600 font-semibold">Select a course from <a href="../" class="text-indigo-600 underline">Learning Path</a>.</p>';
+        document.getElementById('rm-lesson-reader').innerHTML = '<p class="text-slate-600 font-semibold">Select a course from <a href="../" class="text-[#0F766E] underline">Learning Path</a>.</p>';
         return;
       }
       activeCourseId = queryCourse;

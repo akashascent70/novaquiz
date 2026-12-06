@@ -41,7 +41,7 @@
     document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
       const active = btn.getAttribute('data-admin-tab') === tab;
       btn.className = active
-        ? 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white'
+        ? 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-[#172B4D] text-white'
         : 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100';
     });
 
@@ -177,10 +177,10 @@
           <td class="py-3 px-4 font-semibold text-slate-900">${Shell.escapeHtml(s.full_name)}</td>
           <td class="py-3 px-4 text-xs text-slate-600">${Shell.escapeHtml(s.email)}</td>
           <td class="py-3 px-4 text-xs font-mono text-slate-700">${Shell.escapeHtml(s.mobile_number || '—')}</td>
-          <td class="py-3 px-4 text-xs font-bold text-indigo-700">${studentAttempts}</td>
+          <td class="py-3 px-4 text-xs font-bold text-[#0F766E]">${studentAttempts}</td>
           <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${isSuspended ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isSuspended ? 'Suspended' : 'Active'}</span></td>
           <td class="py-3 px-4 text-right whitespace-nowrap">
-            <button type="button" data-inspect-student="${Shell.escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-xs font-semibold mr-1">Inspect</button>
+            <button type="button" data-inspect-student="${Shell.escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg border border-[#99F6E4] text-[#0F766E] hover:bg-[#F0FDFA] text-xs font-semibold mr-1">Inspect</button>
             <button type="button" data-toggle-student="${Shell.escapeHtml(s.id)}" data-next-status="${isSuspended ? 'active' : 'suspended'}" class="px-2.5 py-1 rounded-lg border ${isSuspended ? 'border-emerald-200 text-emerald-700' : 'border-rose-200 text-rose-600'} text-xs font-semibold">
               ${isSuspended ? 'Activate' : 'Suspend'}
             </button>
@@ -207,7 +207,7 @@
         <div>
           <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Quiz History (${attempts.length})</h4>
           ${attempts.length === 0 ? '<p class="text-xs text-slate-500">No quiz attempts recorded.</p>' : attempts.map((a) => `
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs flex justify-between mb-1.5">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-[#E4E9F0] text-xs flex justify-between mb-1.5">
               <span><strong>${Shell.escapeHtml(a.course)}</strong> (${Shell.escapeHtml(a.submittedAt)})</span>
               <span class="font-bold ${a.passed ? 'text-emerald-600' : 'text-rose-600'}">${a.score}/${a.total} (${a.percentage}%)</span>
             </div>
@@ -216,7 +216,7 @@
         <div>
           <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Issued Certificates (${certs.length})</h4>
           ${certs.length === 0 ? '<p class="text-xs text-slate-500">No certificates issued yet.</p>' : certs.map((c) => `
-            <div class="p-2.5 rounded-lg bg-indigo-50/50 border border-indigo-200 text-xs flex justify-between mb-1.5">
+            <div class="p-2.5 rounded-lg bg-[#F0FDFA]/50 border border-[#99F6E4] text-xs flex justify-between mb-1.5">
               <span><strong>${Shell.escapeHtml(c.certificate_number)}</strong> — ${Shell.escapeHtml(c.course_title)}</span>
               <span class="font-bold">${Shell.escapeHtml(c.status)}</span>
             </div>
@@ -238,7 +238,7 @@
     quizCards.innerHTML = quizzes.map((q) => {
       const bankCount = (st.courseBanks && st.courseBanks[q.id] && st.courseBanks[q.id].length) || q.questionLimit || 0;
       return `
-        <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-white rounded-xl border border-[#E4E9F0] p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-sm text-slate-900">${Shell.escapeHtml(q.title)}</span>
@@ -247,7 +247,7 @@
             <div class="text-xs text-slate-500 mt-0.5">${Shell.escapeHtml(q.category)} • ${q.durationMinutes} min • Pass ${q.passPercent}% • ${bankCount} Qs</div>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" data-open-bank="${Shell.escapeHtml(q.id)}" class="px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-700 text-xs font-semibold">Manage Qs</button>
+            <button type="button" data-open-bank="${Shell.escapeHtml(q.id)}" class="px-3 py-1.5 rounded-lg border border-[#99F6E4] text-[#0F766E] text-xs font-semibold">Manage Qs</button>
             <button type="button" data-toggle-pub="${Shell.escapeHtml(q.id)}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold">${q.isPublished !== false ? 'Unpublish' : 'Publish'}</button>
           </div>
         </div>
@@ -265,16 +265,16 @@
     const wrap = document.getElementById('adm-questions-list');
 
     if (filtered.length === 0) {
-      wrap.innerHTML = '<div class="p-6 text-center text-sm text-slate-500 bg-white rounded-xl border border-slate-200">No questions stored locally in this bank yet. Import JSON or Add Question.</div>';
+      wrap.innerHTML = '<div class="p-6 text-center text-sm text-slate-500 bg-white rounded-xl border border-[#E4E9F0]">No questions stored locally in this bank yet. Import JSON or Add Question.</div>';
       return;
     }
 
     const letters = ['A', 'B', 'C', 'D'];
     wrap.innerHTML = filtered.slice(0, 40).map((q, idx) => `
-      <div class="bg-white rounded-xl border border-slate-200 p-4">
+      <div class="bg-white rounded-xl border border-[#E4E9F0] p-4">
         <div class="flex items-start justify-between gap-2 mb-2">
           <div>
-            <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">${Shell.escapeHtml(q.topic || 'General')}</span>
+            <span class="px-2 py-0.5 rounded bg-[#F0FDFA] text-[#0F766E] text-[10px] font-bold">${Shell.escapeHtml(q.topic || 'General')}</span>
             <div class="font-bold text-sm text-slate-900 mt-1">${idx + 1}. ${Shell.escapeHtml(q.prompt)}</div>
           </div>
           <button type="button" data-del-q="${Shell.escapeHtml(q.id)}" class="px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 text-xs font-semibold shrink-0">Delete</button>
@@ -440,7 +440,7 @@
       return;
     }
     wrap.innerHTML = mods.map((m, idx) => `
-      <div class="flex items-center justify-between gap-1.5 p-2 rounded-lg border ${idx === studioModuleIdx ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white'}">
+      <div class="flex items-center justify-between gap-1.5 p-2 rounded-lg border ${idx === studioModuleIdx ? 'border-indigo-500 bg-[#F0FDFA]' : 'border-[#E4E9F0] bg-white'}">
         <button type="button" data-select-mod="${idx}" class="text-left text-xs font-bold text-slate-800 flex-1 truncate">${idx + 1}. ${Shell.escapeHtml(m.title)} (${(m.lessons || []).length})</button>
         <button type="button" data-move-mod="${idx}:-1" aria-label="Move module up" class="px-1.5 py-0.5 text-[11px] border rounded">↑</button>
         <button type="button" data-move-mod="${idx}:1" aria-label="Move module down" class="px-1.5 py-0.5 text-[11px] border rounded">↓</button>
@@ -464,7 +464,7 @@
       const hasVid = Boolean(Core.extractYouTubeVideoId(l.youtubeVideoId || l.youtubeUrl));
       const isPub = l.isPublished !== false;
       return `
-        <div class="flex items-center justify-between gap-1.5 p-2 rounded-lg border ${idx === studioLessonIdx ? 'border-teal-500 bg-teal-50' : 'border-slate-200 bg-white'}">
+        <div class="flex items-center justify-between gap-1.5 p-2 rounded-lg border ${idx === studioLessonIdx ? 'border-teal-500 bg-teal-50' : 'border-[#E4E9F0] bg-white'}">
           <button type="button" data-select-lesson="${idx}" class="text-left text-xs font-semibold text-slate-800 flex-1 truncate">
             ${idx + 1}. ${Shell.escapeHtml(l.shortTitle || l.title)} ${hasVid ? '▶' : ''}
             <span class="ml-1 text-[10px] ${isPub ? 'text-emerald-700' : 'text-amber-700'}">${isPub ? '•Live' : '•Draft'}</span>
@@ -529,7 +529,7 @@
       const viewHref = Shell.resolveAssetUrl(c.routePath || `learn/course/?course=${encodeURIComponent(c.slug || c.id)}`);
 
       return `
-        <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-white rounded-xl border border-[#E4E9F0] p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h4 class="font-bold text-sm text-slate-900">${Shell.escapeHtml(c.title)}</h4>
@@ -539,8 +539,8 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" data-edit-course-meta="${Shell.escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold">Edit Meta</button>
-            <button type="button" data-open-studio="${Shell.escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Manage Modules &amp; Videos</button>
-            <button type="button" data-toggle-course-pub="${Shell.escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-700 text-xs font-semibold">${isPub ? 'Unpublish' : 'Publish'}</button>
+            <button type="button" data-open-studio="${Shell.escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg bg-[#172B4D] hover:bg-[#243B5A] text-white text-xs font-semibold">Manage Modules &amp; Videos</button>
+            <button type="button" data-toggle-course-pub="${Shell.escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg border border-[#99F6E4] text-[#0F766E] text-xs font-semibold">${isPub ? 'Unpublish' : 'Publish'}</button>
             <a href="${viewHref}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-teal-200 text-teal-700 text-xs font-semibold">Open ↗</a>
           </div>
         </div>
@@ -568,13 +568,13 @@
       const revoked = c.status === 'revoked';
       return `
         <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 font-mono text-xs font-bold text-indigo-700">${Shell.escapeHtml(c.certificate_number)}</td>
+          <td class="py-3 px-4 font-mono text-xs font-bold text-[#0F766E]">${Shell.escapeHtml(c.certificate_number)}</td>
           <td class="py-3 px-4 font-semibold text-slate-900">${Shell.escapeHtml(c.student_name)}</td>
           <td class="py-3 px-4 text-xs text-slate-700">${Shell.escapeHtml(c.course_title)}</td>
           <td class="py-3 px-4 text-xs font-bold">${c.score}/${c.total} (${c.percentage}%)</td>
           <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${revoked ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${revoked ? 'Revoked' : 'Valid'}</span></td>
           <td class="py-3 px-4 text-right whitespace-nowrap">
-            <a href="${Shell.resolveAssetUrl(`verify/?id=${encodeURIComponent(c.certificate_number)}`)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg border border-indigo-200 text-indigo-700 text-xs font-semibold mr-1">Verify</a>
+            <a href="${Shell.resolveAssetUrl(`verify/?id=${encodeURIComponent(c.certificate_number)}`)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg border border-[#99F6E4] text-[#0F766E] text-xs font-semibold mr-1">Verify</a>
             ${!revoked ? `<button type="button" data-revoke-cert="${Shell.escapeHtml(c.certificate_number)}" data-revoke-uuid="${Shell.escapeHtml(c.id || '')}" class="px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 text-xs font-semibold">Revoke</button>` : `<span class="text-[11px] text-slate-400">${Shell.escapeHtml(c.revoked_reason || '')}</span>`}
           </td>
         </tr>

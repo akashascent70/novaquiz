@@ -8,7 +8,7 @@
     challenge_30: {
       heading: 'CERTIFICATE OF CHALLENGE COMPLETION',
       subheading: '30 DAYS COMPUTER CHALLENGE',
-      accentHex: '#4f46e5',
+      accentHex: '#172B4D',
       accentRgb: [79, 70, 229],
       goldRgb: [217, 119, 6],
       badgeText: '30-DAY STREAK & FINAL EXAM VERIFIED',
@@ -82,51 +82,51 @@
     modal.innerHTML = `
       <div class="bg-white rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl my-auto">
         <div id="qs-cert-sheet" class="relative border-4 border-double border-indigo-700 rounded-xl p-6 sm:p-8 bg-white text-slate-900">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E9F0] pb-4 mb-5">
             <div class="flex items-center gap-3">
               <img src="${Shell.resolveAssetUrl('assets/img/quizsthal-logo.svg')}" alt="QuizSthal" width="180" height="38" class="h-9 w-auto" />
             </div>
             <div class="text-right">
-              <div id="qs-cert-badge" class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">VERIFIED COMPLETION</div>
+              <div id="qs-cert-badge" class="inline-block px-3 py-1 rounded-full bg-[#F0FDFA] text-[#0F766E] text-[11px] font-bold uppercase tracking-wider">VERIFIED COMPLETION</div>
               <div id="qs-cert-number" class="font-mono text-xs font-bold text-slate-700 mt-1">Certificate No: QS-2026-000101</div>
             </div>
           </div>
 
           <div class="text-center space-y-2 py-2">
-            <div id="qs-cert-heading" class="text-xs font-extrabold tracking-[0.22em] uppercase text-indigo-700">CERTIFICATE OF COURSE COMPLETION</div>
+            <div id="qs-cert-heading" class="text-xs font-extrabold tracking-[0.22em] uppercase text-[#0F766E]">CERTIFICATE OF COURSE COMPLETION</div>
             <h2 id="qs-cert-subheading" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Course Title</h2>
             <p class="text-sm text-slate-600 pt-2">This is proudly presented to</p>
-            <div id="qs-cert-student" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 border-b-2 border-amber-400 inline-block px-8 pb-1">Student Name</div>
+            <div id="qs-cert-student" class="text-2xl sm:text-3xl font-extrabold text-[#0F766E] border-b-2 border-amber-400 inline-block px-8 pb-1">Student Name</div>
             <p id="qs-cert-course-line" class="text-sm text-slate-600 max-w-2xl mx-auto pt-2">
               for successfully completing all required modules, practical exercises, and the final assessment.
             </p>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 text-center">
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="rounded-xl bg-slate-50 border border-[#E4E9F0] p-3">
               <div class="text-[11px] font-semibold text-slate-500 uppercase">Score</div>
               <div id="qs-cert-score" class="text-base font-extrabold text-slate-900 mt-0.5">0 / 0</div>
             </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="rounded-xl bg-slate-50 border border-[#E4E9F0] p-3">
               <div class="text-[11px] font-semibold text-slate-500 uppercase">Percentage &amp; Grade</div>
-              <div id="qs-cert-grade" class="text-base font-extrabold text-indigo-700 mt-0.5">0% • C</div>
+              <div id="qs-cert-grade" class="text-base font-extrabold text-[#0F766E] mt-0.5">0% • C</div>
             </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="rounded-xl bg-slate-50 border border-[#E4E9F0] p-3">
               <div class="text-[11px] font-semibold text-slate-500 uppercase">Duration / Track</div>
               <div id="qs-cert-duration" class="text-sm font-bold text-slate-800 mt-1">Self-Paced</div>
             </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="rounded-xl bg-slate-50 border border-[#E4E9F0] p-3">
               <div class="text-[11px] font-semibold text-slate-500 uppercase">Issue Date</div>
               <div id="qs-cert-date" class="text-sm font-bold text-slate-800 mt-1">—</div>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-end justify-between gap-4 pt-4 border-t border-slate-200">
+          <div class="flex flex-wrap items-end justify-between gap-4 pt-4 border-t border-[#E4E9F0]">
             <div class="flex items-center gap-3">
-              <img id="qs-cert-qr-img" src="" alt="Certificate Verification QR Code" width="84" height="84" class="w-20 h-20 border border-slate-200 rounded-lg p-1 bg-white" />
+              <img id="qs-cert-qr-img" src="" alt="Certificate Verification QR Code" width="84" height="84" class="w-20 h-20 border border-[#E4E9F0] rounded-lg p-1 bg-white" />
               <div class="text-left">
                 <div class="text-[11px] font-bold uppercase text-slate-700">Scan to Verify Authenticity</div>
-                <a id="qs-cert-verify-link" href="#" target="_blank" rel="noopener" class="text-[11px] text-indigo-600 font-mono break-all hover:underline">https://quizsthal.pages.dev/verify/</a>
+                <a id="qs-cert-verify-link" href="#" target="_blank" rel="noopener" class="text-[11px] text-[#0F766E] font-mono break-all hover:underline">https://quizsthal.pages.dev/verify/</a>
                 <div class="text-[10px] text-slate-500 mt-0.5">QuizSthal Official Verification Registry</div>
               </div>
             </div>
@@ -143,7 +143,7 @@
 
         <div class="flex flex-wrap items-center justify-end gap-2 mt-5">
           <button id="qs-cert-close-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold">Close</button>
-          <button id="qs-cert-download-pdf-btn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">Download Landscape A4 PDF</button>
+          <button id="qs-cert-download-pdf-btn" type="button" class="px-5 py-2.5 rounded-xl bg-[#172B4D] hover:bg-[#243B5A] text-white text-sm font-semibold shadow-sm">Download Landscape A4 PDF</button>
         </div>
       </div>
     `;

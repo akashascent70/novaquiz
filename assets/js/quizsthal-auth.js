@@ -12,7 +12,7 @@
       if (panel) panel.classList.toggle('hidden', m !== mode);
       if (tab) {
         tab.className = m === mode
-          ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white'
+          ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-[#172B4D] text-white'
           : 'px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100';
       }
     });

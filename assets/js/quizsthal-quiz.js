@@ -90,7 +90,7 @@
     const cats = ['All', ...Array.from(new Set(activeQuizCatalog.map((q) => q.category)))];
     container.innerHTML = cats.map((cat) => {
       const active = cat === currentCategoryFilter;
-      return `<button type="button" data-quiz-cat="${Shell.escapeHtml(cat)}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${Shell.escapeHtml(cat)}</button>`;
+      return `<button type="button" data-quiz-cat="${Shell.escapeHtml(cat)}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${active ? 'bg-[#172B4D] text-white border-indigo-600' : 'bg-white text-slate-700 border-[#E4E9F0] hover:bg-slate-50'}">${Shell.escapeHtml(cat)}</button>`;
     }).join('');
   }
 
@@ -105,21 +105,21 @@
     const filtered = activeQuizCatalog.filter((q) => currentCategoryFilter === 'All' || q.category === currentCategoryFilter);
     grid.innerHTML = filtered.map((q) => {
       const bankCount = (st.courseBanks && st.courseBanks[q.id] && st.courseBanks[q.id].length) || q.questionLimit || 'Dynamic';
-      const badgeCls = q.isPractice ? 'bg-teal-50 text-teal-700 border-teal-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200';
+      const badgeCls = q.isPractice ? 'bg-teal-50 text-teal-700 border-teal-200' : 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]';
       return `
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4">
+        <article class="bg-white rounded-2xl border border-[#E4E9F0] p-5 shadow-xs flex flex-col justify-between gap-4">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${Shell.escapeHtml(q.category)}</span>
               <span class="text-xs font-semibold text-slate-500">${q.durationMinutes} mins • Pass ${q.passPercent}%</span>
             </div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${Shell.escapeHtml(q.title)}</h3>
-            ${q.titleHi ? `<div class="text-xs font-medium text-indigo-700 mt-0.5">${Shell.escapeHtml(q.titleHi)}</div>` : ''}
+            ${q.titleHi ? `<div class="text-xs font-medium text-[#0F766E] mt-0.5">${Shell.escapeHtml(q.titleHi)}</div>` : ''}
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${Shell.escapeHtml(q.description)}</p>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
             <span class="text-xs font-semibold text-slate-500">${bankCount} Questions</span>
-            <button type="button" data-open-quiz="${Shell.escapeHtml(q.id)}" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+            <button type="button" data-open-quiz="${Shell.escapeHtml(q.id)}" class="px-4 py-2 rounded-xl bg-[#172B4D] hover:bg-[#243B5A] text-white text-xs sm:text-sm font-semibold transition-colors">
               Open Quiz →
             </button>
           </div>
@@ -164,20 +164,20 @@
       return;
     }
     listEl.innerHTML = attempts.map((a) => `
-      <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-white">
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-[#E4E9F0] bg-white">
         <div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-sm text-slate-900">${Shell.escapeHtml(a.course)}</span>
             <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${a.passed ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${a.passed ? 'PASS' : 'FAIL'}</span>
-            ${a.serverVerified ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700">Server Verified</span>' : ''}
+            ${a.serverVerified ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F0FDFA] text-[#0F766E]">Server Verified</span>' : ''}
           </div>
           <div class="text-xs text-slate-500 mt-1">
             ${Shell.escapeHtml(a.studentName)} • Score: <strong class="text-slate-800">${a.score}/${a.total} (${a.percentage}%)</strong> • ${Shell.escapeHtml(a.submittedAt)}
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" data-review-attempt="${Shell.escapeHtml(a.id)}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold">View Result</button>
-          ${a.passed ? `<button type="button" data-cert-attempt="${Shell.escapeHtml(a.id)}" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Certificate PDF</button>` : ''}
+          <button type="button" data-review-attempt="${Shell.escapeHtml(a.id)}" class="px-3 py-1.5 rounded-lg border border-[#E4E9F0] text-slate-700 hover:bg-slate-50 text-xs font-semibold">View Result</button>
+          ${a.passed ? `<button type="button" data-cert-attempt="${Shell.escapeHtml(a.id)}" class="px-3 py-1.5 rounded-lg bg-[#172B4D] hover:bg-[#243B5A] text-white text-xs font-semibold">Certificate PDF</button>` : ''}
         </div>
       </div>
     `).join('');
@@ -298,15 +298,15 @@
     markBtn.setAttribute('aria-pressed', String(isMarked));
     markBtn.className = isMarked
       ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300'
-      : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200';
+      : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-[#E4E9F0]';
     markBtn.textContent = isMarked ? 'Marked for Review' : 'Mark for Review';
 
     const letters = ['A', 'B', 'C', 'D'];
     document.getElementById('live-options-list').innerHTML = q.choices.map((opt, i) => {
       const sel = chosen === i;
       return `
-        <button type="button" data-option-idx="${i}" aria-pressed="${sel}" class="option-card w-full text-left p-4 rounded-xl border-2 flex items-center gap-3.5 ${sel ? 'selected' : 'border-slate-200 bg-white'}">
-          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ${sel ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">${letters[i]}</span>
+        <button type="button" data-option-idx="${i}" aria-pressed="${sel}" class="option-card w-full text-left p-4 rounded-xl border-2 flex items-center gap-3.5 ${sel ? 'selected' : 'border-[#E4E9F0] bg-white'}">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ${sel ? 'bg-[#172B4D] text-white' : 'bg-slate-100 text-slate-700'}">${letters[i]}</span>
           <span class="text-sm sm:text-base font-medium text-slate-800">${Shell.escapeHtml(opt)}</span>
         </button>
       `;
@@ -330,8 +330,8 @@
       const isCurrent = i === qState.currentIndex;
       const isAnswered = qState.answers[i] !== null;
       const isMarked = Boolean(qState.markedForReview[i]);
-      let cls = 'bg-slate-100 text-slate-700 border-slate-200';
-      if (isCurrent) cls = 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-300';
+      let cls = 'bg-slate-100 text-slate-700 border-[#E4E9F0]';
+      if (isCurrent) cls = 'bg-[#172B4D] text-white border-indigo-600 ring-2 ring-indigo-300';
       else if (isAnswered && isMarked) cls = 'bg-emerald-500 text-white border-amber-400 ring-2 ring-amber-300';
       else if (isMarked) cls = 'bg-amber-100 text-amber-900 border-amber-400';
       else if (isAnswered) cls = 'bg-emerald-500 text-white border-emerald-500';
@@ -451,8 +451,8 @@
     document.querySelectorAll('[data-res-filter]').forEach((btn) => {
       const active = btn.getAttribute('data-res-filter') === resultReviewFilter;
       btn.className = active
-        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
-        : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50';
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#172B4D] text-white'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-[#E4E9F0] hover:bg-slate-50';
     });
 
     const letters = ['A', 'B', 'C', 'D'];

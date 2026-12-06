@@ -8,7 +8,29 @@
   let activeTab = 'overview';
   let adminStudents = [];
   let adminCertificates = [];
+  let adminCourses = [];
+  let studioCourseId = '';
+  let studioModuleIdx = 0;
+  let studioLessonIdx = -1;
   let selectedQuizBankId = 'it';
+
+  const BASELINE_COURSES = [
+    { id: 'computer-basics', slug: 'computer-basics', title: 'Computer Basics: Zero to Hero', category: 'Learning Path', total_modules: 7, total_lessons: 18, pass_percent: 60, duration_label: '7-Module Foundation Course', is_published: true, jsonPath: 'assets/data/courses/computer-basics.json', routePath: 'learn/computer-basics/', final_quiz_id: 'cb-final', template_type: 'computer_basics' },
+    { id: '30-days-challenge', slug: '30-days-challenge', title: '30 Days Computer Challenge', category: 'Flagship Track', total_modules: 4, total_lessons: 30, pass_percent: 60, duration_label: '30 Days Structured Track', is_published: true, jsonPath: 'assets/data/courses/challenge-30.json', routePath: 'learn/30-days-challenge/', final_quiz_id: 'challenge-30-final', template_type: 'challenge_30' },
+    { id: 'ms-office', slug: 'ms-office', title: 'Complete MS Office Course', category: 'Office Suite', total_modules: 3, total_lessons: 24, pass_percent: 60, duration_label: 'Comprehensive Office Track', is_published: true, jsonPath: 'assets/data/courses/ms-office.json', routePath: 'learn/ms-office/', final_quiz_id: 'ms-office-final', template_type: 'ms_office' },
+    { id: 'other-courses', slug: 'other-courses', title: 'Other Existing Skill Tracks (IT, Soft Skills, Tailoring, Typing)', category: 'Skill Tracks', total_modules: 5, total_lessons: 5, pass_percent: 40, duration_label: 'Skill Tracks', is_published: true, jsonPath: 'assets/data/courses/other-tracks.json', routePath: 'learn/other-courses/', final_quiz_id: '', template_type: 'course_assessment' },
+  ];
+
+  function getMergedCourses() {
+    const map = new Map();
+    BASELINE_COURSES.forEach((c) => map.set(c.id, JSON.parse(JSON.stringify(c))));
+    (adminCourses || []).forEach((c) => {
+      if (!c || !c.id) return;
+      const base = map.get(c.id) || {};
+      map.set(c.id, { ...base, ...c });
+    });
+    return Array.from(map.values());
+  }
 
   function switchAdminTab(tab) {
     activeTab = tab;
@@ -35,12 +57,17 @@
     const st = Shell.getState();
     const cfg = Supa ? Supa.resolveConfig(st.settings) : { configured: false };
     if (cfg.configured && Supa && Supa.loadAdminSession()) {
-      const [stuRes, attRes, certRes, bankRes] = await Promise.all([
+      const [stuRes, attRes, certRes, bankRes, courseRes] = await Promise.all([
         Supa.fetchAdminStudents(st.settings),
         Supa.fetchAdminAttempts(st.settings),
         Supa.fetchAdminCertificates(st.settings),
         Supa.fetchCloudBanksAndSettings(st.settings),
+        Supa.fetchAdminCourses(st.settings),
       ]);
+
+      if (courseRes && courseRes.ok) {
+        adminCourses = courseRes.rows;
+      }
 
       if (stuRes.ok) {
         adminStudents = stuRes.rows;
@@ -79,6 +106,7 @@
 
     renderOverview();
     renderStudents();
+    renderCoursesTab();
     renderCertificatesTab();
     if (!silent) Shell.showToast('Synced latest backend records.', 'success');
   }
@@ -95,7 +123,7 @@
     document.getElementById('adm-stat-total-students').textContent = String(students.length);
     document.getElementById('adm-stat-active-students').textContent = String(activeStudents);
     document.getElementById('adm-stat-total-quizzes').textContent = String(quizzes.length);
-    document.getElementById('adm-stat-total-courses').textContent = '4';
+    document.getElementById('adm-stat-total-courses').textContent = String(getMergedCourses().length);
     document.getElementById('adm-stat-total-attempts').textContent = String(attempts.length);
     document.getElementById('adm-stat-course-completions').textContent = String(completedCourses);
     document.getElementById('adm-stat-certs-issued').textContent = String(certs.length);
@@ -258,24 +286,266 @@
     `).join('');
   }
 
-  function renderCoursesTab() {
+  function getCourseRecord(courseId) {
+    return getMergedCourses().find((c) => c.id === courseId) || null;
+  }
+
+  function ensureLocalCourseEntry(courseObj) {
+    const idx = adminCourses.findIndex((c) => c.id === courseObj.id);
+    if (idx >= 0) adminCourses[idx] = courseObj;
+    else adminCourses.push(courseObj);
+  }
+
+  function recomputeCourseCounts(courseObj) {
+    const mods = courseObj.curriculum && Array.isArray(courseObj.curriculum.modules) ? courseObj.curriculum.modules : [];
+    const lessonsCount = mods.reduce((sum, m) => sum + ((m.lessons || []).filter((l) => l && l.isPublished !== false).length), 0);
+    const allCount = mods.reduce((sum, m) => sum + ((m.lessons || []).length), 0);
+    const videosCount = mods.reduce((sum, m) => sum + ((m.lessons || []).filter((l) => Core.extractYouTubeVideoId(l.youtubeVideoId || l.youtubeUrl)).length), 0);
+    courseObj.total_modules = mods.length || Number(courseObj.total_modules || 1);
+    courseObj.total_lessons = lessonsCount || allCount || Number(courseObj.total_lessons || 1);
+    courseObj.video_count = videosCount;
+    return courseObj;
+  }
+
+  async function saveCourseToCloud(courseObj) {
+    recomputeCourseCounts(courseObj);
+    ensureLocalCourseEntry(courseObj);
+    renderCoursesTab();
+    renderOverview();
+    if (!Supa) return { synced: false };
     const st = Shell.getState();
-    const courses = [
-      { id: 'computer-basics', title: 'Computer Basics: Zero to Hero', modules: 7, lessons: 18, passPercent: 60 },
-      { id: '30-days-challenge', title: '30 Days Computer Challenge', modules: 4, lessons: 30, passPercent: 60 },
-      { id: 'ms-office', title: 'Complete MS Office Course', modules: 4, lessons: 24, passPercent: 60 },
-      { id: 'other-courses', title: 'Other Existing Skill Tracks (IT, Soft Skills, Tailoring, Typing)', modules: 5, lessons: 10, passPercent: 40 },
-    ];
-    const wrap = document.getElementById('adm-courses-list');
-    wrap.innerHTML = courses.map((c) => `
-      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h4 class="font-bold text-sm text-slate-900">${Shell.escapeHtml(c.title)}</h4>
-          <p class="text-xs text-slate-500 mt-0.5">${c.modules} Modules • ${c.lessons} Lessons/Days • Pass Rule: ${c.passPercent}%</p>
-        </div>
-        <button type="button" data-sync-course="${c.id}" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Publish Metadata to Cloud</button>
+    const cur = courseObj.curriculum && typeof courseObj.curriculum === 'object' ? courseObj.curriculum : {};
+    return Supa.upsertAdminCourse({
+      id: courseObj.id,
+      slug: courseObj.slug || courseObj.id,
+      title: courseObj.title,
+      subtitle: courseObj.subtitle || '',
+      category: courseObj.category || 'Computer Course',
+      totalModules: courseObj.total_modules,
+      totalLessons: courseObj.total_lessons,
+      durationLabel: courseObj.duration_label || 'Self-paced',
+      passPercent: courseObj.pass_percent || 60,
+      isPublished: Boolean(courseObj.is_published),
+      sortOrder: courseObj.sort_order ?? 10,
+      curriculum: {
+        ...cur,
+        finalQuizId: courseObj.final_quiz_id || cur.finalQuizId || '',
+        templateType: courseObj.template_type || cur.templateType || 'course_assessment',
+        badgeLabel: courseObj.badge_label || cur.badgeLabel || '',
+      },
+    }, st.settings);
+  }
+
+  function populateCourseForm(c) {
+    if (!c) return;
+    const cur = c.curriculum && typeof c.curriculum === 'object' ? c.curriculum : {};
+    document.getElementById('adm-c-id').value = c.id || '';
+    document.getElementById('adm-c-title').value = c.title || '';
+    document.getElementById('adm-c-badge').value = cur.badgeLabel || c.badge_label || '';
+    document.getElementById('adm-c-subtitle').value = c.subtitle || '';
+    document.getElementById('adm-c-cat').value = c.category || 'Computer Course';
+    document.getElementById('adm-c-dur').value = c.duration_label || 'Self-paced';
+    document.getElementById('adm-c-pass').value = String(c.pass_percent || 60);
+    document.getElementById('adm-c-quiz').value = c.final_quiz_id || cur.finalQuizId || '';
+    document.getElementById('adm-c-pub').checked = Boolean(c.is_published);
+    document.getElementById('adm-c-html').checked = Boolean(cur.enableHtmlSandbox);
+  }
+
+  function updateAdminYtStatusAndPreview(loadEmbed) {
+    const urlInput = document.getElementById('adm-l-yt-url');
+    const thumbInput = document.getElementById('adm-l-yt-thumb');
+    const statusEl = document.getElementById('adm-l-yt-status');
+    const thumbImg = document.getElementById('adm-l-yt-thumb-preview');
+    const box = document.getElementById('adm-l-yt-preview-box');
+    if (!urlInput || !statusEl) return '';
+
+    const raw = urlInput.value.trim();
+    const vid = Core.extractYouTubeVideoId(raw);
+    if (!raw) {
+      statusEl.textContent = 'No video linked';
+      statusEl.className = 'text-[11px] font-bold text-slate-500';
+      thumbImg.classList.add('hidden');
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return '';
+    }
+    if (!vid) {
+      statusEl.textContent = 'Invalid YouTube URL / Video ID';
+      statusEl.className = 'text-[11px] font-bold text-rose-600';
+      thumbImg.classList.add('hidden');
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return '';
+    }
+    statusEl.textContent = `Valid Video ID: ${vid}`;
+    statusEl.className = 'text-[11px] font-bold text-emerald-700';
+    const thumbUrl = Core.buildYouTubeThumbnailUrl(vid, thumbInput ? thumbInput.value : '');
+    if (thumbUrl) {
+      thumbImg.src = thumbUrl;
+      thumbImg.classList.remove('hidden');
+    }
+    if (loadEmbed) {
+      const embedUrl = Core.buildYouTubeEmbedUrl(vid);
+      box.innerHTML = `<iframe src="${Shell.escapeHtml(embedUrl)}" title="Admin YouTube Preview" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      box.classList.remove('hidden');
+    }
+    return vid;
+  }
+
+  function loadLessonIntoEditor(lessonIdx) {
+    const course = getCourseRecord(studioCourseId);
+    const mods = (course && course.curriculum && course.curriculum.modules) || [];
+    const mod = mods[studioModuleIdx];
+    const lessons = (mod && mod.lessons) || [];
+    studioLessonIdx = lessonIdx;
+    const lesson = lessonIdx >= 0 && lessons[lessonIdx] ? lessons[lessonIdx] : null;
+
+    document.getElementById('adm-l-pub').checked = lesson ? lesson.isPublished !== false : false;
+    document.getElementById('adm-l-title').value = lesson ? (lesson.title || '') : '';
+    document.getElementById('adm-l-short').value = lesson ? (lesson.shortTitle || '') : '';
+    document.getElementById('adm-l-id').value = lesson ? (lesson.id || '') : `${studioCourseId}-m${studioModuleIdx + 1}-l${lessons.length + 1}`;
+    document.getElementById('adm-l-day').value = lesson && lesson.dayNumber ? String(lesson.dayNumber) : '';
+    document.getElementById('adm-l-quiz-id').value = lesson ? (lesson.quizId || '') : '';
+    document.getElementById('adm-l-yt-url').value = lesson ? (lesson.youtubeUrl || lesson.youtubeVideoId || '') : '';
+    document.getElementById('adm-l-yt-dur').value = lesson ? (lesson.videoDuration || '') : '';
+    document.getElementById('adm-l-yt-title').value = lesson ? (lesson.videoTitle || '') : '';
+    document.getElementById('adm-l-yt-thumb').value = lesson ? (lesson.thumbnailUrl || '') : '';
+    document.getElementById('adm-l-yt-desc').value = lesson ? (lesson.videoDescription || '') : '';
+    document.getElementById('adm-l-yt-pub').checked = lesson ? lesson.videoPublished !== false : true;
+    document.getElementById('adm-l-obj').value = lesson ? (lesson.objective || '') : '';
+    document.getElementById('adm-l-intro').value = lesson ? (lesson.intro || lesson.theory || '') : '';
+    document.getElementById('adm-l-steps').value = lesson && Array.isArray(lesson.steps) ? lesson.steps.join('\n') : '';
+    const pts = lesson && Array.isArray(lesson.importantPoints) && lesson.importantPoints.length ? lesson.importantPoints : (lesson && lesson.quickRevision ? lesson.quickRevision : []);
+    document.getElementById('adm-l-points').value = Array.isArray(pts) ? pts.join('\n') : '';
+    document.getElementById('adm-l-example').value = lesson ? (lesson.example || '') : '';
+    document.getElementById('adm-l-task').value = lesson ? (lesson.miniTask || '') : '';
+    document.getElementById('adm-l-notes-url').value = lesson ? (lesson.notesUrl || '') : '';
+    document.getElementById('adm-l-practice-url').value = lesson ? (lesson.practiceFileUrl || '') : '';
+    document.getElementById('adm-l-html').checked = Boolean(lesson && lesson.hasHtmlSandbox);
+    document.getElementById('adm-l-starter-html').value = lesson ? (lesson.starterHtml || '') : '';
+    document.getElementById('adm-l-pquiz-json').value = lesson && Array.isArray(lesson.practiceQuiz) && lesson.practiceQuiz.length ? JSON.stringify(lesson.practiceQuiz, null, 2) : '';
+    document.getElementById('adm-l-yt-preview-box').classList.add('hidden');
+    document.getElementById('adm-l-yt-preview-box').innerHTML = '';
+    updateAdminYtStatusAndPreview(false);
+    renderStudioLessons();
+  }
+
+  function renderStudioModules() {
+    const course = getCourseRecord(studioCourseId);
+    const wrap = document.getElementById('adm-modules-list');
+    if (!course || !wrap) return;
+    const mods = (course.curriculum && course.curriculum.modules) || [];
+    if (mods.length === 0) {
+      wrap.innerHTML = '<p class="text-xs text-slate-500">No modules yet. Add a module above.</p>';
+      return;
+    }
+    wrap.innerHTML = mods.map((m, idx) => `
+      <div class="flex items-center justify-between gap-1.5 p-2 rounded-lg border ${idx === studioModuleIdx ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white'}">
+        <button type="button" data-select-mod="${idx}" class="text-left text-xs font-bold text-slate-800 flex-1 truncate">${idx + 1}. ${Shell.escapeHtml(m.title)} (${(m.lessons || []).length})</button>
+        <button type="button" data-move-mod="${idx}:-1" aria-label="Move module up" class="px-1.5 py-0.5 text-[11px] border rounded">↑</button>
+        <button type="button" data-move-mod="${idx}:1" aria-label="Move module down" class="px-1.5 py-0.5 text-[11px] border rounded">↓</button>
+        <button type="button" data-del-mod="${idx}" aria-label="Delete module" class="px-1.5 py-0.5 text-[11px] text-rose-600 border border-rose-200 rounded">×</button>
       </div>
     `).join('');
+  }
+
+  function renderStudioLessons() {
+    const course = getCourseRecord(studioCourseId);
+    const wrap = document.getElementById('adm-lessons-list');
+    if (!course || !wrap) return;
+    const mods = (course.curriculum && course.curriculum.modules) || [];
+    const mod = mods[studioModuleIdx];
+    const lessons = (mod && mod.lessons) || [];
+    if (!mod || lessons.length === 0) {
+      wrap.innerHTML = '<p class="text-xs text-slate-500">No lessons in this module yet. Click "+ New Lesson".</p>';
+      return;
+    }
+    wrap.innerHTML = lessons.map((l, idx) => {
+      const hasVid = Boolean(Core.extractYouTubeVideoId(l.youtubeVideoId || l.youtubeUrl));
+      const isPub = l.isPublished !== false;
+      return `
+        <div class="flex items-center justify-between gap-1.5 p-2 rounded-lg border ${idx === studioLessonIdx ? 'border-teal-500 bg-teal-50' : 'border-slate-200 bg-white'}">
+          <button type="button" data-select-lesson="${idx}" class="text-left text-xs font-semibold text-slate-800 flex-1 truncate">
+            ${idx + 1}. ${Shell.escapeHtml(l.shortTitle || l.title)} ${hasVid ? '▶' : ''}
+            <span class="ml-1 text-[10px] ${isPub ? 'text-emerald-700' : 'text-amber-700'}">${isPub ? '•Live' : '•Draft'}</span>
+          </button>
+          <button type="button" data-move-lesson="${idx}:-1" aria-label="Move lesson up" class="px-1.5 py-0.5 text-[11px] border rounded">↑</button>
+          <button type="button" data-move-lesson="${idx}:1" aria-label="Move lesson down" class="px-1.5 py-0.5 text-[11px] border rounded">↓</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function openCourseStudio(courseId) {
+    let course = getCourseRecord(courseId);
+    if (!course) return;
+    course.curriculum = course.curriculum && typeof course.curriculum === 'object' ? course.curriculum : {};
+    if ((!Array.isArray(course.curriculum.modules) || course.curriculum.modules.length === 0) && course.jsonPath) {
+      try {
+        const json = await Shell.fetchJson(course.jsonPath);
+        course.curriculum.modules = Array.isArray(json.modules) ? json.modules : [];
+        course.final_quiz_id = course.final_quiz_id || json.finalQuizId || '';
+      } catch {}
+    }
+    if (Supa) {
+      const vids = await Supa.fetchCourseVideos(course.id, true, Shell.getState().settings);
+      const vidMap = new Map((vids.rows || []).map((v) => [v.lesson_id, v]));
+      (course.curriculum.modules || []).forEach((m) => {
+        (m.lessons || []).forEach((l) => {
+          const v = vidMap.get(l.id);
+          if (v) {
+            l.youtubeUrl = v.youtube_url || l.youtubeUrl || '';
+            l.youtubeVideoId = v.youtube_video_id || l.youtubeVideoId || '';
+            l.videoTitle = v.video_title || l.videoTitle || '';
+            l.thumbnailUrl = v.thumbnail_url || l.thumbnailUrl || '';
+            l.videoDuration = v.duration_label || l.videoDuration || '';
+            l.videoDescription = v.description || l.videoDescription || '';
+            l.videoPublished = v.is_published !== false;
+          }
+        });
+      });
+    }
+    ensureLocalCourseEntry(course);
+    studioCourseId = course.id;
+    studioModuleIdx = 0;
+    document.getElementById('adm-studio-course-title').textContent = `${course.title} (${course.id})`;
+    document.getElementById('adm-course-studio').classList.remove('hidden');
+    renderStudioModules();
+    const firstLessons = (course.curriculum.modules && course.curriculum.modules[0] && course.curriculum.modules[0].lessons) || [];
+    loadLessonIntoEditor(firstLessons.length > 0 ? 0 : -1);
+    document.getElementById('adm-course-studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderCoursesTab() {
+    const courses = getMergedCourses();
+    const wrap = document.getElementById('adm-courses-list');
+    wrap.innerHTML = courses.map((c) => {
+      const isPub = c.is_published !== false;
+      const cur = c.curriculum && typeof c.curriculum === 'object' ? c.curriculum : {};
+      const mods = Array.isArray(cur.modules) ? cur.modules : [];
+      const modCount = mods.length || c.total_modules || 1;
+      const lessonCount = mods.reduce((s, m) => s + ((m.lessons || []).length), 0) || c.total_lessons || 0;
+      const vidCount = mods.reduce((s, m) => s + ((m.lessons || []).filter((l) => Core.extractYouTubeVideoId(l.youtubeVideoId || l.youtubeUrl)).length), 0) || c.video_count || 0;
+      const viewHref = Shell.resolveAssetUrl(c.routePath || `learn/course/?course=${encodeURIComponent(c.slug || c.id)}`);
+
+      return `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="font-bold text-sm text-slate-900">${Shell.escapeHtml(c.title)}</h4>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isPub ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${isPub ? 'Published' : 'Draft'}</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">${modCount} Modules • ${lessonCount} Lessons • ${vidCount} YouTube Videos • Pass Rule: ${c.pass_percent || 60}%</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-edit-course-meta="${Shell.escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold">Edit Meta</button>
+            <button type="button" data-open-studio="${Shell.escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Manage Modules &amp; Videos</button>
+            <button type="button" data-toggle-course-pub="${Shell.escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-700 text-xs font-semibold">${isPub ? 'Unpublish' : 'Publish'}</button>
+            <a href="${viewHref}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-teal-200 text-teal-700 text-xs font-semibold">Open ↗</a>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   function renderCertificatesTab() {
@@ -488,13 +758,264 @@
       reader.readAsText(file);
     });
 
+    document.getElementById('adm-c-reset-btn').addEventListener('click', () => {
+      document.getElementById('adm-course-form').reset();
+      document.getElementById('adm-c-pub').checked = false;
+      document.getElementById('adm-c-html').checked = false;
+    });
+
+    document.getElementById('adm-course-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawId = document.getElementById('adm-c-id').value.trim();
+      const id = Core.slugifyCourseId(rawId);
+      const title = document.getElementById('adm-c-title').value.trim();
+      if (!id || !title) return Shell.showToast('Provide a valid Course ID and Title.', 'error');
+
+      const existing = getCourseRecord(id) || {};
+      const cur = existing.curriculum && typeof existing.curriculum === 'object' ? { ...existing.curriculum } : {};
+      const finalQuizId = Core.slugifyCourseId(document.getElementById('adm-c-quiz').value.trim());
+      const templateType = id.replace(/-/g, '_').slice(0, 48) || 'course_assessment';
+
+      const courseObj = {
+        ...existing,
+        id,
+        slug: id,
+        title,
+        subtitle: document.getElementById('adm-c-subtitle').value.trim(),
+        category: document.getElementById('adm-c-cat').value.trim() || 'Computer Course',
+        badge_label: document.getElementById('adm-c-badge').value.trim(),
+        duration_label: document.getElementById('adm-c-dur').value.trim() || 'Self-paced',
+        pass_percent: Number(document.getElementById('adm-c-pass').value) || 60,
+        final_quiz_id: finalQuizId,
+        template_type: templateType,
+        is_published: document.getElementById('adm-c-pub').checked,
+        sort_order: existing.sort_order ?? getMergedCourses().length + 1,
+        curriculum: {
+          ...cur,
+          finalQuizId,
+          templateType,
+          badgeLabel: document.getElementById('adm-c-badge').value.trim(),
+          enableHtmlSandbox: document.getElementById('adm-c-html').checked,
+          modules: Array.isArray(cur.modules) ? cur.modules : [],
+        },
+      };
+
+      const res = await saveCourseToCloud(courseObj);
+      Shell.showToast(res.synced ? `Course "${title}" saved to Supabase.` : `Saved "${title}" locally (sign in as Admin to sync).`, res.synced ? 'success' : 'warning');
+    });
+
     document.getElementById('adm-courses-list').addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-sync-course]');
-      if (!btn || !Supa) return;
-      const cid = btn.getAttribute('data-sync-course');
-      const st = Shell.getState();
-      const res = await Supa.upsertAdminCourse({ id: cid, slug: cid, title: cid, isPublished: true }, st.settings);
-      Shell.showToast(res.synced ? `Course "${cid}" synced to Supabase.` : 'Sign in to Supabase Admin to sync courses.', res.synced ? 'success' : 'warning');
+      const editBtn = e.target.closest('[data-edit-course-meta]');
+      if (editBtn) return populateCourseForm(getCourseRecord(editBtn.getAttribute('data-edit-course-meta')));
+
+      const studioBtn = e.target.closest('[data-open-studio]');
+      if (studioBtn) return openCourseStudio(studioBtn.getAttribute('data-open-studio'));
+
+      const pubBtn = e.target.closest('[data-toggle-course-pub]');
+      if (pubBtn) {
+        const course = getCourseRecord(pubBtn.getAttribute('data-toggle-course-pub'));
+        if (!course) return;
+        course.is_published = course.is_published === false;
+        const res = await saveCourseToCloud(course);
+        Shell.showToast(res.synced ? `${course.title}: ${course.is_published ? 'Published' : 'Unpublished (Draft)'}` : 'Sign in as Admin to sync.', res.synced ? 'success' : 'warning');
+      }
+    });
+
+    document.getElementById('adm-add-module-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const course = getCourseRecord(studioCourseId);
+      if (!course) return;
+      const mTitle = document.getElementById('adm-mod-title-input').value.trim();
+      if (!mTitle) return;
+      course.curriculum = course.curriculum || { modules: [] };
+      course.curriculum.modules = course.curriculum.modules || [];
+      course.curriculum.modules.push({
+        id: `${course.id}-m${course.curriculum.modules.length + 1}-${Date.now().toString().slice(-4)}`,
+        title: mTitle,
+        lessons: [],
+      });
+      studioModuleIdx = course.curriculum.modules.length - 1;
+      e.target.reset();
+      renderStudioModules();
+      loadLessonIntoEditor(-1);
+      await saveCourseToCloud(course);
+    });
+
+    document.getElementById('adm-modules-list').addEventListener('click', async (e) => {
+      const course = getCourseRecord(studioCourseId);
+      if (!course || !course.curriculum || !Array.isArray(course.curriculum.modules)) return;
+      const mods = course.curriculum.modules;
+
+      const sel = e.target.closest('[data-select-mod]');
+      if (sel) {
+        studioModuleIdx = Number(sel.getAttribute('data-select-mod'));
+        renderStudioModules();
+        const ls = (mods[studioModuleIdx] && mods[studioModuleIdx].lessons) || [];
+        return loadLessonIntoEditor(ls.length > 0 ? 0 : -1);
+      }
+
+      const mov = e.target.closest('[data-move-mod]');
+      if (mov) {
+        const [idxStr, deltaStr] = mov.getAttribute('data-move-mod').split(':');
+        const idx = Number(idxStr);
+        const next = idx + Number(deltaStr);
+        if (next < 0 || next >= mods.length) return;
+        [mods[idx], mods[next]] = [mods[next], mods[idx]];
+        studioModuleIdx = next;
+        renderStudioModules();
+        return saveCourseToCloud(course);
+      }
+
+      const del = e.target.closest('[data-del-mod]');
+      if (del) {
+        const idx = Number(del.getAttribute('data-del-mod'));
+        if (!window.confirm(`Delete module "${mods[idx].title}" and its lessons?`)) return;
+        mods.splice(idx, 1);
+        studioModuleIdx = Math.max(0, Math.min(studioModuleIdx, mods.length - 1));
+        renderStudioModules();
+        loadLessonIntoEditor(-1);
+        return saveCourseToCloud(course);
+      }
+    });
+
+    document.getElementById('adm-lessons-list').addEventListener('click', async (e) => {
+      const course = getCourseRecord(studioCourseId);
+      const mods = (course && course.curriculum && course.curriculum.modules) || [];
+      const mod = mods[studioModuleIdx];
+      if (!mod) return;
+      const lessons = mod.lessons || [];
+
+      const sel = e.target.closest('[data-select-lesson]');
+      if (sel) return loadLessonIntoEditor(Number(sel.getAttribute('data-select-lesson')));
+
+      const mov = e.target.closest('[data-move-lesson]');
+      if (mov) {
+        const [idxStr, deltaStr] = mov.getAttribute('data-move-lesson').split(':');
+        const idx = Number(idxStr);
+        const next = idx + Number(deltaStr);
+        if (next < 0 || next >= lessons.length) return;
+        [lessons[idx], lessons[next]] = [lessons[next], lessons[idx]];
+        studioLessonIdx = next;
+        renderStudioLessons();
+        return saveCourseToCloud(course);
+      }
+    });
+
+    document.getElementById('adm-new-lesson-btn').addEventListener('click', () => loadLessonIntoEditor(-1));
+    document.getElementById('adm-l-yt-url').addEventListener('input', () => updateAdminYtStatusAndPreview(false));
+    document.getElementById('adm-l-yt-thumb').addEventListener('input', () => updateAdminYtStatusAndPreview(false));
+    document.getElementById('adm-l-yt-preview-btn').addEventListener('click', () => {
+      const vid = updateAdminYtStatusAndPreview(true);
+      if (!vid) Shell.showToast('Enter a valid YouTube URL or 11-character Video ID to preview.', 'error');
+    });
+
+    document.getElementById('adm-lesson-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const course = getCourseRecord(studioCourseId);
+      if (!course || !course.curriculum || !Array.isArray(course.curriculum.modules) || !course.curriculum.modules[studioModuleIdx]) {
+        return Shell.showToast('Create/select a module first.', 'warning');
+      }
+      const mod = course.curriculum.modules[studioModuleIdx];
+      mod.lessons = mod.lessons || [];
+
+      const rawYt = document.getElementById('adm-l-yt-url').value.trim();
+      const vid = rawYt ? Core.extractYouTubeVideoId(rawYt) : '';
+      if (rawYt && !vid) {
+        return Shell.showToast('Invalid YouTube URL. Supported: youtube.com/watch?v=..., youtu.be/..., embed/..., shorts/...', 'error');
+      }
+
+      let practiceQuiz = [];
+      const pQuizRaw = document.getElementById('adm-l-pquiz-json').value.trim();
+      if (pQuizRaw) {
+        const parsed = Core.validateAndParseQuestionsImport(pQuizRaw);
+        if (!parsed.ok) return Shell.showToast(`Practice Quiz JSON error: ${parsed.errors[0]}`, 'error');
+        practiceQuiz = parsed.questions;
+      }
+
+      const dayVal = Number(document.getElementById('adm-l-day').value);
+      const lessonId = document.getElementById('adm-l-id').value.trim() || `${studioCourseId}-l${mod.lessons.length + 1}`;
+      const existingLesson = studioLessonIdx >= 0 && mod.lessons[studioLessonIdx] ? mod.lessons[studioLessonIdx] : {};
+      const linesOf = (id) => document.getElementById(id).value.split('\n').map((s) => s.trim()).filter(Boolean);
+      const pts = linesOf('adm-l-points');
+
+      const nextLesson = {
+        ...existingLesson,
+        id: lessonId,
+        title: document.getElementById('adm-l-title').value.trim(),
+        shortTitle: document.getElementById('adm-l-short').value.trim() || document.getElementById('adm-l-title').value.trim(),
+        isPublished: document.getElementById('adm-l-pub').checked,
+        dayNumber: Number.isInteger(dayVal) && dayVal >= 1 && dayVal <= 30 ? dayVal : undefined,
+        quizId: document.getElementById('adm-l-quiz-id').value.trim() || undefined,
+        youtubeUrl: rawYt,
+        youtubeVideoId: vid,
+        videoTitle: document.getElementById('adm-l-yt-title').value.trim() || document.getElementById('adm-l-title').value.trim(),
+        videoDuration: document.getElementById('adm-l-yt-dur').value.trim() || '10 Minutes',
+        thumbnailUrl: Core.sanitizeExternalUrl(document.getElementById('adm-l-yt-thumb').value, true),
+        videoDescription: document.getElementById('adm-l-yt-desc').value.trim(),
+        videoPublished: document.getElementById('adm-l-yt-pub').checked,
+        objective: document.getElementById('adm-l-obj').value.trim(),
+        intro: document.getElementById('adm-l-intro').value.trim(),
+        steps: linesOf('adm-l-steps'),
+        importantPoints: pts,
+        quickRevision: pts,
+        example: document.getElementById('adm-l-example').value.trim(),
+        miniTask: document.getElementById('adm-l-task').value.trim(),
+        notesUrl: Core.sanitizeExternalUrl(document.getElementById('adm-l-notes-url').value, true),
+        practiceFileUrl: Core.sanitizeExternalUrl(document.getElementById('adm-l-practice-url').value, true),
+        hasHtmlSandbox: document.getElementById('adm-l-html').checked,
+        starterHtml: document.getElementById('adm-l-starter-html').value,
+        practiceQuiz,
+      };
+
+      if (studioLessonIdx >= 0 && mod.lessons[studioLessonIdx]) {
+        mod.lessons[studioLessonIdx] = nextLesson;
+      } else {
+        mod.lessons.push(nextLesson);
+        studioLessonIdx = mod.lessons.length - 1;
+      }
+
+      renderStudioModules();
+      renderStudioLessons();
+      const res = await saveCourseToCloud(course);
+      if (Supa) {
+        if (vid) {
+          await Supa.upsertCourseVideo({
+            courseId: course.id,
+            moduleId: mod.id,
+            lessonId: nextLesson.id,
+            youtubeUrl: rawYt,
+            youtubeVideoId: vid,
+            videoTitle: nextLesson.videoTitle,
+            thumbnailUrl: nextLesson.thumbnailUrl,
+            durationLabel: nextLesson.videoDuration,
+            description: nextLesson.videoDescription,
+            displayOrder: studioLessonIdx + 1,
+            isPublished: nextLesson.videoPublished && nextLesson.isPublished,
+          }, Shell.getState().settings).catch(() => {});
+        } else {
+          await Supa.deleteCourseVideo(course.id, nextLesson.id, Shell.getState().settings).catch(() => {});
+        }
+      }
+      Shell.showToast(res.synced ? `Saved lesson "${nextLesson.shortTitle}" to Supabase.` : 'Saved lesson locally (sign in as Admin to sync).', res.synced ? 'success' : 'warning');
+    });
+
+    document.getElementById('adm-l-delete-btn').addEventListener('click', async () => {
+      const course = getCourseRecord(studioCourseId);
+      const mod = course && course.curriculum && course.curriculum.modules && course.curriculum.modules[studioModuleIdx];
+      if (!mod || studioLessonIdx < 0 || !mod.lessons[studioLessonIdx]) return;
+      const removed = mod.lessons.splice(studioLessonIdx, 1)[0];
+      if (Supa && removed) await Supa.deleteCourseVideo(course.id, removed.id, Shell.getState().settings).catch(() => {});
+      renderStudioModules();
+      loadLessonIntoEditor(-1);
+      await saveCourseToCloud(course);
+      Shell.showToast('Lesson removed.', 'info');
+    });
+
+    document.getElementById('adm-studio-sync-btn').addEventListener('click', async () => {
+      const course = getCourseRecord(studioCourseId);
+      if (!course) return;
+      const res = await saveCourseToCloud(course);
+      Shell.showToast(res.synced ? `Synced "${course.title}" curriculum to Supabase.` : 'Sign in as Admin to sync.', res.synced ? 'success' : 'warning');
     });
 
     document.getElementById('adm-cert-search').addEventListener('input', renderCertificatesTab);

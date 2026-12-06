@@ -974,7 +974,64 @@
     };
   }
 
-  function checkCertificateEligibility(courseId, lessonProgressState, attempts, studentSession) {
+  function extractYouTubeVideoId(input) {
+    const raw = String(input || '').trim();
+    if (!raw) return '';
+    if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
+    try {
+      const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+      const u = new URL(normalized);
+      const host = u.hostname.toLowerCase().replace(/^www\./, '');
+      if (host === 'youtu.be') {
+        const seg = u.pathname.split('/').filter(Boolean)[0] || '';
+        return /^[A-Za-z0-9_-]{11}$/.test(seg) ? seg : '';
+      }
+      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+        const vParam = u.searchParams.get('v');
+        if (vParam && /^[A-Za-z0-9_-]{11}$/.test(vParam)) return vParam;
+        const parts = u.pathname.split('/').filter(Boolean);
+        if ((parts[0] === 'embed' || parts[0] === 'shorts' || parts[0] === 'live') && parts[1] && /^[A-Za-z0-9_-]{11}$/.test(parts[1])) {
+          return parts[1];
+        }
+      }
+    } catch {}
+    return '';
+  }
+
+  function sanitizeExternalUrl(url, allowRelativeAsset) {
+    const raw = String(url || '').trim();
+    if (!raw) return '';
+    if (allowRelativeAsset && /^(?:\.\.?\/)?assets\/[A-Za-z0-9_./-]+$/i.test(raw)) {
+      return raw;
+    }
+    try {
+      const u = new URL(raw);
+      if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+    } catch {}
+    return '';
+  }
+
+  function buildYouTubeThumbnailUrl(videoId, customThumbnailUrl) {
+    const custom = sanitizeExternalUrl(customThumbnailUrl, true);
+    if (custom) return custom;
+    const vid = extractYouTubeVideoId(videoId);
+    return vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : '';
+  }
+
+  function buildYouTubeEmbedUrl(videoId) {
+    const vid = extractYouTubeVideoId(videoId);
+    return vid ? `https://www.youtube-nocookie.com/embed/${vid}?rel=0&autoplay=1` : '';
+  }
+
+  function slugifyCourseId(input) {
+    return String(input || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 48);
+  }
+
+  function checkCertificateEligibility(courseId, lessonProgressState, attempts, studentSession, courseMeta) {
     const cid = String(courseId || '').trim().toLowerCase();
     const rules = {
       '30-days-challenge': { requiredLessons: 30, quizId: 'challenge-30-final', title: '30 Days Computer Challenge', templateType: 'challenge_30', durationLabel: '30 Days Structured Track' },
@@ -982,7 +1039,19 @@
       'ms-office': { requiredLessons: 24, quizId: 'ms-office-final', title: 'Complete MS Office Course (Word, Excel & PowerPoint)', templateType: 'ms_office', durationLabel: 'Comprehensive Office Track' },
     };
 
-    const rule = rules[cid];
+    let rule = rules[cid] || null;
+    if (courseMeta && typeof courseMeta === 'object') {
+      const metaReq = Number(courseMeta.requiredLessons ?? (rule ? rule.requiredLessons : 0));
+      const metaQuiz = String(courseMeta.finalQuizId || (rule ? rule.quizId : cid) || cid).trim().toLowerCase();
+      rule = {
+        requiredLessons: Number.isFinite(metaReq) && metaReq >= 0 ? metaReq : 0,
+        quizId: metaQuiz,
+        title: String(courseMeta.title || (rule ? rule.title : cid.toUpperCase())),
+        templateType: String(courseMeta.templateType || (rule ? rule.templateType : 'course_assessment')),
+        durationLabel: String(courseMeta.durationLabel || (rule ? rule.durationLabel : 'Self-Paced Track')),
+      };
+    }
+
     const studentAttempts = (attempts || []).filter((a) => {
       if (!studentSession) return false;
       if (studentSession.id && a.userId) return a.userId === studentSession.id;
@@ -991,8 +1060,8 @@
     });
 
     if (rule) {
-      const prog = computeCourseProgress(cid, rule.requiredLessons, lessonProgressState);
-      if (prog.completedCount < rule.requiredLessons) {
+      const prog = computeCourseProgress(cid, Math.max(1, rule.requiredLessons), lessonProgressState);
+      if (rule.requiredLessons > 0 && prog.completedCount < rule.requiredLessons) {
         return {
           eligible: false,
           reason: `Complete all ${rule.requiredLessons} required lessons/days first (${prog.completedCount}/${rule.requiredLessons} completed).`,
@@ -1001,7 +1070,7 @@
         };
       }
       const bestPass = studentAttempts
-        .filter((a) => a.courseId === rule.quizId && a.passed)
+        .filter((a) => (a.courseId === rule.quizId || a.quizId === rule.quizId) && a.passed)
         .sort((a, b) => b.percentage - a.percentage)[0];
       if (!bestPass) {
         return {
@@ -1079,5 +1148,10 @@
     computeCourseProgress,
     checkCertificateEligibility,
     buildVerificationUrl,
+    extractYouTubeVideoId,
+    sanitizeExternalUrl,
+    buildYouTubeThumbnailUrl,
+    buildYouTubeEmbedUrl,
+    slugifyCourseId,
   };
 }));

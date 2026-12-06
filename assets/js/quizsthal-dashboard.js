@@ -5,11 +5,12 @@
   const Supa = window.QuizSthalSupabase;
   const Shell = window.QuizSthalShell;
 
-  const COURSE_CARDS = [
+  const BASE_COURSE_CARDS = [
     { id: 'computer-basics', title: 'Computer Basics: Zero to Hero', totalLessons: 18, url: 'learn/computer-basics/' },
     { id: '30-days-challenge', title: '30 Days Computer Challenge', totalLessons: 30, url: 'learn/30-days-challenge/' },
     { id: 'ms-office', title: 'Complete MS Office Course', totalLessons: 24, url: 'learn/ms-office/' },
   ];
+  let extraCourseCards = [];
 
   function renderDashboard() {
     const st = Shell.getState();
@@ -47,9 +48,10 @@
 
     // Enrolled Learning Paths
     const coursesWrap = document.getElementById('dash-courses-list');
-    coursesWrap.innerHTML = COURSE_CARDS.map((c) => {
+    const allCards = [...BASE_COURSE_CARDS, ...extraCourseCards];
+    coursesWrap.innerHTML = allCards.map((c) => {
       const prog = Core.computeCourseProgress(c.id, c.totalLessons, st.lessonProgress);
-      const elig = Core.checkCertificateEligibility(c.id, st.lessonProgress, st.attempts, session);
+      const elig = Core.checkCertificateEligibility(c.id, st.lessonProgress, st.attempts, session, c.meta || null);
       return `
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -128,7 +130,8 @@
   async function handleClaimCourseCert(courseId) {
     const st = Shell.getState();
     const session = st.studentSession;
-    const elig = Core.checkCertificateEligibility(courseId, st.lessonProgress, st.attempts, session);
+    const matched = [...BASE_COURSE_CARDS, ...extraCourseCards].find((c) => c.id === courseId);
+    const elig = Core.checkCertificateEligibility(courseId, st.lessonProgress, st.attempts, session, matched && matched.meta ? matched.meta : null);
     if (!elig.eligible) return Shell.showToast(elig.reason, 'warning');
 
     let cert = null;
@@ -173,6 +176,34 @@
   async function initDashboard() {
     await Shell.syncStudentCloudProgress();
     renderDashboard();
+
+    if (Supa) {
+      const st = Shell.getState();
+      const pubRes = await Supa.fetchPublishedCourses(st.settings);
+      const baseSet = new Set([...BASE_COURSE_CARDS.map((c) => c.id), 'other-courses']);
+      const extras = (pubRes.rows || []).filter((c) => c && c.is_published && !baseSet.has(c.id));
+      if (extras.length > 0) {
+        extraCourseCards = extras.map((c) => {
+          const cur = c.curriculum && typeof c.curriculum === 'object' ? c.curriculum : {};
+          const mods = Array.isArray(cur.modules) ? cur.modules : [];
+          const count = mods.reduce((n, m) => n + ((m && Array.isArray(m.lessons) ? m.lessons.filter((l) => l && l.isPublished !== false).length : 0)), 0) || Number(c.total_lessons || 1);
+          return {
+            id: c.id,
+            title: c.title,
+            totalLessons: count,
+            url: `learn/course/?course=${encodeURIComponent(c.slug || c.id)}`,
+            meta: {
+              requiredLessons: count,
+              finalQuizId: c.final_quiz_id || cur.finalQuizId || c.id,
+              title: c.title,
+              templateType: c.template_type || cur.templateType || 'course_assessment',
+              durationLabel: c.duration_label || 'Self-Paced Track',
+            },
+          };
+        });
+        renderDashboard();
+      }
+    }
 
     document.getElementById('dash-courses-list').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-claim-course]');

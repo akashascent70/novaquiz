@@ -85,6 +85,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://quizsthal.pages.dev/learn/course/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://quizsthal.pages.dev/quiz/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>

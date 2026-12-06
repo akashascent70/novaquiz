@@ -12,6 +12,7 @@ const HTML_ROUTES = [
   'learn/30-days-challenge/index.html',
   'learn/ms-office/index.html',
   'learn/other-courses/index.html',
+  'learn/course/index.html',
   'auth/index.html',
   'dashboard/index.html',
   'admin/index.html',

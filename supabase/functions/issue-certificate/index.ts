@@ -100,7 +100,39 @@ Deno.serve(async (req: Request) => {
     return jsonResponse({ error: 'Active student profile not found' }, 403);
   }
 
-  const cfg = COURSE_CERT_CONFIG[courseId];
+  const { data: courseRow } = await adminClient
+    .from('courses')
+    .select('id, title, duration_label, total_lessons, is_published, curriculum')
+    .eq('id', courseId)
+    .maybeSingle();
+
+  if (courseRow && courseRow.is_published === false) {
+    return jsonResponse({ error: 'This course is currently in draft and cannot issue certificates.' }, 403);
+  }
+
+  const staticCfg = COURSE_CERT_CONFIG[courseId];
+  const curObj = courseRow?.curriculum && typeof courseRow.curriculum === 'object'
+    ? (courseRow.curriculum as Record<string, unknown>)
+    : {};
+  const modulesArr = Array.isArray(curObj.modules) ? (curObj.modules as Array<Record<string, unknown>>) : [];
+  const publishedCurriculumLessons = modulesArr.reduce((sum, m) => {
+    const ls = Array.isArray(m?.lessons) ? (m.lessons as Array<Record<string, unknown>>) : [];
+    return sum + ls.filter((l) => l && l.isPublished !== false).length;
+  }, 0);
+
+  const dynamicFinalQuiz = String(curObj.finalQuizId || '').trim().toLowerCase();
+  const cfg = (staticCfg || courseRow) ? {
+    title: String(courseRow?.title || staticCfg?.title || `Quiz Assessment (${courseId.toUpperCase()})`),
+    templateType: String(curObj.templateType || staticCfg?.templateType || 'course_assessment'),
+    durationLabel: String(courseRow?.duration_label || staticCfg?.durationLabel || 'Self-Paced Track'),
+    requiredLessonCount: publishedCurriculumLessons > 0
+      ? publishedCurriculumLessons
+      : Number(courseRow?.total_lessons ?? staticCfg?.requiredLessonCount ?? 0),
+    quizIds: dynamicFinalQuiz
+      ? [dynamicFinalQuiz]
+      : (staticCfg?.quizIds || [courseId]),
+  } : null;
+
   const quizIds = cfg ? cfg.quizIds : [courseId];
 
   // 1. Check required lessons if this is a structured course or 30-day challenge
@@ -158,27 +190,40 @@ Deno.serve(async (req: Request) => {
 
   const pct = Number(passingAttempt.percentage || 0);
   const courseTitle = cfg ? cfg.title : `Quiz Assessment (${courseId.toUpperCase()})`;
-  const templateType = cfg ? cfg.templateType : 'course_assessment';
+  const rawTemplate = cfg ? cfg.templateType : 'course_assessment';
+  const templateType = /^[a-z0-9_]{2,64}$/.test(rawTemplate) ? rawTemplate : 'course_assessment';
   const durationLabel = cfg ? cfg.durationLabel : 'Skill Assessment';
 
-  const { data: createdCert, error: insertErr } = await adminClient
+  const baseCertPayload = {
+    certificate_number: String(certNoData),
+    user_id: userId,
+    student_name: profile.full_name,
+    course_id: courseId,
+    course_title: courseTitle,
+    template_type: templateType,
+    duration_label: durationLabel,
+    score: passingAttempt.score,
+    total: passingAttempt.total,
+    percentage: pct,
+    grade: computeGrade(pct),
+    status: 'valid',
+  };
+
+  let { data: createdCert, error: insertErr } = await adminClient
     .from('certificates')
-    .insert({
-      certificate_number: String(certNoData),
-      user_id: userId,
-      student_name: profile.full_name,
-      course_id: courseId,
-      course_title: courseTitle,
-      template_type: templateType,
-      duration_label: durationLabel,
-      score: passingAttempt.score,
-      total: passingAttempt.total,
-      percentage: pct,
-      grade: computeGrade(pct),
-      status: 'valid',
-    })
+    .insert(baseCertPayload)
     .select('*')
     .single();
+
+  if (insertErr && templateType !== 'course_assessment' && String(insertErr.code || '') === '23514') {
+    const retry = await adminClient
+      .from('certificates')
+      .insert({ ...baseCertPayload, template_type: 'course_assessment' })
+      .select('*')
+      .single();
+    createdCert = retry.data;
+    insertErr = retry.error;
+  }
 
   if (insertErr) {
     return jsonResponse({ error: 'Failed to issue certificate: ' + insertErr.message }, 500);

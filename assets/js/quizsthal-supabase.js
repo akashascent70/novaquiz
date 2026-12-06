@@ -658,6 +658,93 @@
     }, settings);
   }
 
+  async function fetchPublishedCourses(settings) {
+    const cfg = resolveConfig(settings);
+    if (!cfg.configured) return { ok: false, rows: [] };
+    const headers = { apikey: cfg.anonKey };
+    if (cfg.anonKey.startsWith('eyJ')) headers.Authorization = `Bearer ${cfg.anonKey}`;
+    try {
+      const res = await fetch(
+        `${cfg.url}/rest/v1/courses?select=id,slug,title,subtitle,category,total_modules,total_lessons,duration_label,pass_percent,is_published,sort_order,curriculum,updated_at&is_published=eq.true&order=sort_order.asc,id.asc`,
+        { headers }
+      );
+      if (!res.ok) return { ok: false, rows: [] };
+      const rows = await res.json();
+      return { ok: true, rows: Array.isArray(rows) ? rows : [] };
+    } catch {
+      return { ok: false, rows: [] };
+    }
+  }
+
+  async function fetchCourseByIdOrSlug(courseKey, settings) {
+    const cfg = resolveConfig(settings);
+    const clean = String(courseKey || '').trim().toLowerCase();
+    if (!cfg.configured || !clean) return { ok: false, course: null };
+    const headers = { apikey: cfg.anonKey };
+    if (cfg.anonKey.startsWith('eyJ')) headers.Authorization = `Bearer ${cfg.anonKey}`;
+    try {
+      const res = await fetch(
+        `${cfg.url}/rest/v1/courses?select=*&or=(id.eq.${encodeURIComponent(clean)},slug.eq.${encodeURIComponent(clean)})&limit=1`,
+        { headers }
+      );
+      if (!res.ok) return { ok: false, course: null };
+      const rows = await res.json();
+      return { ok: true, course: Array.isArray(rows) && rows[0] ? rows[0] : null };
+    } catch {
+      return { ok: false, course: null };
+    }
+  }
+
+  async function fetchCourseVideos(courseId, asAdmin, settings) {
+    const cfg = resolveConfig(settings);
+    const clean = String(courseId || '').trim().toLowerCase();
+    if (!cfg.configured || !clean) return { ok: false, rows: [] };
+    const path = `/rest/v1/course_videos?select=*&course_id=eq.${encodeURIComponent(clean)}&order=display_order.asc`;
+    if (asAdmin) {
+      const res = await adminFetch(path, { method: 'GET' }, settings);
+      return res.ok ? { ok: true, rows: Array.isArray(res.data) ? res.data : [] } : { ok: false, rows: [] };
+    }
+    const headers = { apikey: cfg.anonKey };
+    if (cfg.anonKey.startsWith('eyJ')) headers.Authorization = `Bearer ${cfg.anonKey}`;
+    try {
+      const res = await fetch(`${cfg.url}${path}`, { headers });
+      if (!res.ok) return { ok: false, rows: [] };
+      const rows = await res.json();
+      return { ok: true, rows: Array.isArray(rows) ? rows : [] };
+    } catch {
+      return { ok: false, rows: [] };
+    }
+  }
+
+  async function fetchAdminCourses(settings) {
+    const res = await adminFetch('/rest/v1/courses?select=*&order=sort_order.asc,id.asc', { method: 'GET' }, settings);
+    return res.ok ? { ok: true, rows: Array.isArray(res.data) ? res.data : [] } : { ok: false, reason: res.reason, rows: [] };
+  }
+
+  async function upsertCourseVideo(videoRecord, settings) {
+    return upsertAdminTableRecord('/rest/v1/course_videos?on_conflict=course_id,lesson_id', {
+      course_id: videoRecord.courseId,
+      module_id: videoRecord.moduleId,
+      lesson_id: videoRecord.lessonId,
+      youtube_url: videoRecord.youtubeUrl || '',
+      youtube_video_id: videoRecord.youtubeVideoId,
+      video_title: videoRecord.videoTitle,
+      thumbnail_url: videoRecord.thumbnailUrl || '',
+      duration_label: videoRecord.durationLabel || '10 Minutes',
+      description: videoRecord.description || '',
+      display_order: Number(videoRecord.displayOrder || 1),
+      is_published: Boolean(videoRecord.isPublished),
+    }, settings);
+  }
+
+  async function deleteCourseVideo(courseId, lessonId, settings) {
+    return adminFetch(
+      `/rest/v1/course_videos?course_id=eq.${encodeURIComponent(courseId)}&lesson_id=eq.${encodeURIComponent(lessonId)}`,
+      { method: 'DELETE' },
+      settings
+    );
+  }
+
   function upsertAdminQuiz(quiz, settings) {
     return upsertAdminTableRecord('/rest/v1/quizzes?on_conflict=id', {
       id: quiz.id,
@@ -687,6 +774,7 @@
       duration_label: course.durationLabel || 'Self-paced',
       pass_percent: Number(course.passPercent || 60),
       is_published: course.isPublished !== false,
+      sort_order: Number(course.sortOrder ?? 10),
       curriculum: course.curriculum || {},
     }, settings);
   }
@@ -713,6 +801,12 @@
     adminSignIn,
     adminSignOut,
     fetchCloudBanksAndSettings,
+    fetchPublishedCourses,
+    fetchCourseByIdOrSlug,
+    fetchCourseVideos,
+    fetchAdminCourses,
+    upsertCourseVideo,
+    deleteCourseVideo,
     upsertCourseBank,
     upsertPortalSettings,
     fetchAdminStudents,

@@ -30,6 +30,7 @@ A 100% free, ultra-lightweight educational platform featuring structured `roadma
 npm install
 npm run build       # Generates pages, sitemap, robots.txt & compiles quizsthal.css
 npm run test:unit   # Node unit tests (core logic, curriculum integrity, anti-cheat)
-npm run test:seo    # SEO, zero legacy brand, nav structure & security audit
+npm run test:seo    # SEO URLs, page metadata, nav structure & security audit
+npm run test:branding # Repository-wide branding audit; reports preserved migration/storage compatibility references
 npm run test:e2e    # Full Playwright E2E suite (desktop + mobile)
 ```

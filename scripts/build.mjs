@@ -65,6 +65,12 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
 fs.writeFileSync(path.join(root, 'robots.txt'), robotsTxt, 'utf8');
 
+const manifestPath = path.join(root, 'site.webmanifest');
+const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+manifest.start_url = `${SITE_URL}/`;
+manifest.scope = `${SITE_URL}/`;
+fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+
 // Sync siteUrl inside assets/js/quizsthal-config.js without touching Supabase keys
 const cfgPath = path.join(root, 'assets/js/quizsthal-config.js');
 if (fs.existsSync(cfgPath)) {

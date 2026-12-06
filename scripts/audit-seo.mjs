@@ -51,7 +51,8 @@ assert(locs.every((u) => u.startsWith(SITE_URL)), 'All sitemap URLs must use SIT
 // 3. site.webmanifest checks
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'site.webmanifest'), 'utf8'));
 assert(manifest.name && manifest.name.includes('QuizSthal'), 'site.webmanifest must contain QuizSthal');
-assert(!/novaquiz|rmbjs/i.test(JSON.stringify(manifest)), 'site.webmanifest must not retain legacy branding');
+assert(manifest.start_url === `${SITE_URL}/`, 'site.webmanifest start_url must use SITE_URL');
+assert(manifest.scope === `${SITE_URL}/`, 'site.webmanifest scope must use SITE_URL');
 for (const icon of manifest.icons || []) {
   assert(fs.existsSync(path.join(root, icon.src)), `Manifest icon missing: ${icon.src}`);
 }
@@ -71,6 +72,19 @@ for (const relFile of HTML_ROUTES) {
     assert(titleMatch[1].includes('QuizSthal'), `${relFile}: title must include QuizSthal`);
   }
 
+  const cleanRel = relFile === 'index.html' ? '' : relFile.replace(/index\.html$/, '');
+  const expectedPageUrl = `${SITE_URL}/${cleanRel}`;
+  const ogSiteName = html.match(/<meta\s+property="og:site_name"\s+content="([^"]*)"/i);
+  assert(ogSiteName && ogSiteName[1] === 'QuizSthal', `${relFile}: Open Graph site name must be QuizSthal`);
+  const ogUrl = html.match(/<meta\s+property="og:url"\s+content="([^"]*)"/i);
+  assert(ogUrl && ogUrl[1] === expectedPageUrl, `${relFile}: Open Graph URL mismatch`);
+  const ogImage = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/i);
+  assert(ogImage && ogImage[1] === `${SITE_URL}/assets/img/og-quizsthal.png`, `${relFile}: Open Graph image URL mismatch`);
+  const twitterTitle = html.match(/<meta\s+name="twitter:title"\s+content="([^"]*)"/i);
+  assert(twitterTitle && twitterTitle[1].includes('QuizSthal'), `${relFile}: Twitter title must include QuizSthal`);
+  const twitterImage = html.match(/<meta\s+name="twitter:image"\s+content="([^"]*)"/i);
+  assert(twitterImage && twitterImage[1] === `${SITE_URL}/assets/img/og-quizsthal.png`, `${relFile}: Twitter image URL mismatch`);
+
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
   assert(Boolean(descMatch && descMatch[1].trim().length >= 40), `${relFile}: missing or short meta description`);
   if (descMatch) {
@@ -83,13 +97,11 @@ for (const relFile of HTML_ROUTES) {
     assert(robotsMeta && robotsMeta[1].includes('noindex'), `${relFile}: private/404 page must have noindex`);
   } else {
     assert(robotsMeta && robotsMeta[1].includes('index, follow'), `${relFile}: public page must have index, follow`);
-    const cleanRel = relFile === 'index.html' ? '' : relFile.replace(/index\.html$/, '');
     const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i);
-    assert(canonMatch && canonMatch[1] === `${SITE_URL}/${cleanRel}`, `${relFile}: canonical URL mismatch`);
+    assert(canonMatch && canonMatch[1] === expectedPageUrl, `${relFile}: canonical URL mismatch`);
   }
 
-  // Strictly NO legacy brand strings, CDNs, or video embeds
-  assert(!/novaquiz|rmbjs/i.test(html), `${relFile}: contains legacy brand reference`);
+  // Strictly NO CDNs or video embeds
   assert(!/<video\b|<iframe[^>]+youtube/i.test(html), `${relFile}: video/YouTube embed prohibited`);
   for (const banned of ['cdn.tailwindcss.com', 'unpkg.com', 'fonts.googleapis.com', 'canvas-confetti']) {
     assert(!html.includes(banned), `${relFile}: external CDN prohibited (${banned})`);
@@ -105,6 +117,29 @@ for (const relFile of HTML_ROUTES) {
 
   for (const tag of html.matchAll(/<script\b([^>]*)>/gi)) {
     if (/src\s*=/.test(tag[1])) assert(/\bdefer\b/.test(tag[1]), `${relFile}: external script must have defer`);
+  }
+
+  const structuredDataBlocks = Array.from(html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi));
+  for (const block of structuredDataBlocks) {
+    try {
+      const structuredData = JSON.parse(block[1]);
+      const structuredUrls = [];
+      const collectUrls = (value) => {
+        if (Array.isArray(value)) {
+          value.forEach(collectUrls);
+        } else if (value && typeof value === 'object') {
+          for (const [key, nested] of Object.entries(value)) {
+            if (key === 'url' && typeof nested === 'string') structuredUrls.push(nested);
+            collectUrls(nested);
+          }
+        }
+      };
+      collectUrls(structuredData);
+      assert(structuredUrls.length > 0, `${relFile}: JSON-LD must contain website URLs`);
+      assert(structuredUrls.every((url) => url.startsWith(`${SITE_URL}/`)), `${relFile}: JSON-LD URL must use SITE_URL`);
+    } catch (error) {
+      assert(false, `${relFile}: invalid JSON-LD (${error.message})`);
+    }
   }
 
   for (const attrMatch of html.matchAll(/\b(?:href|src)="([^"]+)"/gi)) {
@@ -131,4 +166,4 @@ if (failures.length > 0) {
   console.error('SEO & Security Audit FAILED:\n' + failures.map((f) => ` - ${f}`).join('\n'));
   process.exit(1);
 }
-console.log(`QuizSthal SEO & Security Audit PASSED across ${HTML_ROUTES.length} HTML routes and ${jsFiles.length} JS files (0 broken links, 0 legacy brands, 0 exposed secrets).`);
+console.log(`QuizSthal SEO & Security Audit PASSED across ${HTML_ROUTES.length} HTML routes and ${jsFiles.length} JS files (0 URL/metadata errors, 0 broken links, 0 exposed secrets).`);

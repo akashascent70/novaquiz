@@ -1,0 +1,1102 @@
+[
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Which tool is used to take accurate body measurements? / शरीर का सही नाप लेने के लिए किस टूल का उपयोग होता है?",
+    "choices": [
+      "Measuring Tape / Inch Tape (इंच टेप)",
+      "Hammer (हथौड़ा)",
+      "Seam Ripper (सीम रिपर)",
+      "Thimble (अंगुस्ताना)"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "How many inches are there in 1 Foot on a measuring tape? / इंच टेप में 1 फुट (Foot) में कितने इंच होते हैं?",
+    "choices": [
+      "10 inches",
+      "12 inches (12 इंच)",
+      "16 inches",
+      "24 inches"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Which tool is used to mark cutting lines on fabric? / कपड़े पर कटिंग के निशान लगाने के लिए किसका उपयोग होता है?",
+    "choices": [
+      "Bobbin",
+      "Screwdriver",
+      "Tailor’s Chalk (टेलर चॉक)",
+      "Oil can"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Which tool helps safely open/remove unwanted stitches? / गलत या अनचाही सिलाई खोलने के लिए किस टूल का उपयोग होता है?",
+    "choices": [
+      "Measuring tape",
+      "Iron",
+      "Spool pin",
+      "Seam Ripper (सीम रिपर / उधेड़ने वाला)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "What should fabric scissors (shears) NEVER be used to cut? / कपड़े काटने वाली कैंची से क्या कभी नहीं काटना चाहिए?",
+    "choices": [
+      "Cotton cloth",
+      "Paper or cardboard (कागज़ या गत्ता)",
+      "Silk cloth",
+      "Lining fabric"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Where should straight pins be safely kept while sewing? / सिलाई करते समय पिन को सुरक्षित कहां रखना चाहिए?",
+    "choices": [
+      "On chair",
+      "In your mouth",
+      "In a Pin Cushion (पिन कुशन में)",
+      "Scattered on floor"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Which protective tool is worn on the finger during hand sewing? / हाथ से सिलाई करते समय उंगली को बचाने के लिए क्या पहनते हैं?",
+    "choices": [
+      "Cufflink",
+      "Zipper",
+      "Buckle",
+      "Thimble (अंगुस्ताना)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Which ruler helps draw accurate 90-degree corners on patterns? / पैटर्न पर 90 डिग्री का सही कोना बनाने के लिए किसका उपयोग होता है?",
+    "choices": [
+      "L-Square Scale (एल-स्क्वायर स्केल)",
+      "Thread reel",
+      "Bobbin case",
+      "Needle threader"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Which tool helps draw smooth curved armholes and necklines? / आर्महोल और गले की गोलाई बनाने के लिए किसका उपयोग होता है?",
+    "choices": [
+      "Hammer",
+      "Brush",
+      "French Curve (फ्रेंच कर्व)",
+      "Compass"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "What should you ensure about the measuring tape when measuring chest/waist? / सीना या कमर नापते समय इंच टेप कैसा होना चाहिए?",
+    "choices": [
+      "Pulled too hard",
+      "Folded",
+      "Twisted tightly",
+      "Flat, level, and not twisted (सीधा और समतल, मुड़ा न हो)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Why do tailors keep 1–2 fingers ease while taking body measurements? / शरीर का नाप लेते समय 1-2 उंगली ढील (Ease) क्यों रखते हैं?",
+    "choices": [
+      "For comfortable movement and breathing (आराम से पहनने व चलने के लिए)",
+      "To waste cloth",
+      "By mistake",
+      "For ironing"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "How many centimeters approximately equal 1 inch? / 1 इंच में लगभग कितने सेंटीमीटर होते हैं?",
+    "choices": [
+      "1.5 cm",
+      "2.54 cm",
+      "5.0 cm",
+      "10 cm"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Which tool transfers pattern markings onto fabric using tracing paper? / ट्रेसिंग पेपर की मदद से निशान उतारने के लिए किस टूल का उपयोग होता है?",
+    "choices": [
+      "Pin cushion",
+      "Iron",
+      "Seam ripper",
+      "Tracing Wheel (ट्रेसिंग व्हील)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Where should every customer’s measurements be recorded? / ग्राहक का नाप कहाँ लिखना चाहिए?",
+    "choices": [
+      "In a measurement book/chart with name and date (नाप की कॉपी में नाम और तारीख सहित)",
+      "On scrap paper thrown away",
+      "On wall",
+      "Forget in mind"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Why are bent-handle dressmaker shears useful for cutting fabric? / कपड़े काटने वाली कैंची का हैंडल थोड़ा मुड़ा हुआ क्यों होता है?",
+    "choices": [
+      "For holding pins",
+      "Lets fabric lie flat on table while cutting (कपड़ा टेबल पर सपाट रहता है)",
+      "Looks fancy only",
+      "Cuts metal"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Which measurement is taken around the fullest part of the upper torso? / ऊपरी शरीर के सबसे उभरे हिस्से का नाप क्या कहलाता है?",
+    "choices": [
+      "Cuff",
+      "Waist",
+      "Chest / Bust (सीना / बस्ट)",
+      "Ankle"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "Which measurement runs from shoulder tip down to wrist? / कंधे की नोक से कलाई तक का नाप क्या कहलाता है?",
+    "choices": [
+      "Sleeve Length (आस्तीन की लंबाई)",
+      "Hem width",
+      "Hip",
+      "Neck depth"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "How should scissors be stored when not in use? / इस्तेमाल न होने पर कैंची को कैसे रखना चाहिए?",
+    "choices": [
+      "Open blades facing up",
+      "Blades closed safely in a box/pouch (ब्लेड बंद करके सुरक्षित जगह)",
+      "On a wet cloth",
+      "Under sewing foot"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "What is a Needle Threader used for? / नीडल थ्रेडर का उपयोग किसलिए होता है?",
+    "choices": [
+      "Oiling machine",
+      "Cutting cloth",
+      "Passing thread easily through the needle eye (सुई में आसानी से धागा डालने)",
+      "Pressing seams"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Measurements & Tools",
+    "prompt": "How many inches are in half an inch + half an inch? / आधा इंच और आधा इंच मिलकर कितना होता है?",
+    "choices": [
+      "2 inches",
+      "3/4 inch",
+      "1/4 inch",
+      "1 Full Inch (1 पूरा इंच)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "Which small metal spool holds the lower thread inside the machine? / मशीन में नीचे का धागा किस छोटी फिरकी में भरा जाता है?",
+    "choices": [
+      "Spool Pin",
+      "Bobbin (बॉबिन)",
+      "Presser Foot",
+      "Flywheel"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "Which part holds the fabric flat down against the feed dog while sewing? / सिलाई के समय कपड़े को नीचे दबाकर कौन रखता है?",
+    "choices": [
+      "Hand Wheel",
+      "Bobbin Winder",
+      "Presser Foot (प्रेशर फुट)",
+      "Spool Pin"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "Which toothed part underneath moves the fabric forward stitch by stitch? / सिलाई के समय कपड़े को आगे बढ़ाने वाला दांतेदार हिस्सा क्या कहलाता है?",
+    "choices": [
+      "Needle Bar",
+      "Tension Dial",
+      "Thread Guide",
+      "Feed Dog (फ़ीड डॉग)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "In which direction should the hand wheel (flywheel) normally be turned? / मशीन का हैंड व्हील सामान्यतः किस दिशा में घुमाना चाहिए?",
+    "choices": [
+      "Towards yourself (अपनी ओर)",
+      "Back and forth fast",
+      "Never touch it",
+      "Away from you"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "What controls how tight or loose the upper thread pulls? / ऊपर के धागे का खिंचाव (Tension) किससे नियंत्रित होता है?",
+    "choices": [
+      "Presser foot lifter",
+      "Power switch",
+      "Tension Regulator / Dial (टेंशन डायल)",
+      "Feed dog"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "Which control locks the start and end of a seam by sewing backwards? / सिलाई को पक्का करने के लिए पीछे की ओर सिलाई किससे होती है?",
+    "choices": [
+      "Bobbin winder",
+      "Spool pin",
+      "Light switch",
+      "Reverse Stitch Lever (रिवर्स लीवर)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "What should you do if a sewing needle becomes bent or blunt? / सुई मुड़ने या भोथरी होने पर क्या करना चाहिए?",
+    "choices": [
+      "Replace it with a new matching needle (नई सही सुई लगाएं)",
+      "Hit it with hammer",
+      "Add extra oil",
+      "Keep sewing fast"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "Why must a sewing machine be oiled regularly? / सिलाई मशीन में नियमित तेल (Oiling) क्यों डालते हैं?",
+    "choices": [
+      "Makes cloth wet",
+      "Keeps moving parts smooth and prevents rust/noise (पुर्ज़े स्मूथ चलते हैं व जंग नहीं लगती)",
+      "Changes stitch color",
+      "Cuts thread"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "After oiling the machine, what should you sew before stitching a real garment? / मशीन में तेल डालने के बाद असली कपड़ा सिलने से पहले क्या करें?",
+    "choices": [
+      "Iron the machine",
+      "Wash with water",
+      "Start white shirt directly",
+      "Sew a scrap cloth piece to absorb excess oil (रद्दी कपड़े पर सिलाई चलाएं)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "Which part holds the main thread reel on top of the machine? / मशीन के ऊपर धागे की गिट्टी (Reel) किस पर लगाई जाती है?",
+    "choices": [
+      "Spool Pin (स्पूल पिन)",
+      "Feed dog",
+      "Bobbin case",
+      "Needle plate"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "What holds the bobbin inside the lower compartment of the machine? / मशीन के नीचे बॉबिन को किसमें रखा जाता है?",
+    "choices": [
+      "Presser foot",
+      "Bobbin Case (बॉबिन केस)",
+      "Spool pin",
+      "Flywheel"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "What happens if the bobbin is wound loosely or unevenly? / यदि बॉबिन में धागा ढीला या असमान भरा हो तो क्या होगा?",
+    "choices": [
+      "Cleaner cloth",
+      "Perfect stitches",
+      "Loops, tangles, or skipped stitches (सिलाई में गुच्छे या टांके छूट सकते हैं)",
+      "Faster motor"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "Before pulling finished fabric out of the needle area, what should you raise? / कपड़ा बाहर निकालने से पहले क्या ऊपर उठाना चाहिए?",
+    "choices": [
+      "Presser Foot and Needle (प्रेशर फुट और सुई)",
+      "Bobbin case",
+      "Table",
+      "Feed dog"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "What causes thread to break repeatedly while sewing? / सिलाई करते समय बार-बार धागा टूटने का मुख्य कारण क्या हो सकता है?",
+    "choices": [
+      "Sharp scissors",
+      "Wrong threading or too tight tension (गलत धागा डालना या ज़्यादा टेंशन)",
+      "Clean desk",
+      "Good lighting"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "For thick fabric like denim/canvas, which needle size is better? / मोटे कपड़े (जैसे डेनिम) के लिए कैसी सुई चाहिए?",
+    "choices": [
+      "Hand embroidery needle",
+      "Very thin size 9",
+      "Thicker sturdy needle like size 16/18 (मोटी सुई नंबर 16/18)",
+      "Broken needle"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "What should you always do before cleaning or changing the needle on an electric machine? / इलेक्ट्रिक मशीन साफ करने या सुई बदलने से पहले क्या करें?",
+    "choices": [
+      "Keep speed high",
+      "Pour water",
+      "Press foot pedal",
+      "Switch OFF and unplug power (स्विच ऑफ और प्लग निकालें)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "How do you adjust stitch size from small tight stitches to long basting stitches? / टांके को छोटा या बड़ा करने के लिए किसका उपयोग होता है?",
+    "choices": [
+      "Chalk",
+      "Stitch Length Dial (स्टिच लेंथ डायल)",
+      "Spool pin",
+      "Thimble"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "What accumulates under the needle plate and should be brushed out regularly? / सुई प्लेट के नीचे क्या जमा होता है जिसे ब्रश से साफ करना चाहिए?",
+    "choices": [
+      "Glue",
+      "Paper",
+      "Lint and dust (रोएं और धूल)",
+      "Water"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "What is used to test stitch tension before sewing the actual garment? / असली कपड़ा सिलने से पहले टांके की जांच किस पर करनी चाहिए?",
+    "choices": [
+      "Your hand",
+      "Plastic cover",
+      "Paper only",
+      "A matching scrap piece of fabric (उसी कपड़े के रद्दी टुकड़े पर)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Sewing Machine Basics",
+    "prompt": "Which needle number is commonly used for medium cotton fabrics? / सामान्य कॉटन कपड़े के लिए कौन-सा सुई नंबर आम है?",
+    "choices": [
+      "Size 14 (नंबर 14)",
+      "Size 5",
+      "Size 30",
+      "Size 100"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What is temporary large hand stitching used to hold pieces before final sewing called? / पक्की सिलाई से पहले कपड़े को अस्थायी रूप से जोड़ने वाला बड़ा टांका क्या कहलाता है?",
+    "choices": [
+      "Overlock",
+      "Darning",
+      "Basting / Tack (कच्चा टांका)",
+      "Hemming"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "Which hand stitch is used neatly to finish folded hems (like kurti/trouser bottom)? / कपड़े के मोड़े हुए किनारे (तुरपाई) के लिए कौन-सा हाथ का टांका उपयोग होता है?",
+    "choices": [
+      "Chain stitch",
+      "Running machine stitch",
+      "Buttonhole",
+      "Hemming Stitch (तुरपाई / हेमिंग)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "Which hand stitch is the strongest basic stitch for repairing torn seams by hand? / हाथ से मजबूत सिलाई या फटी सीम ठीक करने के लिए सबसे मजबूत टांका कौन-सा है?",
+    "choices": [
+      "Backstitch (बैकस्टिच / बखिया)",
+      "Single knot",
+      "Pinning",
+      "Loose basting"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What is repairing a small tear or hole in fabric by weaving threads called? / कपड़े के छोटे छेद या फटे भाग को धागे से बुनकर ठीक करने को क्या कहते हैं?",
+    "choices": [
+      "Cutting",
+      "Darning (रफू करना)",
+      "Basting",
+      "Pleating"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What is the simplest up-and-down hand stitch used for gathering or light seams? / सबसे सरल ऊपर-नीचे जाने वाला टांका कौन-सा है?",
+    "choices": [
+      "Zipper stitch",
+      "Overlock",
+      "Cross stitch",
+      "Running Stitch (रनिंग स्टिच / सादा टांका)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What is Seam Allowance? / सीम अलाउंस (Seam Allowance) क्या होता है?",
+    "choices": [
+      "Extra fabric width kept between stitching line and cut edge (सिलाई और किनारे के बीच छोड़ा अतिरिक्त कपड़ा)",
+      "Lost thread",
+      "Iron heat",
+      "Button size"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "Why do we sew curved seams and then make tiny snips (clipping) inside the allowance? / गोलाई वाली सिलाई में छोटे कट (Clipping) क्यों लगाते हैं?",
+    "choices": [
+      "To ruin cloth",
+      "So the curve turns smoothly without puckering (ताकि गोलाई बिना सिकुड़े साफ पलटे)",
+      "To widen garment",
+      "To break thread"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "Which stitch prevents raw fabric edges from fraying (threads coming out)? / कपड़े के खुले किनारे से धागे निकलने से बचाने के लिए कौन-सा टांका करते हैं?",
+    "choices": [
+      "Gathering",
+      "Tacking",
+      "Overcasting / Overlock (इंटरलॉक / ओवरकास्टिंग)",
+      "Basting"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "How should beginners practice sewing straight lines on a machine? / नए छात्रों को मशीन पर सीधी सिलाई का अभ्यास कैसे करना चाहिए?",
+    "choices": [
+      "On lined/ruled paper without thread first (पहले बिना धागे के लाइनदार कागज़ पर)",
+      "With eyes closed",
+      "At maximum speed",
+      "On expensive silk first"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What should you do with temporary basting (कच्चा टांका) after final stitching? / पक्की सिलाई के बाद कच्चा टांका (Basting) का क्या करना चाहिए?",
+    "choices": [
+      "Keep forever",
+      "Remove gently with a seam ripper (सावधानी से हटा दें)",
+      "Iron over it hard",
+      "Glue it"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What is the standard home sewing machine stitch called? / सामान्य सिलाई मशीन से बनने वाली सिलाई क्या कहलाती है?",
+    "choices": [
+      "Embroidery",
+      "Knitting",
+      "Lockstitch (लॉकस्टिच)",
+      "Chain stitch"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "Why should thread color match the fabric color for basic seams? / सामान्य सिलाई में धागे का रंग कपड़े से क्यों मिलना चाहिए?",
+    "choices": [
+      "Machine runs only on matching color",
+      "Saves oil",
+      "Makes cloth heavier",
+      "So stitches blend cleanly and look neat (सिलाई साफ और सुंदर दिखती है)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What happens if you pull fabric hard from behind while machine sewing? / सिलाई करते समय पीछे से कपड़ा ज़ोर से खींचने पर क्या होता है?",
+    "choices": [
+      "Cloth shrinks",
+      "Needle may bend or break and stitches stretch (सुई टूट सकती है और टांके खराब होते हैं)",
+      "Stitch gets stronger",
+      "Machine oils itself"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "Which stitch keeps folds invisible from the outside of a garment? / बाहर से सिलाई न दिखने देने के लिए कौन-सा टांका उपयोग होता है?",
+    "choices": [
+      "Zigzag on front",
+      "Running stitch",
+      "Blind / Slip Hem Stitch (अदृश्य तुरपाई)",
+      "Big basting"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What should you do at the start and end of a machine seam so it doesn’t unravel? / सिलाई न खुले इसके लिए शुरुआत और अंत में क्या करते हैं?",
+    "choices": [
+      "Use no thread",
+      "Leave needle inside",
+      "Cut thread close immediately",
+      "Backstitch 2–3 stitches (2-3 टांके रिवर्स/पक्के करें)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "How are tiny gathers/frills created cleanly on fabric? / कपड़े में छोटी चुन्नट (Gathers) कैसे बनाई जाती हैं?",
+    "choices": [
+      "By sewing a long running stitch and pulling bobbin thread gently (लंबा टांका चलाकर धागा हल्के खींचने से)",
+      "By cutting holes",
+      "By ironing flat",
+      "By using chalk"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What does \"Pressing a seam open\" mean? / सिलाई को खोलकर प्रेस करने का क्या मतलब है?",
+    "choices": [
+      "Washing the cloth",
+      "Removing stitches",
+      "Folding seam allowances flat on both sides with an iron (दोनों तरफ का मार्जिन प्रेस से सपाट बैठाना)",
+      "Tearing the seam"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "Before turning a stitched square collar/corner right-side out, what should you trim carefully? / चौकोर कोना पलटने से पहले कोने का अतिरिक्त मार्जिन क्या करते हैं?",
+    "choices": [
+      "Cut across the stitch",
+      "Add extra glue",
+      "Tie a knot",
+      "Trim corner diagonally without cutting stitch (सिलाई बचाकर तिरछा छांटना)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "When hand sewing, how long should a single thread length ideally be? / हाथ से सिलाई करते समय धागे की लंबाई कितनी रखनी बेहतर है?",
+    "choices": [
+      "Arm/elbow length (~45–60 cm) so it doesn’t tangle (कोहनी बराबर ताकि उलझे नहीं)",
+      "5 cm",
+      "10 meters",
+      "3 meters long"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Basic Hand & Machine Stitches",
+    "prompt": "What is a Dart in garment construction? / कपड़ों की सिलाई में डार्ट (Dart / प्लेट) क्या होता है?",
+    "choices": [
+      "A fabric stain",
+      "A stitched fold tapering to a point to give body shape/fit (फिटिंग देने के लिए तिरछी सिली हुई प्लेट)",
+      "A type of button",
+      "A scissor screw"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "What is the finished, tightly woven edge along the length of fabric called? / कपड़े के दोनों तरफ के पक्के बुने हुए किनारे को क्या कहते हैं?",
+    "choices": [
+      "Dart",
+      "Hem",
+      "Bias",
+      "Selvedge (किनारी / सेल्वेज)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "Which direction of woven fabric has the most natural stretch? / बुने हुए कपड़े की किस दिशा में सबसे ज़्यादा खिंचाव होता है?",
+    "choices": [
+      "Bias / 45-degree diagonal (तिरछी / बायस दिशा)",
+      "Selvedge edge",
+      "Paper pattern",
+      "Lengthwise grain"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "Why should 100% cotton fabric often be pre-washed before cutting? / कटिंग से पहले कॉटन का कपड़ा क्यों धोया/सिकोड़ा जाता है?",
+    "choices": [
+      "To remove color completely",
+      "So shrinkage happens before stitching, not after (ताकि सिलाई के बाद कपड़ा छोटा न पड़े)",
+      "To tear it",
+      "To make it dirty"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "What should you do if fabric has wrinkles before laying out patterns? / पैटर्न रखने से पहले कपड़े में सिलवटें हों तो क्या करें?",
+    "choices": [
+      "Fold it smaller",
+      "Cut over wrinkles",
+      "Iron/press the fabric smooth first (पहले प्रेस करके सीधा करें)",
+      "Pull tightly with hands"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "On which side of the fabric should tailor’s chalk lines normally be marked? / कपड़े पर चॉक के निशान सामान्यतः किस तरफ लगाने चाहिए?",
+    "choices": [
+      "Wrong/Back side of the fabric (कपड़े की उल्टी तरफ)",
+      "On the table",
+      "Never mark",
+      "Right/Front side heavily"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "How do you identify the Right Side vs Wrong Side of printed cloth? / प्रिंटेड कपड़े में सीधी (Right) और उल्टी (Wrong) साइड कैसे पहचानें?",
+    "choices": [
+      "Only by weight",
+      "Print is brighter and clearer on the Right Side (सीधी तरफ प्रिंट ज़्यादा साफ व चमकदार होता है)",
+      "Wrong side is always shinier",
+      "No difference ever"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "Which natural fiber fabric is breathable and easy for beginners to sew? / कौन-सा प्राकृतिक कपड़ा हवादार और नए छात्रों के सिलने में सबसे आसान होता है?",
+    "choices": [
+      "Thick leather",
+      "Slippery satin",
+      "Cotton (सूती / कॉटन)",
+      "Plastic sheet"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "When laying paper pattern pieces on fabric, which pieces are placed first? / कपड़े पर पैटर्न रखते समय पहले कौन-से टुकड़े रखने चाहिए?",
+    "choices": [
+      "Scraps",
+      "Pins",
+      "Smallest buttons",
+      "Largest pattern pieces first (सबसे बड़े पैटर्न के हिस्से पहले)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "Why should you avoid lifting fabric high off the table while cutting? / कटिंग करते समय कपड़े को टेबल से ज़्यादा ऊपर क्यों नहीं उठाना चाहिए?",
+    "choices": [
+      "Needle breaks",
+      "It shifts layers and ruins cutting accuracy (कपड़े की परत खिसकने से कटिंग बिगड़ सकती है)",
+      "Scissors get heavier",
+      "Chalk disappears"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "What does \"Cut on Fold\" on a paper pattern mean? / पैटर्न पर \"Cut on Fold\" का क्या अर्थ है?",
+    "choices": [
+      "Cut diagonally",
+      "Cut along the fold line",
+      "Place that pattern edge against the folded edge of fabric (उस किनारे को कपड़े के मुड़े भाग पर रखें)",
+      "Fold paper 5 times"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "What is Lining (अस्तर) used for inside garments? / कपड़ों के अंदर अस्तर (Lining) क्यों लगाया जाता है?",
+    "choices": [
+      "To make clothes itchy",
+      "To hide buttons",
+      "Only for curtains",
+      "Comfort, neatness, strength, and opacity (आराम, सफाई, मजबूती और पारदर्शिता रोकने के लिए)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "What are lengthwise threads in woven cloth called? / बुने हुए कपड़े में लंबाई के धागों को क्या कहते हैं?",
+    "choices": [
+      "Warp / Lengthwise Grain (ताना)",
+      "Weft",
+      "Bias",
+      "Chalk"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "What are crosswise threads running perpendicular to selvedge called? / किनारी के आड़े चलने वाले धागों को क्या कहते हैं?",
+    "choices": [
+      "Dart",
+      "Warp",
+      "Weft / Crosswise Grain (बाना)",
+      "Selvedge"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "Before cutting cloth, what should you check the fabric for? / कपड़ा काटने से पहले उसकी क्या जांच करनी चाहिए?",
+    "choices": [
+      "Price of scissors",
+      "Chair height",
+      "Room paint",
+      "Holes, weaving flaws, or stains (कटा-फटा, दाग या बुनाई की खराबी)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "What is a Paper Pattern? / पेपर पैटर्न क्या होता है?",
+    "choices": [
+      "A cardboard/paper template of garment parts (कपड़े के हिस्सों का कागज़ी सांचा)",
+      "A newspaper ad",
+      "A bill book",
+      "A sewing oil bottle"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "Why are small notches marked on pattern edges? / पैटर्न के किनारों पर छोटे निशान (Notches) क्यों लगाए जाते हैं?",
+    "choices": [
+      "To tear fabric",
+      "To match front, back, and sleeve pieces accurately while sewing (सिलाई में हिस्सों को सही जोड़ने के लिए)",
+      "By mistake",
+      "For decoration"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "What happens if a pattern is cut without grainline alignment? / ग्रेनलाइन के बिना तिरछा कपड़ा काटने से क्या समस्या हो सकती है?",
+    "choices": [
+      "Stitching disappears",
+      "Color fades",
+      "Tape shrinks",
+      "Garment may twist or hang unevenly (कपड़ा पहनने पर टेढ़ा या खिंचा हुआ दिख सकता है)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "Which interfacing (बकरम / फ्यूज़िंग) adds stiffness to collars and cuffs? / कॉलर और कफ को कड़ा और सीधा रखने के लिए क्या लगाते हैं?",
+    "choices": [
+      "Buckram / Fusible Interfacing (बकरम / चिपकने वाला पेस्टिंग)",
+      "Thin thread",
+      "Chalk powder",
+      "Cotton wool"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "When pinning a paper pattern onto fabric, pins should lie? / पैटर्न पर पिन लगाते समय पिन कैसे रखनी चाहिए?",
+    "choices": [
+      "Outside the cloth",
+      "Flat along the fabric inside the edge (कपड़े पर सपाट अंदर की तरफ)",
+      "Standing vertically up",
+      "Broken in half"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Fabric & Pattern Basics",
+    "prompt": "What should you do with usable leftover fabric scraps? / कटिंग के बाद बचे अच्छे कतरन (Scraps) का क्या करें?",
+    "choices": [
+      "Put in machine oil",
+      "Throw on floor",
+      "Use them to test stitches, piping, or patchwork (सिलाई जांच, पाइपिंग या पैचवर्क के लिए रखें)",
+      "Burn them indoors"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "How should buttonholes align with buttons on a shirt/blouse? / शर्ट या ब्लाउज में काज और बटन कैसे होने चाहिए?",
+    "choices": [
+      "Aligned evenly in spacing and position (बराबर दूरी और बिल्कुल सीध में)",
+      "Only at bottom",
+      "Sideways",
+      "Randomly spaced"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "Before ironing synthetic/polyester fabric, what should the iron heat be? / सिंथेटिक या पॉलिएस्टर कपड़े पर प्रेस करते समय आयरन का तापमान कैसा हो?",
+    "choices": [
+      "Maximum burning heat",
+      "Low to medium heat setting (कम या मध्यम तापमान)",
+      "Wet oil heat",
+      "No setting needed"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "Why is pressing each seam during stitching better than pressing only at the end? / केवल अंत के बजाय सिलाई के हर चरण में प्रेस करना बेहतर क्यों है?",
+    "choices": [
+      "Breaks needles",
+      "Wastes time",
+      "Gives crisp professional shape and accurate seam alignment (फिनिशिंग और आकार बिल्कुल साफ बनता है)",
+      "Burns cloth"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "What is checking the finished garment for loose threads, crooked seams, and measurements called? / तैयार कपड़े में धागे, सिलाई और नाप की जांच करने को क्या कहते हैं?",
+    "choices": [
+      "Basting",
+      "Oiling",
+      "Weaving",
+      "Quality Inspection / Checking (क्वालिटी जांच)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "What must you NEVER put inside your mouth while tailoring? / सिलाई करते समय मुंह में क्या कभी नहीं दबाना चाहिए?",
+    "choices": [
+      "Water",
+      "Pins or sewing needles (पिन या सुई)",
+      "A spoon",
+      "Nothing"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "Where should your fingers stay when stitching on a sewing machine? / मशीन चलाते समय उंगलियां कहाँ रखनी चाहिए?",
+    "choices": [
+      "Inside bobbin case",
+      "Right under the moving needle",
+      "Safely to the sides of the presser foot (प्रेशर फुट के दोनों तरफ सुरक्षित दूरी पर)",
+      "Touching flywheel teeth"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "Why is good lighting essential at a tailoring table? / सिलाई टेबल पर अच्छी रोशनी क्यों ज़रूरी है?",
+    "choices": [
+      "Warms fabric",
+      "Changes color",
+      "Sharpens blades",
+      "Protects eyesight and ensures accurate stitching (आंखों की सुरक्षा और सही सिलाई के लिए)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "What should you check after stitching a zipper into a skirt or pouch? / ज़िप लगाने के बाद क्या जांचना ज़रूरी है?",
+    "choices": [
+      "That zipper opens and closes smoothly without catching fabric (ज़िप बिना अटके आसानी से खुले-बंद हो)",
+      "Throw away pull tab",
+      "Sew over metal teeth",
+      "Cut zipper short"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "Which type of fastener has two halves that snap together (used on baby clothes/blouses)? / दो हिस्सों वाला दबाकर बंद होने वाला बटन क्या कहलाता है?",
+    "choices": [
+      "Buckle",
+      "Hook and Eye",
+      "Snap / Press Button (टिच बटन)",
+      "Safety pin"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "Why should thread ends be trimmed cleanly after finishing a garment? / कपड़ा सिलने के बाद बाहर निकले धागे क्यों काट देने चाहिए?",
+    "choices": [
+      "Makes seams open",
+      "Removes color",
+      "Shrinks cloth",
+      "Gives clean, neat finished appearance (कपड़ा साफ और तैयार दिखता है)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "What should you do immediately if machine oil spills on the floor? / फर्श पर मशीन का तेल गिर जाए तो तुरंत क्या करना चाहिए?",
+    "choices": [
+      "Wipe it clean immediately so nobody slips (तुरंत साफ करें ताकि कोई फिसले नहीं)",
+      "Cover with cloth",
+      "Ignore it",
+      "Leave it wet"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "How do you check symmetry of shirt sleeves or collar points? / आस्तीन या कॉलर दोनों तरफ बराबर हैं या नहीं, कैसे जांचते हैं?",
+    "choices": [
+      "Cut after ironing",
+      "Fold garment cleanly down center and match both sides (बीच से मोड़कर दोनों तरफ मिलाकर)",
+      "Guess from distance",
+      "Only check left side"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "What should you check on an electric iron cord before plugging it in? / इलेक्ट्रिक प्रेस का प्लग लगाने से पहले तार में क्या देखना चाहिए?",
+    "choices": [
+      "Color of handle",
+      "Weight of chalk",
+      "Length of tape",
+      "That cord is intact with no exposed/damaged wires (तार कटा या क्षतिग्रस्त न हो)"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "What happens if you leave a hot iron resting flat on fabric? / गर्म प्रेस को कपड़े पर एक जगह टिकाकर छोड़ देने से क्या होगा?",
+    "choices": [
+      "Cloth gets scorched or burnt (कपड़ा झुलस या जल सकता है)",
+      "Stitch tightens",
+      "Color brightens",
+      "Oil dries"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "Where should dropped pins or broken needle pieces be disposed of? / टूटी सुई या गिरी पिन को कहाँ फेंकना चाहिए?",
+    "choices": [
+      "On open floor",
+      "Wrapped safely in paper/container in trash (कागज़/डिब्बे में लपेटकर सुरक्षित डस्टबिन में)",
+      "Inside fabric folds",
+      "On chair"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "Which sitting habit prevents back and neck pain during long tailoring work? / लंबे समय तक सिलाई करते समय कमर और गर्दन दर्द से बचने के लिए क्या सही है?",
+    "choices": [
+      "Lying down",
+      "Hunching completely over table",
+      "Sitting upright at proper chair height and taking stretch breaks (सीधे बैठना व बीच में स्ट्रेच करना)",
+      "Standing on one foot"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "What is a Hook and Eye fastener commonly used for? / हुक और आई (Hook & Eye) का उपयोग सामान्यतः किसलिए होता है?",
+    "choices": [
+      "Holding waistband, neck, or blouse closures securely (कमरबंद, गले या ब्लाउज बंद करने में)",
+      "Cutting hems",
+      "Measuring waist",
+      "Oiling machine"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "What should you do when passing closed scissors to another person? / किसी दूसरे व्यक्ति को कैंची देते समय कैसे पकड़ाना चाहिए?",
+    "choices": [
+      "Blades pointing toward them",
+      "Closed blades with handle facing the receiver (ब्लेड बंद और हैंडल उनकी तरफ करके)",
+      "Throw it across table",
+      "Hold only sharp tip"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "Before delivering a garment to a customer, what final check is best? / ग्राहक को सिला हुआ कपड़ा देने से पहले अंतिम जांच क्या है?",
+    "choices": [
+      "Leave chalk marks",
+      "Leave pins inside",
+      "Compare finished measurements against customer measurement slip (ग्राहक के नाप से तैयार कपड़ा मिलान करना)",
+      "Skip checking"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "topic": "Finishing, Quality & Workshop Safety",
+    "prompt": "What should be done at the end of a tailoring practical class? / टेलरिंग प्रैक्टिकल क्लास खत्म होने पर क्या करना चाहिए?",
+    "choices": [
+      "Pour oil on desk",
+      "Leave iron ON",
+      "Leave needles and threads scattered",
+      "Unplug equipment, organize tools, and clean workspace (उपकरण बंद व समेटकर जगह साफ करें)"
+    ],
+    "correctIndex": 3
+  }
+]

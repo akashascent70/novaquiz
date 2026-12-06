@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 42" width="185" height="38" role="img" aria-label="QuizSthal — Learn. Practice. Achieve.">
+  <rect x="2" y="4" width="34" height="34" rx="9" fill="#172B4D"/>
+  <path d="M13 15h8a5.5 5.5 0 0 1 0 11h-8a5.5 5.5 0 0 1 0-11z" fill="none" stroke="#FFFFFF" stroke-width="2.75"/>
+  <path d="M20 23.5l5 5" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="26.5" cy="14.5" r="2.2" fill="#0F766E"/>
+  <text x="45" y="22.5" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18.5" font-weight="800" letter-spacing="-0.02em" fill="#172B4D">Quiz<tspan fill="#0F766E">Sthal</tspan></text>
+  <text x="45" y="34.5" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.06em" fill="#667085">LEARN · PRACTICE · ACHIEVE</text>
+</svg>

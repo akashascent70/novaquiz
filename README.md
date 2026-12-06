@@ -1,38 +1,36 @@
-# NovaQuiz – Free Online Quiz & Practice Tests
+# QuizSthal — Learn. Practice. Achieve.
 
-Created by **Kuldeep Kumar Yadav** for **RMBJS Computer Training Center**, **NovaQuiz** is a fast, mobile-first, SEO-optimized bilingual (English & Hindi) online assessment portal.
+A 100% free, ultra-lightweight educational platform featuring structured `roadmap.sh`-style learning paths in simple Hindi & Hinglish, Student Quizzes, a flagship **30 Days Computer Challenge**, a **Complete MS Office Course**, Student Dashboard, Admin Panel, and downloadable Landscape A4 PDF certificates with public QR verification.
 
-## Tracks & Features
+## Primary Student Sections
 
-- **IT Skills / Computer Skills (`it`)**: 50 bilingual English + Hindi questions across 5 core modules (*Keyboard Shortcuts*, *Computer Fundamentals*, *Internet & Email*, *Hardware & Software*, *MS Office*).
-- **Soft Skills (`soft`)**: Configurable training-center assessment track (starts empty until imported by instructors).
-- **Sample Tailoring (`tailoring`)**: Configurable vocational assessment track (starts empty until imported by instructors).
-- **Persistent Session & Anti-Drop Auto-Resume**: Automatically saves course, question order, current index, answers, marked-for-review flags, and remaining timer across phone calls, refreshes, and Back navigation.
-- **My Daily Activity Dashboard**: Daily streak counter, today's quiz stats, 14-day practice calendar, answer key review, and printable `novaquiz_certificate_<id>.pdf` score cards.
-- **Admin Dashboard & Daily Analytics**: Date/course filters, daily active students, `novaquiz_student_results_<date>.csv` export, JSON question bank import/export (`novaquiz_<course>_questions.json`), optional next-day auto-reset (preserving student records), and Supabase RLS integration.
+1. **Student Quiz (`/quiz/`)**:
+   - Preserves all IT Skills (50 & 100 bilingual questions), Soft Skills (100 questions), and Tailoring (100 questions) banks plus Computer Fundamentals Mock Tests and Course Final Assessments.
+   - Live quiz engine with question palette, countdown timer, mark for review, auto-resume, server-side score calculation (`submit-quiz-attempt`), and answer review.
+2. **Learning Path (`/learn/`)**:
+   - **Computer Basics: Zero to Hero** (`/learn/computer-basics/`, 7 modules, 18 lessons + Final Exam)
+   - **30 Days Computer Challenge** (`/learn/30-days-challenge/`, 4 weeks, 30 sequential days with anti-cheat verification + Day 30 Final Exam)
+   - **Complete MS Office Course** (`/learn/ms-office/`, Word, Excel, PowerPoint — 24 practical lessons + Final Exam)
+   - **Other Existing Courses** (`/learn/other-courses/`, IT Skills, Soft Skills, Tailoring, Typing Mastery, Digital Literacy)
 
-## Project Structure
+## Certificates & Public Verification
 
-- `/` (`index.html`), `/it-skills-quiz/`, `/soft-skills-quiz/`, `/sample-tailoring-quiz/`, `/study-guide/`, `/404.html`
-- `assets/css/novaquiz.css` — Compiled & minified Tailwind CSS + custom rules (no CDN bloat)
-- `assets/js/novaquiz-core.js` — Pure scoring, storage migration (`rmbjs_quiz_github_v3` → `novaquiz_app_state_v1`), streak & analytics logic
-- `assets/js/novaquiz-questions-it.js` — 50 bilingual IT Skills questions
-- `assets/js/novaquiz-app.js` — Quiz engine, session resilience, Daily Activity & Admin UI
-- `assets/js/novaquiz-supabase.js` — Optional authenticated Supabase REST & Edge Function integration
-- `supabase/schema.sql`, `supabase/migrations/`, `supabase/functions/submit-quiz-attempt/` — Secure Postgres/RLS & Edge Function backend
+- Landscape A4 PDF certificates generated client-side with `jsPDF` + `qrcode-generator` (lazy-loaded on demand) featuring unique `QS-YYYY-NNNNNN` IDs and scannable QR codes.
+- Public verification at `/verify/` and `/verify/<certificate_id>` showing Certificate ID, Student Name, Course Name, Issue Date, Score/Grade, and Status (`Valid` or `Revoked`) with zero PII exposure.
 
-## Local Development & Tests
+## 100% Free Hosting & Deployment Architecture
+
+- **Source Control Only:** GitHub (`https://github.com/akashascent70/quizsthal`) — NOT hosted on GitHub Pages.
+- **Hosting + Free SSL + Custom-Domain Ready:** Cloudflare Pages (`quizsthal.pages.dev`) driven by `SITE_URL` environment variable (`_headers` + `_redirects`).
+- **Database, Auth & Serverless Functions:** Supabase Free (PostgreSQL + Auth + RLS + Deno Edge Functions in `supabase/`).
+
+## Build & QA Commands
 
 ```bash
 npm install
-npm run build      # Compiles & minifies assets/css/novaquiz.css
-npm run test:unit  # Runs Node unit tests
-npm run test:seo   # Audits links, canonicals, sitemap.xml, robots.txt, JSON-LD, secrets
-npm run test:e2e   # Runs Playwright headless Chromium end-to-end suite
+npm run build       # Generates pages, sitemap, robots.txt & compiles quizsthal.css
+npm run test:unit   # Node unit tests (core logic, curriculum integrity, anti-cheat)
+npm run test:seo    # SEO URLs, page metadata, nav structure & security audit
+npm run test:branding # Repository-wide branding audit; reports preserved migration/storage compatibility references
+npm run test:e2e    # Full Playwright E2E suite (desktop + mobile)
 ```
-
-## Security Notes
-
-- Legacy unauthenticated Google Apps Script endpoints (`google_sheets_backend.txt`) have been removed.
-- No default Admin PIN or secret keys exist in client source code.
-- See [`SECURE_BACKEND_SETUP.md`](./SECURE_BACKEND_SETUP.md) to connect Supabase Auth + RLS + Edge Function submissions.

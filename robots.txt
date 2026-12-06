@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
 
-Sitemap: https://akashascent70.github.io/novaquiz/sitemap.xml
+Sitemap: https://quizsthal.pages.dev/sitemap.xml

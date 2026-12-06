@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root-prefix="../../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Course Roadmap & Video Lessons | QuizSthal</title>
+  <meta name="description" content="Watch lazy-loaded Hindi 2D explainer YouTube lessons, read structured theory, practice real tasks, run HTML code exercises, and earn verified QuizSthal certificates." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://quizsthal.pages.dev/learn/course/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="../../site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QuizSthal" />
+  <meta property="og:title" content="Course Roadmap & Video Lessons | QuizSthal" />
+  <meta property="og:description" content="Watch lazy-loaded Hindi 2D explainer YouTube lessons, read structured theory, practice real tasks, run HTML code exercises, and earn verified QuizSthal certificates." />
+  <meta property="og:url" content="https://quizsthal.pages.dev/learn/course/" />
+  <meta property="og:image" content="https://quizsthal.pages.dev/assets/img/og-quizsthal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Course Roadmap & Video Lessons | QuizSthal" />
+  <meta name="twitter:description" content="Watch lazy-loaded Hindi 2D explainer YouTube lessons, read structured theory, practice real tasks, run HTML code exercises, and earn verified QuizSthal certificates." />
+  <meta name="twitter:image" content="https://quizsthal.pages.dev/assets/img/og-quizsthal.png" />
+
+  <link rel="stylesheet" href="../../assets/css/quizsthal.css" />
+  <script defer src="../../assets/js/quizsthal-config.js"></script>
+  <script defer src="../../assets/js/quizsthal-core.js"></script>
+  <script defer src="../../assets/js/quizsthal-supabase.js"></script>
+  <script defer src="../../assets/js/quizsthal-shell.js"></script>
+  <script defer src="../../assets/js/quizsthal-certificate.js"></script>
+  <script defer src="../../assets/js/quizsthal-roadmap.js"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="../../" class="flex items-center gap-2 shrink-0" aria-label="QuizSthal Home">
+        <img src="../../assets/img/quizsthal-logo.svg" alt="QuizSthal — Learn. Practice. Achieve." width="185" height="38" class="h-9 w-auto" />
+      </a>
+
+      <!-- Primary Student Learning Navigation: Strictly TWO Primary Sections -->
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+        <a href="../../quiz/" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">Student Quiz</a>
+        <a href="../../learn/" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-xs">Learning Path</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="qs-header-guest-actions" class="hidden sm:flex items-center gap-2">
+          <a href="../../auth/" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200">Login</a>
+          <a href="../../auth/?mode=register" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white">Register</a>
+        </div>
+
+        <div id="qs-header-student-pill" class="hidden items-center gap-2 pl-2 pr-1.5 py-1 rounded-full bg-indigo-50 border border-indigo-200">
+          <span id="qs-header-student-avatar" class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">QS</span>
+          <a href="../../dashboard/" id="qs-header-student-name" class="text-xs font-bold text-slate-900 max-w-[110px] truncate hover:underline">Student</a>
+          <a href="../../dashboard/" class="px-2 py-1 rounded-full bg-white text-indigo-700 border border-indigo-200 text-[11px] font-semibold">Dashboard</a>
+          <button id="qs-header-logout-btn" type="button" class="px-2 py-1 rounded-full bg-white text-rose-600 border border-rose-200 text-[11px] font-semibold hover:bg-rose-50">Logout</button>
+        </div>
+
+        <button id="qs-mobile-menu-btn" type="button" aria-expanded="false" aria-controls="qs-mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="qs-mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="../../quiz/" class="px-3 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 text-center">Student Quiz</a>
+        <a href="../../learn/" class="px-3 py-2 rounded-lg text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 text-center">Learning Path</a>
+      </div>
+      <div id="qs-mobile-guest-actions" class="grid grid-cols-2 gap-2">
+        <a href="../../auth/" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 text-center">Login</a>
+        <a href="../../auth/?mode=register" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white text-center">Register</a>
+      </div>
+      <div id="qs-mobile-student-actions" class="hidden grid grid-cols-2 gap-2">
+        <a href="../../dashboard/" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white text-center">My Dashboard</a>
+        <button id="qs-mobile-logout-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <div id="rm-course-root" data-course-id="dynamic" data-course-json="" class="space-y-6">
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">QuizSthal Course</span>
+            <h1 id="rm-course-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Loading Course...</h1>
+            <p id="rm-course-subtitle" class="text-sm text-slate-600 mt-1">Loading course modules, video lessons, theory notes, practical tasks, and final assessment.</p>
+          </div>
+          <button id="rm-resume-btn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shrink-0">Resume Learning →</button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+            <span>Roadmap Progress</span>
+            <span id="rm-progress-text">0 / 0 Completed (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="rm-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all" style="width:0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Learning Roadmap</h2>
+            <span class="text-[11px] text-slate-500 font-medium">Static Step-by-Step Path</span>
+          </div>
+          <div id="rm-roadmap-tree" class="space-y-4">
+            <p class="text-sm text-slate-500">Loading roadmap nodes...</p>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 text-white p-4 space-y-3 mt-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Final Assessment &amp; Certificate</div>
+            <p id="rm-cert-hint" class="text-xs text-slate-300 leading-relaxed">Complete required lessons and pass the final exam to unlock your QuizSthal PDF Certificate.</p>
+            <div class="flex flex-wrap gap-2">
+              <a id="rm-final-quiz-link" href="../../quiz/" class="px-3.5 py-2 rounded-lg bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold">Take Final Exam →</a>
+              <button id="rm-claim-cert-btn" type="button" disabled class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-400 text-white text-xs font-bold">Claim PDF Certificate</button>
+            </div>
+          </div>
+        </aside>
+
+        <section id="rm-lesson-reader" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs">
+          <p class="text-sm text-slate-500">Select any unlocked topic node on the roadmap to start reading.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-7 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+      <div>
+        <strong class="text-slate-900">QuizSthal</strong> — Learn. Practice. Achieve.
+        <span class="mx-2 text-slate-300">•</span>
+        <span>100% Free Educational Platform</span>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-4">
+        <a href="../../verify/" class="font-semibold text-indigo-700 hover:underline">Verify Certificate</a>
+        <a href="../../about/" class="hover:text-indigo-600">About</a>
+        <a href="../../contact/" class="hover:text-indigo-600">Contact</a>
+        <a href="../../privacy/" class="hover:text-indigo-600">Privacy Policy</a>
+        <a href="../../terms/" class="hover:text-indigo-600">Terms &amp; Conditions</a>
+        <a href="../../admin/" class="hover:text-indigo-600">Admin</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

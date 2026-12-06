@@ -1,0 +1,582 @@
+{
+  "id": "ms-office",
+  "title": "Complete MS Office Course (Word, Excel & PowerPoint)",
+  "subtitle": "Zero se Office Pro banne ka practical Hindi & Hinglish course — Resume & Letters (Word), Marksheet/Attendance/VLOOKUP/Pivot Tables (Excel) aur Professional Slides (PowerPoint).",
+  "routePath": "learn/ms-office/",
+  "finalQuizId": "ms-office-final",
+  "modules": [
+    {
+      "id": "mso-word",
+      "title": "Module 1: MS Word (Document Mastery)",
+      "lessons": [
+        {
+          "id": "mso-w1",
+          "shortTitle": "Word Interface & Ribbon",
+          "title": "W1: MS Word Interface, Ribbon & Quick Access Toolbar",
+          "objective": "MS Word ke Home, Insert, Layout Tabs, Ribbon, Status Bar aur Document Views ko samajhna.",
+          "intro": "MS Word ek Word Processing software hai jisse letters, resumes, notes, reports aur books likhi jati hain. Upar dikhne wale Ribbon tabs aur neeche dikhne wale Status Bar ko samajhne se aadha kaam aasaan ho jata hai.",
+          "steps": [
+            "MS Word kholkar 'Blank Document' par click karein (Shortcut: Ctrl + N).",
+            "Top bar dekhein: Quick Access Toolbar (Save, Undo, Redo) aur Title Bar.",
+            "Ribbon Tabs: Home (Font/Paragraph), Insert (Table/Picture/Header), Layout (Margins/Orientation/Size).",
+            "Bottom Status Bar par Page count, Word count aur Zoom slider check karein."
+          ],
+          "example": "Aapko college assignment likhna hai aur word limit 500 words hai — MS Word ke bottom-left Status Bar par live Word Count apne-aap dikhta rehta hai!",
+          "visual": {"type": "flow", "title": "MS Word Workspace Layout", "boxes": ["Title Bar & Quick Access", "Ribbon Tabs (Home, Insert, Layout)", "Typing Page (Ruler + Margins)", "Status Bar (Page & Word Count)"]},
+          "commonMistakes": ["Ribbon minimize ho jane par ghabrana — Ctrl + F1 ya kisi tab par double-click karke Ribbon wapas layein."],
+          "quickRevision": ["Word file extension: .docx.", "Ctrl + N = New Document; Ctrl + O = Open Document."],
+          "miniTask": "MS Word open karke Home, Insert aur Layout tabs par click karke dekhein aur Status Bar par Word Count note karein.",
+          "practiceQuiz": [
+            {"prompt": "MS Word ke upar wale menu bar jahan Home, Insert aur Layout options hote hain use kya kehte hain?", "choices": ["Taskbar", "Ribbon", "Formula Bar", "Slide Sorter"], "correctIndex": 1},
+            {"prompt": "MS Word mein naya blank document kholne ki shortcut key kya hai?", "choices": ["Ctrl + N", "Ctrl + M", "Ctrl + B", "Ctrl + E"], "correctIndex": 0},
+            {"prompt": "Document mein total kitne shabd (words) likhe hain yeh kahan dikhta hai?", "choices": ["Status Bar (Bottom-left)", "Start Menu", "Recycle Bin", "Header"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-w2",
+          "shortTitle": "Page Setup, Margins & Save",
+          "title": "W2: Document Creation, Page Layout, Margins & Orientation",
+          "objective": "Paper Size (A4), Margins (Normal/Narrow) aur Orientation (Portrait/Landscape) set karna.",
+          "intro": "Koi bhi document type karne se pehle Page Setup karna best habit hai. Agar aap A4 paper par print nikalna chahte hain toh pehle hi Size = A4 aur Margins set kar lein taaki printing mein text na kate.",
+          "steps": [
+            "Layout tab → Size → A4 select karein (India mein standard office paper A4 hota hai).",
+            "Layout tab → Orientation → Portrait (khada page — letters/resumes) ya Landscape (chauda page — certificates/wide tables).",
+            "Layout tab → Margins → Normal (1 inch) ya Narrow (0.5 inch, jab 1 page mein zyada content fit karna ho).",
+            "Ctrl + S dabakar file ko sahi naam ke saath .docx format mein save karein."
+          ],
+          "example": "Aap ek 1-page Resume bana rahe hain lekin 2 line doosre page par ja rahi hain — Margins ko 'Normal' se 'Narrow' karte hi poora Resume ek crisp page mein fit ho jayega!",
+          "visual": {"type": "table", "title": "Page Setup Options", "headers": ["Setting", "Standard Choice", "Kab Use Karein"], "rows": [["Size", "A4", "Har Indian office print & form"], ["Portrait", "Vertical", "Resume, Letters, Essays"], ["Landscape", "Horizontal", "Certificates, Broad Time Tables"], ["Margins", "Normal / Narrow", "Page ke chaaron taraf khaali jagah"]]},
+          "commonMistakes": ["Letter size (US default) par design banakar A4 paper par print karna — margin shift ho sakta hai."],
+          "quickRevision": ["Standard paper in India: A4.", "F12 opens Save As dialog."],
+          "miniTask": "MS Word mein Layout → Size → A4 aur Margins → Narrow set karke ek test file save karein.",
+          "practiceQuiz": [
+            {"prompt": "Resume aur Official Letters ke liye kaunsa Page Orientation use hota hai?", "choices": ["Landscape", "Portrait", "Diagonal", "Square"], "correctIndex": 1},
+            {"prompt": "MS Word document save karne par default file extension kya hota hai?", "choices": [".xlsx", ".pptx", ".docx", ".jpg"], "correctIndex": 2},
+            {"prompt": "Page ke chaaron taraf chhodi gayi khaali jagah ko kya kehte hain?", "choices": ["Margins", "Bullets", "Watermark", "Indent"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-w3",
+          "shortTitle": "Text & Paragraph Formatting",
+          "title": "W3: Text Formatting, Alignment, Lists & Find/Replace",
+          "objective": "Fonts, Bold/Italic/Underline, Line Spacing, Alignment (L/C/R/J) aur Ctrl+H Replace use karna.",
+          "intro": "Saadhaaran likhe text ko professional look dene ko Formatting kehte hain. Sahi font size (Heading 14–16pt, Body 11–12pt), line spacing aur alignment padhne wale par achha asar dalta hai.",
+          "steps": [
+            "Font: Heading ke liye Bold (Ctrl+B), body ke liye Calibri/Arial/Times New Roman (11-12 pt).",
+            "Alignment: Ctrl+L (Left), Ctrl+E (Center — titles ke liye), Ctrl+R (Right — date ke liye), Ctrl+J (Justify — paragraphs ko dono taraf seedha karne ke liye).",
+            "Lists: Points dikhane ke liye Bullets aur steps ke liye Numbering (1, 2, 3) lagayein.",
+            "Find & Replace: Ctrl + H dabakar kisi galat shabd ko poore document mein ek click mein badlein."
+          ],
+          "example": "Aapne 10 page ki report mein har jagah '2025' likh diya jabki '2026' likhna tha — Ctrl+H dabakar Find: 2025 aur Replace: 2026 → Replace All karne par 1 second mein sab sahi ho jayega!",
+          "visual": {"type": "table", "title": "Word Formatting Shortcuts", "headers": ["Shortcut", "Action"], "rows": [["Ctrl + B / I / U", "Bold / Italic / Underline"], ["Ctrl + L / E / R / J", "Left / Center / Right / Justify Align"], ["Ctrl + H", "Find and Replace"], ["Ctrl + ] / [", "Font Size Badhana / Ghatana"]]},
+          "commonMistakes": ["Paragraph ke beech mein alignment karne ke bajay baar-baar Spacebar dabana — hamesha Alignment ya Tab use karein."],
+          "quickRevision": ["Ctrl+E = Center Align; Ctrl+J = Justify; Ctrl+H = Replace."],
+          "miniTask": "Ek 3-paragraph note type karein, Title ko Ctrl+E se Center karein aur paragraphs ko Ctrl+J se Justify karein.",
+          "practiceQuiz": [
+            {"prompt": "Text ko page ke bilkul beech (Center) mein lane ki shortcut key kya hai?", "choices": ["Ctrl + C", "Ctrl + E", "Ctrl + M", "Ctrl + R"], "correctIndex": 1},
+            {"prompt": "Poore document mein kisi word ko doosre word se badalne (Replace) ka shortcut kya hai?", "choices": ["Ctrl + F", "Ctrl + H", "Ctrl + R", "Ctrl + G"], "correctIndex": 1},
+            {"prompt": "Paragraph ke Left aur Right dono kinaron ko barabar seedha karne ko kya kehte hain?", "choices": ["Justify (Ctrl+J)", "Center", "Bullets", "Subscript"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-w4",
+          "shortTitle": "Tables, Borders & Shading",
+          "title": "W4: Tables Banana, Merge Cells & Shading",
+          "objective": "Time tables, marks/education qualification tables aur biodata grids banana.",
+          "intro": "Resume mein apni Education Details (10th, 12th, Graduation) ya class Time Table dikhane ke liye Table sabse neat tareeka hota hai. Row aur Column ke milne se Cells bante hain.",
+          "steps": [
+            "Insert tab → Table → Rows aur Columns chunein (jaise 4 Columns × 4 Rows).",
+            "Tab key dabakar ek cell se agle cell mein jate jayein; aakhri cell mein Tab dabane par nayi Row apne-aap jud jati hai.",
+            "Header Row select karke Table Design → Shading se light color bharein aur text Bold karein.",
+            "Do cells ko milane ke liye select karein → Right-click → Merge Cells karein."
+          ],
+          "example": "Resume mein 'Academic Qualification' table: Columns = Exam | Board/University | Year | Percentage — yeh recruiter ko 3 second mein aapki padhai dikha deta hai!",
+          "visual": {"type": "table", "title": "Sample Education Table Structure", "headers": ["Exam", "Board / University", "Year", "Percentage"], "rows": [["10th", "CBSE / State Board", "2020", "82%"], ["12th", "CBSE / State Board", "2022", "85%"]]},
+          "commonMistakes": ["Table column ke andar spacebar se text adjust karna — column border drag karke ya Table Layout se width set karein."],
+          "quickRevision": ["Tab moves to next table cell.", "Merge Cells combines multiple selected cells into one."],
+          "miniTask": "MS Word mein ek 4×3 Academic Qualification Table banayein aur top row ko light shading dein.",
+          "practiceQuiz": [
+            {"prompt": "MS Word table mein ek cell se agle cell mein turant jane ke liye kaunsi key dabate hain?", "choices": ["Tab", "Enter", "Esc", "Backspace"], "correctIndex": 0},
+            {"prompt": "Table ke 2 ya zyada cells ko jodkar 1 bada cell banane ko kya kehte hain?", "choices": ["Split Cells", "Merge Cells", "Wrap Text", "Sort"], "correctIndex": 1},
+            {"prompt": "MS Word mein Table dalne ke liye kis tab mein jate hain?", "choices": ["Insert Tab", "Review Tab", "View Tab", "Mailings Tab"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-w5",
+          "shortTitle": "Images, Shapes & Text Wrapping",
+          "title": "W5: Pictures, Shapes, Icons & Text Wrapping",
+          "objective": "Resume mein passport photo lagana, Shapes/Flowcharts banana aur Wrap Text se photo move karna.",
+          "intro": "Kai baar log MS Word mein photo dalte hain par use hilaa nahi paate! Is samasya ka solution hai 'Wrap Text'. Pictures, Shapes aur SmartArt se aapke documents aur project files attractive banti hain.",
+          "steps": [
+            "Insert tab → Pictures → This Device se photo select karein.",
+            "Photo select karke Picture Format → Wrap Text → 'Square' ya 'In Front of Text' chunein — ab aap photo ko kahin bhi drag kar sakte hain.",
+            "Resize karte waqt hamesha corner dots se drag karein taaki photo chapti ya tedhi na ho.",
+            "Insert → Shapes se Boxes, Arrows aur Banners banakar labels likhein (Right-click → Add Text)."
+          ],
+          "example": "Resume ke top-right corner mein passport size photo lagani hai — Photo insert karke Wrap Text = 'Square' ya 'In Front of Text' set karein aur neatly corner mein rakh dein.",
+          "visual": {"type": "flow", "title": "Image Positioning Fix", "boxes": ["Insert → Picture", "Select Image", "Wrap Text → Square / Tight", "Resize from Corner & Drag"]},
+          "commonMistakes": ["Side dot se photo kheench kar chehra lamba ya chauda kar dena — hamesha corner se resize karein."],
+          "quickRevision": ["Wrap Text allows free movement of images in Word.", "Always drag corner handles to maintain aspect ratio."],
+          "miniTask": "Word page par ek Shape banayein, usmein text likhein aur fill color change karein.",
+          "practiceQuiz": [
+            {"prompt": "MS Word mein daali gayi photo ko text ke saath freely move karne ke liye kaunsa option use karte hain?", "choices": ["Wrap Text", "Mail Merge", "Watermark", "Line Spacing"], "correctIndex": 0},
+            {"prompt": "Photo ko bina shape bigade chhota/bada karne ke liye kahan se drag karna chahiye?", "choices": ["Top middle dot", "Left middle dot", "Corner handle dot", "Bottom middle dot"], "correctIndex": 2},
+            {"prompt": "Kisi Shape ke andar likhne ke liye kya karte hain?", "choices": ["Right-Click → Add Text", "Delete dabate hain", "Print Preview kholte hain", "Ctrl+Z dabate hain"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-w6",
+          "shortTitle": "Headers, Footers, Page Numbers & Borders",
+          "title": "W6: Headers, Footers, Page Numbers & Page Borders",
+          "objective": "Multi-page assignments aur reports mein automatic Page Numbers, Headers aur Borders lagana.",
+          "intro": "Agar aap 15 page ka college project ya official manual bana rahe hain, toh har page par page number aur upar chapter ka naam likhne ki zaroorat nahi — Header & Footer yeh kaam sabhi pages par automatic kar dete hain.",
+          "steps": [
+            "Header / Footer: Insert → Header ya Footer chunein (ya page ke bilkul upar/neeche double-click karein).",
+            "Page Numbers: Insert → Page Number → Bottom of Page → Plain Number select karein.",
+            "Page Border: Design tab → Page Borders → Box border chunein aur clean border lagayein.",
+            "Header/Footer edit karne ke baad document body par double-click ya 'Close Header and Footer' karein."
+          ],
+          "example": "College practical file mein har page ke top par aapka Roll Number (Header) aur bottom par 'Page 1 of 12' (Footer) apne-aap print ho jata hai.",
+          "visual": {"type": "table", "title": "Page Decoration Elements", "headers": ["Element", "Location", "Tab"], "rows": [["Header", "Har page ka Top margin", "Insert → Header"], ["Footer", "Har page ka Bottom margin", "Insert → Footer"], ["Page Number", "Top ya Bottom automatic count", "Insert → Page Number"], ["Page Border", "Page ke chaaron taraf frame", "Design → Page Borders"]]},
+          "commonMistakes": ["Har page ke neeche manually 'Page 1', 'Page 2' type karna — baad mein line badhne par sab number khisak jate hain."],
+          "quickRevision": ["Double-click top/bottom margin opens Header/Footer.", "Page Borders live under Design tab in modern Word."],
+          "miniTask": "Word document mein Footer ke andar Page Number lagayein aur Design tab se ek thin Box Page Border add karein.",
+          "practiceQuiz": [
+            {"prompt": "Har page ke bilkul neeche (bottom) automatic page number ya note dikhane ke liye kya use hota hai?", "choices": ["Header", "Footer", "Watermark", "Caption"], "correctIndex": 1},
+            {"prompt": "Page ke chaaron taraf border frame lagane ke liye kis tab mein jate hain?", "choices": ["Design Tab → Page Borders", "View Tab", "Mailings Tab", "Review Tab"], "correctIndex": 0},
+            {"prompt": "Header area ko jaldi kholne ka mouse shortcut kya hai?", "choices": ["Page ke bilkul top area par Double-Click", "Right-Click taskbar", "Ctrl+P", "F1"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-w7",
+          "shortTitle": "Resume & Official Letters Project",
+          "title": "W7: Practical Project — Job-Ready Resume & Official Letters",
+          "objective": "Ek clean 1-page ATS-friendly Resume aur Formal Leave / Bank Application letter format banana.",
+          "intro": "MS Word seekhne ka sabse bada practical fayda tab hota hai jab aap apna khud ka Resume ya kisi office/school/bank ke liye formal letter bina kisi cyber cafe par paise diye bana lete hain.",
+          "steps": [
+            "Resume Structure: Top mein Bold Name + Phone + Email + City → Career Objective → Education Table → Technical Skills (MS Office, Typing) → Projects/Experience → Declaration.",
+            "Keep Resume 1 page for freshers, font size 10.5–11.5pt, zero bright flashy colors.",
+            "Official Letter Format: To (Recipient Designation & Address) → Date → Clear Subject Line → Salutation (Respected Sir/Ma'am) → Short Body (2 paragraphs) → Yours Sincerely + Name.",
+            "Save both as .docx AND Export as .pdf before sending!"
+          ],
+          "example": "Aapko apne Bank Manager ko ATM card ya mobile number update ke liye application deni hai: 'To, The Branch Manager... Subject: Request for mobile number update...'",
+          "visual": {"type": "flow", "title": "1-Page Fresher Resume Sections", "boxes": ["1. Name & Contact", "2. Career Objective", "3. Education Table", "4. Skills & Projects", "5. Declaration"]},
+          "commonMistakes": ["Resume mein 'RESUME' ya 'CURRICULUM VITAE' bade letters mein upar likhna — modern resumes seedhe aapke NAAM se shuru hote hain.", "Resume ko .docx mein bhejna jisse mobile par layout bigad jaye — hamesha PDF bhejein."],
+          "quickRevision": ["Always share Resume as PDF.", "Formal letter must have clear Subject line."],
+          "miniTask": "MS Word mein apna 1-page Resume ya ek Leave Application type karke PDF format mein save karein.",
+          "practiceQuiz": [
+            {"prompt": "Job portal ya HR ko email par Resume kis format mein bhejna sabse sahi hota hai?", "choices": [".pdf", ".txt", ".xlsx", ".zip"], "correctIndex": 0},
+            {"prompt": "Official letter mein receiver ko turant topic batane ke liye kaunsi line zaroori hoti hai?", "choices": ["PS Line", "Subject Line", "Watermark", "Footer"], "correctIndex": 1},
+            {"prompt": "Fresher candidate ke liye Resume ki ideal length kitni honi chahiye?", "choices": ["1 Page (crisp & clean)", "5 Pages", "10 Pages", "Half line"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-w8",
+          "shortTitle": "Mail Merge, Print & PDF Export",
+          "title": "W8: Mail Merge, Proofing, Printing & PDF Export",
+          "objective": "Mail Merge se bulk letters/certificates banana aur clean Printing / PDF Export karna.",
+          "intro": "Sochiye aapko 100 students ko unke naam aur roll number ke saath Admit Card ya Invitation Letter bhejna hai. Ek-ek karke type karne mein poora din lag jayega — Mail Merge yeh kaam 2 minute mein kar deta hai!",
+          "steps": [
+            "Excel mein ek list banayein jismein columns hon: Name, Course, RollNo.",
+            "MS Word mein Mailings tab → Start Mail Merge → Letters → Select Recipients → Use an Existing List (apni Excel file chunein).",
+            "Letter mein jahan naam chahiye wahan 'Insert Merge Field → Name' dalein.",
+            "Finish & Merge → Print ya Edit Individual Documents karein! Normal export ke liye File → Export → Create PDF/XPS use karein."
+          ],
+          "example": "School annual day par 200 parents ko unke naam se personalized invitation letter print karna — 1 Word template + 1 Excel list = 200 alag letters ready!",
+          "visual": {"type": "flow", "title": "Mail Merge Pipeline", "boxes": ["Main Word Letter Template", "+ Excel Recipient List", "→ Insert Merge Fields (<<Name>>)", "→ Finish & Merge (200 Letters!)"]},
+          "commonMistakes": ["Mail Merge ke baad 'Preview Results' check kiye bina direct print kar dena."],
+          "quickRevision": ["Mail Merge combines Word Template + Excel/Data List.", "F7 = Spelling Check before printing; File → Save As PDF."],
+          "miniTask": "MS Word mein File → Save As → File type 'PDF (*.pdf)' select karke export process check karein.",
+          "practiceQuiz": [
+            {"prompt": "Ek hi letter template mein 100 alag logon ke naam aur address automatic bharne ka Word feature kaunsa hai?", "choices": ["Track Changes", "Mail Merge", "SmartArt", "Drop Cap"], "correctIndex": 1},
+            {"prompt": "Print karne se pehle Spelling & Grammar check karne ki shortcut key kya hai?", "choices": ["F5", "F7", "F2", "Ctrl+M"], "correctIndex": 1},
+            {"prompt": "Mail Merge mein recipients ki list kis file se aasani se link ki ja sakti hai?", "choices": ["MS Excel Spreadsheet (.xlsx)", "MP3 Audio", "JPG Photo", "Paint file"], "correctIndex": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mso-excel",
+      "title": "Module 2: MS Excel (Formulas, Analysis & Projects)",
+      "lessons": [
+        {
+          "id": "mso-e1",
+          "shortTitle": "Workbook, Rows, Columns & Cells",
+          "title": "E1: Excel Workbook, Worksheet, Rows, Columns & Cell Address",
+          "objective": "Workbook vs Worksheet, A/B/C Columns, 1/2/3 Rows, Cell Reference aur Name Box samajhna.",
+          "intro": "MS Excel duniya ka sabse zyada use hone wala Spreadsheet software hai. Data entry, salary sheet, bills, attendance aur marksheet sab Excel mein bante hain. Excel ki poori power uske Rows, Columns aur Cells mein chhupi hai.",
+          "steps": [
+            "Workbook poori Excel file (.xlsx) hoti hai; uske andar neeche Sheet1, Sheet2 tabs Worksheets hoti hain.",
+            "Columns upar se neeche (Vertical) A, B, C... hote hain; Rows left se right (Horizontal) 1, 2, 3... hoti hain.",
+            "Row aur Column ke milne se ek box banta hai jise Cell kehte hain (jaise Column B aur Row 4 ka cell = B4).",
+            "Top-left mein Name Box active cell ka address dikhata hai, aur Formula Bar us cell ke andar ka asli formula dikhata hai."
+          ],
+          "example": "Aap ek dukaan ke bill ki sheet bana rahe hain: Sheet1 = 'January_Sales', Sheet2 = 'February_Sales' — ek hi Workbook mein 12 mahine ka hisab saaf rehta hai!",
+          "visual": {"type": "table", "title": "Excel Anatomy", "headers": ["Part", "Kya Hai", "Example"], "rows": [["Workbook", "Poori .xlsx file", "School_Records.xlsx"], ["Worksheet", "File ke andar ka ek page/tab", "Class_10_Marks"], ["Cell Address", "Column Letter + Row Number", "A1, C5, D12"], ["Range", "Kai cells ka group", "B2:B10 (B2 se B10 tak)"]]},
+          "commonMistakes": ["Cell address mein Row pehle likhna (jaise 5B) — sahi format hamesha Column pehle hota hai (B5)."],
+          "quickRevision": ["Default extension: .xlsx.", "Cell = Intersection of Row and Column; Range uses colon (A1:A5)."],
+          "miniTask": "Excel kholkar Name Box mein 'D10' type karke Enter dabayein — dekhein cursor seedhe D10 par chala jayega.",
+          "practiceQuiz": [
+            {"prompt": "Excel mein Column C aur Row 8 ke intersection par bane cell ka sahi address kya hoga?", "choices": ["8C", "C8", "C:8", "R8C3"], "correctIndex": 1},
+            {"prompt": "Excel mein poori file ko kya kehte hain jismein kai sheets hoti hain?", "choices": ["Workbook", "Slide Deck", "Database", "Paragraph"], "correctIndex": 0},
+            {"prompt": "Cell A1 se A10 tak ki range ko Excel mein kaise likhte hain?", "choices": ["A1-A10", "A1:A10", "A1+A10", "A1/A10"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "mso-e2",
+          "shortTitle": "Cell Formatting & Number Types",
+          "title": "E2: Cell Formatting, Wrap Text, Merge & Currency/Date Formats",
+          "objective": "Text wrapping, Merge & Center, Borders, ₹ Currency format aur AutoFit columns use karna.",
+          "intro": "Excel mein jab lamba text cell se bahar kat jata hai ya '###' dikhai deta hai, toh Formatting tools use karke sheet ko ekdam clean aur readable banaya jata hai.",
+          "steps": [
+            "AutoFit Column Width: Column header ke right border (A aur B ke beech) par double-click karein — column text ke hisab se set ho jayega.",
+            "Wrap Text: Lamba text ek hi cell ke andar multiple lines mein dikhane ke liye Home → Wrap Text dabayein.",
+            "Merge & Center: Table ki main heading ko poore table ke upar beech mein rakhne ke liye A1:E1 select karke Merge & Center karein.",
+            "Number Format: Home → Number dropdown se ₹ Currency, Percentage (%), ya Short Date choose karein."
+          ],
+          "example": "Agar kisi cell mein '#####' dikh raha hai, toh iska matlab data kharab nahi hua — bas column ki width chhoti hai! Border par double-click karte hi poora number dikh jayega.",
+          "visual": {"type": "table", "title": "Common Excel Display Issues & Fixes", "headers": ["Issue", "Reason", "Quick Fix"], "rows": [["##### dikhna", "Column narrow hai", "Column divider par double-click (AutoFit)"], ["Text katna", "Bagal wale cell mein data hai", "Home → Wrap Text ON karein"], ["00123 likhne par 0 gayab", "Excel number se leading zero hatata hai", "Format cell as Text ya apostrophe '00123"]]},
+          "commonMistakes": ["Phone number ya Roll number ke aage zero rakhna ho aur cell Text format mein na ho — shuru mein '007 likhein."],
+          "quickRevision": ["##### means column is too narrow for the number/date.", "Wrap Text fits long text inside one cell."],
+          "miniTask": "Excel mein A1:D1 select karke 'Monthly Report' likhein aur Merge & Center + All Borders apply karein.",
+          "practiceQuiz": [
+            {"prompt": "Excel cell mein '#####' dikhne ka kya matlab hota hai?", "choices": ["Formula galat hai", "Column ki width number/date dikhane ke liye chhoti hai", "File virus se kharab hai", "Cell empty hai"], "correctIndex": 1},
+            {"prompt": "Ek hi cell ke andar lamba text do-teen lines mein fit karne ke liye kaunsa option use hota hai?", "choices": ["Wrap Text", "Mail Merge", "AutoSum", "Freeze Panes"], "correctIndex": 0},
+            {"prompt": "Excel mein leading zero (jaise 005) save karne ke liye cell format kya rakhna chahiye?", "choices": ["Currency", "Text", "Percentage", "Date"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "mso-e3",
+          "shortTitle": "Basic Formulas (SUM, AVG, COUNT)",
+          "title": "E3: Essential Formulas — SUM, AVERAGE, MIN, MAX, COUNT & COUNTA",
+          "objective": "Har formula '=' se shuru karke Total, Average, Minimum, Maximum aur Count nikalna.",
+          "intro": "Excel ka asli jaadu uske Formulas hain. Ek baar formula lagane ke baad agar aap koi number badalte hain, toh Total aur Average apne-aap update ho jate hain!",
+          "steps": [
+            "Golden Rule: Excel mein har formula hamesha '=' (Equal sign) se shuru hota hai.",
+            "=SUM(B2:B10): Total nikalne ke liye (AutoSum shortcut: Alt + =).",
+            "=AVERAGE(B2:B10): Ausat (Average) nikalne ke liye.",
+            "=MIN(B2:B10) aur =MAX(B2:B10): Sabse kam aur sabse zyada value nikalne ke liye.",
+            "=COUNT(B2:B10) sirf Numbers wale cells ginta hai; =COUNTA(B2:B10) Numbers aur Text dono bhare hue cells ginta hai."
+          ],
+          "example": "Aapki class mein 30 students ke Maths marks C2:C31 mein hain: Class Total = =SUM(C2:C31), Class Average = =AVERAGE(C2:C31), Topper Score = =MAX(C2:C31), Lowest = =MIN(C2:C31).",
+          "visual": {"type": "table", "title": "6 Must-Know Excel Functions", "headers": ["Formula", "Kya Karta Hai", "Example Result (10, 20, 'Abc')"], "rows": [["=SUM(A1:A3)", "Numbers ka jodh", "30"], ["=AVERAGE(A1:A3)", "Numbers ka ausat", "15"], ["=MAX(A1:A3)", "Sabse badi sankhya", "20"], ["=MIN(A1:A3)", "Sabse chhoti sankhya", "10"], ["=COUNT(A1:A3)", "Sirf Numeric cells ginta hai", "2"], ["=COUNTA(A1:A3)", "Har non-empty cell ginta hai", "3"]]},
+          "commonMistakes": ["Formula ke aage '=' lagana bhool jana — '=' ke bina Excel use normal text samajh leta hai."],
+          "quickRevision": ["Every Excel formula starts with '='.", "COUNT counts numbers only; COUNTA counts all non-empty cells."],
+          "miniTask": "5 numbers enter karke =SUM(), =AVERAGE(), =MIN(), =MAX() aur =COUNT() lagakar check karein.",
+          "practiceQuiz": [
+            {"prompt": "MS Excel mein har formula kis symbol se shuru hota hai?", "choices": ["+", "=", "@", "#"], "correctIndex": 1},
+            {"prompt": "Numbers ke saath-saath Text wale non-empty cells bhi ginne ke liye kaunsa formula lagate hain?", "choices": ["=COUNT()", "=COUNTA()", "=SUM()", "=MIN()"], "correctIndex": 1},
+            {"prompt": "Range B2:B6 ka sabse bada number nikalne ka sahi formula kya hai?", "choices": ["=HIGH(B2:B6)", "=LARGE(B2:B6)", "=MAX(B2:B6)", "=TOP(B2:B6)"], "correctIndex": 2}
+          ]
+        },
+        {
+          "id": "mso-e4",
+          "shortTitle": "Logical Functions (IF, AND, OR)",
+          "title": "E4: Smart Decisions With IF, AND & OR Functions",
+          "objective": "Marks ke base par automatic PASS/FAIL, Grade aur Bonus conditions likhna.",
+          "intro": "Logical functions Excel ko sochne ki shakti dete hain. Inki madad se aap automatic decide karwa sakte hain ki kaunsa student PASS hai aur kaun FAIL, ya kise Discount/Bonus milega.",
+          "steps": [
+            "=IF(condition, \"True Value\", \"False Value\"): Agar condition sahi ho toh pehla text, galat ho toh doosra text dikhata hai.",
+            "Pass/Fail Example: =IF(D2>=40, \"PASS\", \"FAIL\") — agar D2 mein 40 ya zyada hai toh PASS dikhega.",
+            "=AND(cond1, cond2): Jab SABHI conditions poori hon tabhi TRUE deta hai (jaise Maths>=33 AND English>=33).",
+            "=OR(cond1, cond2): Jab KOI EK bhi condition poori ho toh TRUE deta hai."
+          ],
+          "example": "School result mein har subject mein 33+ marks aur Attendance ≥ 75% chahiye: =IF(AND(B2>=33, C2>=75), \"Eligible\", \"Detained\") — 1000 students ka result 1 second mein ready!",
+          "visual": {"type": "table", "title": "IF / AND / OR Syntax", "headers": ["Function", "Formula Example", "Output"], "rows": [["IF", "=IF(A2>=40, \"PASS\", \"FAIL\")", "PASS if A2>=40 else FAIL"], ["AND", "=IF(AND(A2>=40,B2>=40), \"PASS\", \"FAIL\")", "PASS only when BOTH >= 40"], ["OR", "=IF(OR(A2=\"VIP\",B2>1000), \"Discount\", \"No\")", "Discount if EITHER is true"]]},
+          "commonMistakes": ["Text words (PASS, FAIL) ko double quotes \"...\" ke andar na likhna — formula mein text hamesha double quotes mein aata hai!"],
+          "quickRevision": ["Text inside Excel formulas must be wrapped in double quotes.", "AND requires all true; OR requires any one true."],
+          "miniTask": "Marks column banakar =IF(B2>=40, \"PASS\", \"FAIL\") drag karke 5 students par apply karein.",
+          "practiceQuiz": [
+            {"prompt": "Cell C2 mein 50 marks hone par 'PASS' varna 'FAIL' dikhane ke liye kaunsa formula sahi hai (pass=40)?", "choices": ["=IF(C2>=40, \"PASS\", \"FAIL\")", "=SUM(C2>=40)", "=IF(C2, PASS, FAIL)", "=AND(C2>=40)"], "correctIndex": 0},
+            {"prompt": "Jab dono subjects mein pass hona zaroori ho, toh IF ke saath kaunsa function lagayenge?", "choices": ["OR", "AND", "COUNT", "MIN"], "correctIndex": 1},
+            {"prompt": "Excel formula mein text string (jaise \"PASS\") likhne ke liye kya lagate hain?", "choices": ["Double quotes \" \"", "Square brackets [ ]", "Hash # #", "Percent % %"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-e5",
+          "shortTitle": "Conditional Formatting",
+          "title": "E5: Conditional Formatting — Colors Se Data Highlight Karna",
+          "objective": "Fail students ko automatic Red aur Toppers ko Green highlight karna.",
+          "intro": "Jab sheet mein 200 rows hon, toh fail hone walon ya kam attendance walon ko aankhon se dhoondhna mushkil hota hai. Conditional Formatting values ke hisab se cell ka color apne-aap badal deti hai.",
+          "steps": [
+            "Marks ya Attendance column select karein.",
+            "Home Tab → Conditional Formatting → Highlight Cells Rules par jayein.",
+            "'Less Than...' chunein aur '40' dalein → Light Red Fill select karein.",
+            "Dobara 'Greater Than...' → '75' → Green Fill select karein — agar number badlega toh rang apne-aap badal jayega!"
+          ],
+          "example": "Monthly Expense Tracker mein jahan bhi kharcha ₹2,000 se zyada ho, cell apne-aap Red highlight ho jata hai — turant dikh jata hai ki budget kahan badha!",
+          "visual": {"type": "flow", "title": "Conditional Formatting Steps", "boxes": ["1. Select Data Cells", "2. Home → Conditional Formatting", "3. Highlight Rules (Greater/Less/Equal)", "4. Pick Color (Auto-Updates!)"]},
+          "commonMistakes": ["Manual fill color lagana — manual color number change hone par apne-aap update nahi hota."],
+          "quickRevision": ["Conditional Formatting lives under Home tab and auto-updates with cell values."],
+          "miniTask": "5 students ke marks enter karein aur <40 ko Red aur >=75 ko Green Conditional Formatting se highlight karein.",
+          "practiceQuiz": [
+            {"prompt": "Cell ki value ke hisab se automatic background color change karne wala Excel feature kaunsa hai?", "choices": ["Conditional Formatting", "Data Validation", "Mail Merge", "Goal Seek"], "correctIndex": 0},
+            {"prompt": "Excel mein Conditional Formatting kis tab mein milti hai?", "choices": ["Home Tab", "View Tab", "Page Layout", "Review Tab"], "correctIndex": 0},
+            {"prompt": "Conditional Formatting mein agar aap number 30 se badalkar 85 kar dein toh kya hoga?", "choices": ["Color automatic update ho jayega", "Color wahi rahega", "Sheet delete ho jayegi", "Error aayega"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-e6",
+          "shortTitle": "Sorting, Filtering & Data Validation",
+          "title": "E6: Sorting (A–Z / Top Marks), Filters & Dropdown Lists (Data Validation)",
+          "objective": "Data sort karna, Filter lagana aur Data Validation se dropdown list banana.",
+          "intro": "Bade data ko order mein lagane ko Sorting, sirf kaam ka data dekhne ko Filtering, aur galat entry rokne ke liye dropdown banane ko Data Validation kehte hain.",
+          "steps": [
+            "Sort: Data Tab → Sort A to Z (names) ya Largest to Smallest (marks rank nikalne ke liye).",
+            "Filter: Header row select karke Ctrl + Shift + L dabayein → har column par dropdown arrow aa jayega (jaise sirf 'PASS' students dekhna).",
+            "Data Validation (Dropdown): Cells select karein → Data Tab → Data Validation → Allow: List → Source mein likhein: Present,Absent,Leave → OK!"
+          ],
+          "example": "Attendance Sheet mein koi 'Prsent' ya 'P' galat spelling na likh de — iske liye Data Validation se dropdown ('Present, Absent, Leave') laga dein!",
+          "visual": {"type": "table", "title": "Data Control Tools", "headers": ["Tool", "Shortcut / Tab", "Kaam"], "rows": [["Sort", "Data → Sort", "Top-to-bottom rank ya A–Z lagana"], ["Filter", "Ctrl + Shift + L", "Sirf selected category dikhana"], ["Data Validation", "Data → Data Validation", "Dropdown list ya wrong data block karna"]]},
+          "commonMistakes": ["Sort karte waqt sirf ek column select karke 'Continue with current selection' kar dena — isse students ke naam aur marks mix ho sakte hain! Hamesha 'Expand the selection' chunein."],
+          "quickRevision": ["Ctrl + Shift + L toggles Filters.", "Data Validation prevents invalid entries and builds dropdown lists."],
+          "miniTask": "Ek Status column mein Data Validation → List se 'Paid,Pending' dropdown banayein.",
+          "practiceQuiz": [
+            {"prompt": "Excel mein Header row par turant Filter lagane aur hatane ki shortcut key kya hai?", "choices": ["Ctrl + Shift + L", "Ctrl + F", "Alt + F4", "F2"], "correctIndex": 0},
+            {"prompt": "Kisi column mein sirf fixed choices (jaise Present/Absent) ka Dropdown banane ke liye kya use karte hain?", "choices": ["Conditional Formatting", "Data Validation (List)", "Pivot Table", "VLOOKUP"], "correctIndex": 1},
+            {"prompt": "Class ke marks table ko Highest marks se Lowest marks tak lagane ko kya kehte hain?", "choices": ["Sorting (Largest to Smallest)", "Merging", "Wrapping", "Zipping"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-e7",
+          "shortTitle": "Charts & Visual Summaries",
+          "title": "E7: Charts — Column, Line & Pie Charts Se Data Samjhana",
+          "objective": "Numbers ko clear Column, Line aur Pie Chart mein badalna aur sahi chart chunna.",
+          "intro": "Numbers ki lambi table dekhne ke bajay ek Chart dikhane se koi bhi trend 2 second mein samajh aa jata hai. Insert Tab → Charts se aap turant clean charts bana sakte hain.",
+          "steps": [
+            "Data table (Labels + Numbers dono) select karein.",
+            "Insert Tab → Charts mein jayein (Shortcut: Alt + F1 se usi sheet par turant chart banta hai).",
+            "Column / Bar Chart: Categories compare karne ke liye (jaise Subject-wise marks).",
+            "Line Chart: Time ke saath change dikhane ke liye (Jan–Dec monthly sales).",
+            "Pie Chart: Total ke andar % hissa dikhane ke liye (Expenses: Rent, Food, Travel)."
+          ],
+          "example": "Aapne poore mahine ke ₹10,000 kharche likhe hain. Pie Chart banate hi ek nazar mein dikh jayega ki 45% hissa Rent aur 30% Food par gaya!",
+          "visual": {"type": "table", "title": "Kaunsa Chart Kab Chunein?", "headers": ["Chart Type", "Best Use Case"], "rows": [["Column / Bar Chart", "Items/Students/Subjects compare karne ke liye"], ["Line Chart", "Mahino ya saalon ka trend dikhane ke liye"], ["Pie Chart", "100% mein se har hisse ka % share dikhane ke liye"]]},
+          "commonMistakes": ["15 alag categories par Pie Chart bana dena — Pie Chart sirf 4–6 categories par saaf dikhta hai; zyada categories ke liye Bar/Column chart use karein."],
+          "quickRevision": ["Alt + F1 inserts a chart instantly on the same sheet.", "Pie Chart = % share; Line Chart = Trend over time."],
+          "miniTask": "4 kharche (Rent, Food, Travel, Books) ki table banakar ek Pie Chart insert karein aur Chart Title update karein.",
+          "practiceQuiz": [
+            {"prompt": "Mahine ke kharche ke alag-alag hisson ka % share dikhane ke liye kaunsa chart sabse best hai?", "choices": ["Pie Chart", "Scatter Chart", "Stock Chart", "Radar Chart"], "correctIndex": 0},
+            {"prompt": "Selected data ka quick chart usi sheet par banane ka Excel shortcut kya hai?", "choices": ["Alt + F1", "Ctrl + C", "F7", "Ctrl + H"], "correctIndex": 0},
+            {"prompt": "January se December tak sales badh rahi hai ya ghat rahi hai yeh trend dikhane ke liye kaunsa chart best hai?", "choices": ["Line Chart", "Pie Chart", "Doughnut Chart", "Surface Chart"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-e8",
+          "shortTitle": "Lookup (VLOOKUP / XLOOKUP) & Pivot",
+          "title": "E8: VLOOKUP / XLOOKUP aur Pivot Tables Made Simple",
+          "objective": "VLOOKUP/XLOOKUP se ID ke base par record dhoondhna aur Pivot Table se bada data summarize karna.",
+          "intro": "Yeh dono features har interview mein pooche jate hain! VLOOKUP/XLOOKUP ek bade table se specific record fetch karta hai, aur Pivot Table bina ek bhi formula likhe hazaaron rows ki summary report bana deta hai.",
+          "steps": [
+            "VLOOKUP Syntax: =VLOOKUP(lookup_value, table_array, col_index_num, FALSE) — yahan FALSE exact match ke liye hota hai!",
+            "XLOOKUP (Modern Excel): =XLOOKUP(lookup_value, lookup_array, return_array) — yeh left ya right kahin se bhi dhoondh leta hai.",
+            "Pivot Table: Apne clean data table ke andar click karein → Insert → PivotTable → OK.",
+            "Pivot Fields mein Category ko 'Rows' mein aur Amount/Marks ko 'Values' mein drag karein — poori summary report 10 second mein ready!"
+          ],
+          "example": "Aapke paas 500 products ki price list hai. Billing sheet par Product ID dalte hi =VLOOKUP(A2, PriceList!$A$2:$C$500, 3, FALSE) apne-aap Product ka Price le aata hai!",
+          "visual": {"type": "table", "title": "VLOOKUP vs XLOOKUP vs Pivot Table", "headers": ["Feature", "Main Use"], "rows": [["VLOOKUP", "ID/Roll No se table ke right side ka data lana (4th arg = FALSE/0)"], ["XLOOKUP", "Modern replacement: Left/Right dono side se safe lookup"], ["Pivot Table", "Bina formula likhe Sum/Count/Average summary report banana"]]},
+          "commonMistakes": ["VLOOKUP mein table range ko F4 ($A$2:$C$500) se lock na karna aur 4th argument FALSE (0) lagana bhool jana."],
+          "quickRevision": ["In VLOOKUP, FALSE or 0 means Exact Match.", "Pivot Table lives under Insert → PivotTable."],
+          "miniTask": "5 items (Item, Category, Price) ka chhota table banakar Insert → PivotTable se Category-wise Total Price nikal kar dekhein.",
+          "practiceQuiz": [
+            {"prompt": "VLOOKUP formula mein exact match dhoondhne ke liye aakhri (4th) argument kya dete hain?", "choices": ["TRUE ya 1", "FALSE ya 0", "EXACT", "SUM"], "correctIndex": 1},
+            {"prompt": "Bina formula likhe bade data ki Category-wise Sum/Count summary turant kis tool se banti hai?", "choices": ["Pivot Table", "WordArt", "Spell Check", "Page Break"], "correctIndex": 0},
+            {"prompt": "VLOOKUP mein table reference fix (Absolute Reference) karne ke liye kaunsi key dabate hain?", "choices": ["F2", "F4 ($ sign)", "F5", "F7"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "mso-e9",
+          "shortTitle": "Excel Practical Projects",
+          "title": "E9: Practical Projects — Marksheet, Attendance & Expense Tracker",
+          "objective": "Real-life Student Marksheet, Monthly Attendance Sheet aur Expense Tracker template banana.",
+          "intro": "Ab tak seekhe saare Excel skills ko jodkar 3 real office projects banayein — yahi teen sheets schools, shops aur offices mein roz use hoti hain.",
+          "steps": [
+            "Project 1 (Student Marksheet): Columns = Roll No, Name, Hindi, English, Maths, Science, Total (=SUM), Percent (=Total/4), Result (=IF(Percent>=40,\"PASS\",\"FAIL\")).",
+            "Project 2 (Attendance Sheet): Dates 1–30 columns → Data Validation ('P,A,L') → Total Present = =COUNTIF(C2:AF2, \"P\").",
+            "Project 3 (Monthly Expense Tracker): Date, Category (Food/Rent/Travel), Amount → Total =SUM(), Budget Left = Income - Total, plus Pie Chart!"
+          ],
+          "example": "Aapke ghar ya coaching center ke 30 din ka attendance register: sirf P/A dalte jayein aur aakhri column mein =COUNTIF(B2:AE2, \"P\") apne-aap total present din gin lega!",
+          "visual": {"type": "table", "title": "Marksheet Formula Blueprint", "headers": ["Column", "Formula"], "rows": [["Total (F2)", "=SUM(B2:E2)"], ["Percent (G2)", "=AVERAGE(B2:E2)"], ["Result (H2)", "=IF(G2>=40, \"PASS\", \"FAIL\")"], ["Present Count", "=COUNTIF(B2:AE2, \"P\")"]]},
+          "commonMistakes": ["Percentage nikalte waqt marks ko total subjects se divide karne ke bajay galat column select karna."],
+          "quickRevision": ["=COUNTIF(range, \"P\") counts specific attendance codes.", "Combine SUM + AVERAGE + IF + Charts for complete reports."],
+          "miniTask": "Excel mein 5 students ki Marksheet banayein jismein =SUM(), =AVERAGE() aur =IF() teeno formulas lage hon.",
+          "practiceQuiz": [
+            {"prompt": "Attendance sheet mein B2 se AF2 tak kitne din 'P' (Present) hai yeh ginne ka formula kya hoga?", "choices": ["=SUM(B2:AF2)", "=COUNTIF(B2:AF2, \"P\")", "=MAX(B2:AF2)", "=IF(B2:AF2, \"P\")"], "correctIndex": 1},
+            {"prompt": "Marksheet mein 4 subjects (C2:F2) ka average percentage nikalne ka simple formula kya hai (out of 100 each)?", "choices": ["=AVERAGE(C2:F2)", "=MIN(C2:F2)", "=COUNT(C2:F2)", "=MAX(C2:F2)"], "correctIndex": 0},
+            {"prompt": "Monthly Expense sheet mein bacha hua paisa nikalne ka sahi formula kya hoga (Income B1, Total Expense B10)?", "choices": ["=B1+B10", "=B1-B10", "=B1*B10", "=B1/B10"], "correctIndex": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mso-ppt",
+      "title": "Module 3: MS PowerPoint (Presentations & Design)",
+      "lessons": [
+        {
+          "id": "mso-p1",
+          "shortTitle": "Presentation Basics & Layouts",
+          "title": "P1: PowerPoint Basics, Slides & Slide Layouts",
+          "objective": "Presentation file (.pptx), Slides, Layouts aur Ctrl+M se New Slide jodna seekhna.",
+          "intro": "MS PowerPoint ek Presentation software hai jisse aap seminar, class lecture, business pitch ya project demo ke liye saaf aur impactful slides banate hain.",
+          "steps": [
+            "PowerPoint open karke Blank Presentation chunein (extension: .pptx).",
+            "Nayi slide jodne ke liye Home → New Slide par click karein ya Ctrl + M dabayein.",
+            "Har slide ka purpose alag hota hai — Home → Layout se Title Slide, Title and Content, ya Two Content layout chunein.",
+            "Left side ke Slide Pane se slides ko drag karke unka order upar-neeche badlein."
+          ],
+          "example": "Aapko Computer Basics par 5-slide seminar dena hai: Slide 1 = Title Slide, Slide 2 = Hardware vs Software (Two Content Layout), Slide 3–5 = Summary & Thank You!",
+          "visual": {"type": "table", "title": "Word vs Excel vs PowerPoint", "headers": ["Software", "Extension", "Page Unit", "New Item Shortcut"], "rows": [["MS Word", ".docx", "Page", "Ctrl + Enter (Page Break)"], ["MS Excel", ".xlsx", "Worksheet / Cell", "Shift + F11 (New Sheet)"], ["MS PowerPoint", ".pptx", "Slide", "Ctrl + M (New Slide)"]]},
+          "commonMistakes": ["Ctrl + N aur Ctrl + M mein confuse hona — Ctrl+N nayi file kholta hai, Ctrl+M usi presentation mein nayi slide jodta hai."],
+          "quickRevision": ["Extension: .pptx.", "Ctrl + M = New Slide."],
+          "miniTask": "PowerPoint mein 3 slides banayein aur Slide 2 ka Layout 'Two Content' set karein.",
+          "practiceQuiz": [
+            {"prompt": "PowerPoint presentation mein nayi slide (New Slide) jodne ki shortcut key kya hai?", "choices": ["Ctrl + N", "Ctrl + M", "Ctrl + S", "Ctrl + D"], "correctIndex": 1},
+            {"prompt": "MS PowerPoint file ka default extension kya hota hai?", "choices": [".docx", ".xlsx", ".pptx", ".pdf"], "correctIndex": 2},
+            {"prompt": "Do cheezon (jaise Input vs Output) ko aamne-saamne dikhane ke liye kaunsa Slide Layout best hai?", "choices": ["Two Content", "Blank", "Title Only", "Section Header"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-p2",
+          "shortTitle": "Slide Text & Readability Rules",
+          "title": "P2: Text Formatting, Bullet Rules & Slide Readability",
+          "objective": "6×6 Rule, Font size (24pt+) aur high-contrast text likhna taaki peeche baithe log bhi padh sakein.",
+          "intro": "Sabse badi galti jo beginners karte hain woh hai poora paragraph slide par copy-paste karna! PowerPoint slide kitab ka panna nahi, ek visual billboard hoti hai.",
+          "steps": [
+            "6×6 Rule apnayein: Har slide par max 5–6 short bullet points, aur har line mein max 6–8 shabd likhein.",
+            "Font Size: Heading 32–44 pt aur Body points kam se kam 22–26 pt rakhein taaki room ke last bench se bhi saaf dikhe.",
+            "High Contrast: White/Light background par Dark text, ya Dark Navy background par White text rakhein.",
+            "Speaker Notes: Neeche 'Click to add notes' box mein apne bolne ke lambe points likhein — yeh audience ko nahi dikhte!"
+          ],
+          "example": "Lamba sentence 'Computer memory is divided into RAM which is volatile and ROM which is non-volatile' ke bajay slide par sirf likhein: '• RAM: Temporary Working Memory' aur '• ROM: Permanent Startup Memory'.",
+          "visual": {"type": "table", "title": "Good Slide vs Bad Slide", "headers": ["Feature", "Bad Slide", "Good Slide"], "rows": [["Text Amount", "Poora 15-line paragraph", "4-5 crisp bullet points"], ["Font Size", "12pt chhota text", "24pt–28pt readable text"], ["Colors", "Yellow text on White bg", "Dark text on Light bg (High Contrast)"]]},
+          "commonMistakes": ["12pt size mein poori kahani likhkar projector par padhna."],
+          "quickRevision": ["Keep slides concise (5–6 bullets, 24pt+ font).", "Put detailed speech notes in Speaker Notes pane."],
+          "miniTask": "Ek 4-line paragraph ko 3 short bullet points (max 6 words each) mein rewrite karein.",
+          "practiceQuiz": [
+            {"prompt": "Presentation slides par body text ka kam se kam font size kitna hona chahiye taaki door se saaf dikhe?", "choices": ["8–10 pt", "12 pt", "24–28 pt", "6 pt"], "correctIndex": 2},
+            {"prompt": "Presenter ke yaad rakhne ke liye lambe bolne wale points PowerPoint mein kahan likhne chahiye?", "choices": ["Speaker Notes pane mein", "Slide ke upar chhote font mein", "Filename mein", "Footer mein"], "correctIndex": 0},
+            {"prompt": "Slides par sabse achha color combination kaunsa hota hai?", "choices": ["Yellow text on white background", "High contrast (Dark text on light bg ya White on dark bg)", "Red text on green bg", "Rainbow text"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "mso-p3",
+          "shortTitle": "Images, Shapes, Tables & Charts",
+          "title": "P3: Inserting Images, SmartArt, Tables & Charts in Slides",
+          "objective": "Text ko visual diagrams, comparison tables aur charts mein badalna.",
+          "intro": "Audience words se zyada pictures aur diagrams yaad rakhti hai. PowerPoint ke Insert Tab se aap high-quality photos, SmartArt process diagrams, tables aur Excel charts seedhe slide par dikha sakte hain.",
+          "steps": [
+            "Insert → Pictures: Relevant clean photo lagayein aur unnecessary borders hatayein.",
+            "Insert → SmartArt: Step-by-step process (jaise Cycle ya Hierarchy) 2 clicks mein sundar diagram bana deta hai.",
+            "Insert → Table / Chart: Data compare karne ke liye clean 3-4 column table ya Column/Pie chart dalen.",
+            "Picture Format → Align → Align Center / Distribute Horizontally se objects ko ek line mein barabar rakhna seekhein."
+          ],
+          "example": "Computer IPO Cycle samjhane ke liye 3 text lines likhne ke bajay Insert → SmartArt → Process chunein aur 3 boxes mein Input → Process → Output likh dein!",
+          "visual": {"type": "flow", "title": "SmartArt Example", "boxes": ["Step 1: Insert Tab", "Step 2: Choose SmartArt", "Step 3: Pick Process/Cycle", "Step 4: Enter Short Labels"]},
+          "commonMistakes": ["Watermarked low-quality blurred photos Google Images se uthakar stretch kar dena."],
+          "quickRevision": ["SmartArt converts plain bullet lists into clean visual diagrams."],
+          "miniTask": "Ek slide par Insert → SmartArt se 3-step Process diagram add karein.",
+          "practiceQuiz": [
+            {"prompt": "Bullet points ko turant ek process diagram ya cycle graphic mein badalne ke liye PowerPoint mein kya use karte hain?", "choices": ["SmartArt", "WordArt", "Slide Sorter", "Handout"], "correctIndex": 0},
+            {"prompt": "Kisi slide par do images ko bilkul ek seedh mein barabar align karne ke liye kaunsa tool use hota hai?", "choices": ["Format → Align", "Ctrl + Z", "Transitions", "Slide Show"], "correctIndex": 0},
+            {"prompt": "PowerPoint mein Chart insert karne ka option kis tab mein hota hai?", "choices": ["Insert Tab", "Transitions Tab", "Slide Show Tab", "Review Tab"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-p4",
+          "shortTitle": "Themes & Slide Master",
+          "title": "P4: Themes, Slide Organization & Slide Master",
+          "objective": "Design Themes apply karna, Slide Sorter view se order set karna aur Slide Master samajhna.",
+          "intro": "Agar aapki 20 slides mein har slide ka rang aur font alag hoga toh presentation unprofessional lagegi. Themes aur Slide Master sabhi slides ko ek jaisa clean brand look dete hain.",
+          "steps": [
+            "Design Tab → Themes: Koi ek clean, light Theme chunein — sabhi slides par matching fonts aur colors apply ho jayenge.",
+            "View Tab → Slide Sorter: Saari slides ek saath chhote thumbnails mein dikhti hain jisse drag karke order badalna aasaan hota hai.",
+            "View Tab → Slide Master: Agar aap chahte hain ki har slide ke corner par ek logo ya footer apne-aap dikhe, toh top Master Slide par ek baar lagayein — sabhi slides par aa jayega!"
+          ],
+          "example": "Company training deck ki 25 slides par bottom-right mein logo lagana hai — ek-ek slide par paste karne ke bajay View → Slide Master ki top slide par lagayein, 25 slides par ek saath aa jayega!",
+          "visual": {"type": "table", "title": "PowerPoint Views", "headers": ["View", "Best Use"], "rows": [["Normal View", "Daily slide editing & Speaker notes"], ["Slide Sorter", "Saari slides ek saath dekhna & order badalna"], ["Slide Master", "Sabhi slides par ek saath Logo/Font/Header set karna"], ["Reading View", "Window ke andar slide preview karna"]]},
+          "commonMistakes": ["Har slide par alag-alag background theme lagane ki koshish karna — poore deck mein ek hi theme rakhein."],
+          "quickRevision": ["Slide Master applies global layout/logo/font changes across all slides.", "Slide Sorter is best for reordering slides."],
+          "miniTask": "Design tab se ek clean theme chunein aur View → Slide Sorter mein jakar slide reorder test karein.",
+          "practiceQuiz": [
+            {"prompt": "Sabhi slides par ek hi jagah logo, font aur footer ek baar mein set karne ke liye kis view ka use karte hain?", "choices": ["Slide Master", "Slide Sorter", "Notes Page", "Reading View"], "correctIndex": 0},
+            {"prompt": "Saari slides ko ek saath chhote thumbnails mein dekhkar unka sequence badalne ke liye kaunsa view use hota hai?", "choices": ["Slide Sorter View", "Outline View", "Master View", "Print View"], "correctIndex": 0},
+            {"prompt": "Presentation par matching colors aur fonts ek saath apply karne ke liye kis tab mein Themes milti hain?", "choices": ["Design Tab", "Review Tab", "Animations Tab", "Home Tab"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "mso-p5",
+          "shortTitle": "Transitions & Animations (Theory)",
+          "title": "P5: Slide Transitions vs Object Animations (Concepts & Best Practices)",
+          "objective": "Transitions (slide-to-slide) aur Animations (object-level) ka fark aur clean usage rules samajhna.",
+          "intro": "PowerPoint mein Transitions aur Animations audience ka dhyan focus karne ke liye hote hain. Yeh sirf ek lesson topic hai — dhyan rakhein ki kam aur subtle effects hi professional lagte hain, zyada effects audience ko distract karte hain.",
+          "steps": [
+            "Transition (Transitions Tab): Jab ek SLIDE badalkar doosri slide aati hai (e.g. Fade, Push) — poore presentation mein ek hi subtle transition (jaise Fade) use karein.",
+            "Animation (Animations Tab): Jab EK SLIDE ke andar koi text ya bullet point ya photo appear hoti hai (Entrance, Emphasis, Exit, Motion Path).",
+            "Best Practice: Bullet points ko 'Appear' ya 'Fade' se 'On Click' dikhayein taaki aap ek-ek point samjha sakein."
+          ],
+          "example": "Quiz sawal dikhate waqt Question pehle dikhe aur Answer 'On Click' par aaye — iske liye Answer text par subtle 'Appear' Animation lagate hain!",
+          "visual": {"type": "table", "title": "Transitions vs Animations Comparison", "headers": ["Feature", "Slide Transition", "Object Animation"], "rows": [["Kis Par Lagta Hai", "Poori Slide par (Slide 1 → Slide 2)", "Slide ke andar kisi Text/Image par"], ["Ribbon Tab", "Transitions Tab", "Animations Tab"], ["4 Types / Examples", "Subtle (Fade, Push, Wipe)", "Entrance, Emphasis, Exit, Motion Path"], ["Pro Rule", "Poore deck mein 1 subtle style", "Sirf zaroori points par use karein"]]},
+          "commonMistakes": ["Har text box par Spin, Bounce aur Fly-in lagana aur sound effects lagana — isse presentation cartoon jaisi lagti hai."],
+          "quickRevision": ["Transition = Between two slides.", "Animation = On objects inside a slide (Entrance, Emphasis, Exit, Motion Path)."],
+          "miniTask": "Is comparison table ko padhkar Transitions aur Animations ke 2 main differences notebook mein likhein.",
+          "practiceQuiz": [
+            {"prompt": "Ek slide se doosri slide par jate samay lagne wale effect ko kya kehte hain?", "choices": ["Object Animation", "Slide Transition", "Slide Master", "Theme"], "correctIndex": 1},
+            {"prompt": "Slide ke andar kisi bullet point ya photo par lagne wale effect ko kya kehte hain?", "choices": ["Slide Transition", "Animation", "Header", "Layout"], "correctIndex": 1},
+            {"prompt": "Professional presentation mein Transitions aur Animations ka golden rule kya hai?", "choices": ["Har object par alag-alag loud animation lagana", "Kam aur subtle (jaise Fade/Appear) effects use karna", "Har bullet par sound effect lagana", "Font size 8pt rakhna"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "mso-p6",
+          "shortTitle": "Slide Show & Practical Deck",
+          "title": "P6: Slide Show Controls, Presentation Design & Practical Project",
+          "objective": "F5 / Shift+F5, B/W screen blank shortcuts, Export to PDF aur 6-slide presentation banana.",
+          "intro": "Slides banne ke baad unhe full screen par confidently present karna aur backup ke liye PDF export rakhna zaroori hai.",
+          "steps": [
+            "Start from Beginning: F5 dabayein; Current Slide se start karne ke liye Shift + F5 dabayein.",
+            "Presenter Tricks: Show chalte waqt 'B' dabane par screen Black aur 'W' dabane par White ho jati hai (audience ka dhyan apni taraf lane ke liye!); 'Esc' dabane par Show band hota hai.",
+            "Backup Export: File → Export → Create PDF/XPS se ek PDF copy Pen Drive mein zaroor rakhein — agar doosre PC par PowerPoint version alag ho toh bhi PDF kabhi layout nahi bigadti!"
+          ],
+          "example": "Aapko 'Digital India / Computer Literacy' par 6-slide practical presentation banani hai: 1. Title, 2. Why Computers Matter, 3. 3 Core Uses (SmartArt), 4. Growth Table/Chart, 5. Online Safety Tips, 6. Thank You & Q/A.",
+          "visual": {"type": "table", "title": "Slide Show Live Shortcuts", "headers": ["Key", "Kaam During Live Presentation"], "rows": [["F5", "Start Slide Show from Slide 1"], ["Shift + F5", "Start Slide Show from Current Slide"], ["B / W", "Screen temporarily Black / White karna"], ["Space / → / Click", "Next Slide / Next Animation"], ["Esc", "Exit Slide Show"]]},
+          "commonMistakes": ["Presentation hall mein sirf .pptx le jana aur font missing hone par layout bigad jana — hamesha ek PDF backup saath rakhein."],
+          "quickRevision": ["F5 = Start from Slide 1; Shift+F5 = Start from Current Slide.", "Always carry a PDF backup of your presentation."],
+          "miniTask": "Kam se kam 5 slides ki ek clean presentation banayein, F5 dabakar check karein aur PDF export karein.",
+          "practiceQuiz": [
+            {"prompt": "Slide Show ko Slide 1 se start karne ki shortcut key kya hai?", "choices": ["F2", "F5", "F7", "F12"], "correctIndex": 1},
+            {"prompt": "Current slide (jis par aap kaam kar rahe hain) se Slide Show turant start karne ke liye kya dabate hain?", "choices": ["Ctrl + F5", "Shift + F5", "Alt + F5", "Esc"], "correctIndex": 1},
+            {"prompt": "Presentation le jate samay font/layout bigadne se bachne ke liye kis format mein backup copy rakhni chahiye?", "choices": [".pdf", ".txt", ".zip only", ".wav"], "correctIndex": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mso-capstone",
+      "title": "Module 4: Practical Capstone & Final MS Office Assessment",
+      "lessons": [
+        {
+          "id": "mso-cap-1",
+          "shortTitle": "MS Office Final Capstone",
+          "title": "Capstone: Integrated Office Project & Final Certification Exam",
+          "objective": "Word + Excel + PowerPoint ko ek saath use karne ka review aur Final MS Office Exam pass karna.",
+          "intro": "Real job mein Word, Excel aur PowerPoint ek saath use hote hain: Excel mein calculations & charts bante hain, Word mein detailed report/letters likhe jate hain, aur PowerPoint mein summary present ki jati hai!",
+          "steps": [
+            "Confirm karein ki Word (Resume, Letters, Tables, Mail Merge, PDF), Excel (SUM/AVERAGE/IF/VLOOKUP/Pivot/Charts), aur PowerPoint (Layouts, SmartArt, Slide Master, F5) sab clear hain.",
+            "Practical Check: Teenon files ko ek clean folder mein save karein.",
+            "Ab neeche 'Launch Assessment Quiz' se 30-Question Complete MS Office Final Assessment pass karein (Passing: 60%) aur apna QuizSthal Certificate unlock karein."
+          ],
+          "example": "Annual Coaching Report: Excel mein 100 students ke marks & Pass% nikalen → Chart copy karke PowerPoint mein summary banayein → Word mein parents ke liye Mail Merge letter print karein!",
+          "visual": {"type": "flow", "title": "Complete MS Office Workflow", "boxes": ["Excel (Calculate & Analyze)", "→ Word (Letters & Reports)", "→ PowerPoint (Present Insights)", "→ Final Exam & Certificate"]},
+          "commonMistakes": ["Excel formulas mein '=' lagana bhoolna ya Resume/Presentation ko PDF export kiye bina share karna."],
+          "quickRevision": ["Word (.docx), Excel (.xlsx), PowerPoint (.pptx).", "Pass the 30-Question Final MS Office Assessment (≥60%) to unlock your certificate."],
+          "miniTask": "Word, Excel aur PowerPoint ke apne 3 mini-projects check karein aur Final MS Office Assessment dene ke liye ready ho jayein.",
+          "quizId": "ms-office-final",
+          "practiceQuiz": [
+            {"prompt": "Word, Excel aur PowerPoint ke default file extensions kram se kya hain?", "choices": [".docx, .xlsx, .pptx", ".txt, .pdf, .jpg", ".xlsx, .docx, .pptx", ".pptx, .docx, .xlsx"], "correctIndex": 0},
+            {"prompt": "Excel ke kisi formula se student PASS ya FAIL automatic dikhane ke liye kaunsa function lagate hain?", "choices": ["=SUM()", "=IF()", "=MAX()", "=COUNT()"], "correctIndex": 1},
+            {"prompt": "Complete MS Office Course Certificate unlock karne ke liye kya zaroori hai?", "choices": ["Sabhi 24 lessons complete karna aur Final MS Office Assessment ≥60% se pass karna", "Sirf Module 1 dekhna", "Sirf PowerPoint kholna", "Koi quiz nahi dena"], "correctIndex": 0}
+          ]
+        }
+      ]
+    }
+  ]
+}

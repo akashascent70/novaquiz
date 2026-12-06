@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root-prefix="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Admin Panel | QuizSthal</title>
+  <meta name="description" content="Protected QuizSthal Admin Panel for managing students, quizzes, courses, 30-day challenge, and certificates." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://quizsthal.pages.dev/admin/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="../site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QuizSthal" />
+  <meta property="og:title" content="Admin Panel | QuizSthal" />
+  <meta property="og:description" content="Protected QuizSthal Admin Panel for managing students, quizzes, courses, 30-day challenge, and certificates." />
+  <meta property="og:url" content="https://quizsthal.pages.dev/admin/" />
+  <meta property="og:image" content="https://quizsthal.pages.dev/assets/img/og-quizsthal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Admin Panel | QuizSthal" />
+  <meta name="twitter:description" content="Protected QuizSthal Admin Panel for managing students, quizzes, courses, 30-day challenge, and certificates." />
+  <meta name="twitter:image" content="https://quizsthal.pages.dev/assets/img/og-quizsthal.png" />
+
+  <link rel="stylesheet" href="../assets/css/quizsthal.css" />
+  <script defer src="../assets/js/quizsthal-config.js"></script>
+  <script defer src="../assets/js/quizsthal-core.js"></script>
+  <script defer src="../assets/js/quizsthal-supabase.js"></script>
+  <script defer src="../assets/js/quizsthal-shell.js"></script>
+  <script defer src="../assets/js/quizsthal-questions-it.js"></script>
+  <script defer src="../assets/js/quizsthal-admin.js"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="../" class="flex items-center gap-2 shrink-0" aria-label="QuizSthal Home">
+        <img src="../assets/img/quizsthal-logo.svg" alt="QuizSthal — Learn. Practice. Achieve." width="185" height="38" class="h-9 w-auto" />
+      </a>
+
+      <!-- Primary Student Learning Navigation: Strictly TWO Primary Sections -->
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+        <a href="../quiz/" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">Student Quiz</a>
+        <a href="../learn/" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">Learning Path</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="qs-header-guest-actions" class="hidden sm:flex items-center gap-2">
+          <a href="../auth/" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200">Login</a>
+          <a href="../auth/?mode=register" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white">Register</a>
+        </div>
+
+        <div id="qs-header-student-pill" class="hidden items-center gap-2 pl-2 pr-1.5 py-1 rounded-full bg-indigo-50 border border-indigo-200">
+          <span id="qs-header-student-avatar" class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">QS</span>
+          <a href="../dashboard/" id="qs-header-student-name" class="text-xs font-bold text-slate-900 max-w-[110px] truncate hover:underline">Student</a>
+          <a href="../dashboard/" class="px-2 py-1 rounded-full bg-white text-indigo-700 border border-indigo-200 text-[11px] font-semibold">Dashboard</a>
+          <button id="qs-header-logout-btn" type="button" class="px-2 py-1 rounded-full bg-white text-rose-600 border border-rose-200 text-[11px] font-semibold hover:bg-rose-50">Logout</button>
+        </div>
+
+        <button id="qs-mobile-menu-btn" type="button" aria-expanded="false" aria-controls="qs-mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="qs-mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="../quiz/" class="px-3 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 text-center">Student Quiz</a>
+        <a href="../learn/" class="px-3 py-2 rounded-lg text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 text-center">Learning Path</a>
+      </div>
+      <div id="qs-mobile-guest-actions" class="grid grid-cols-2 gap-2">
+        <a href="../auth/" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 text-center">Login</a>
+        <a href="../auth/?mode=register" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white text-center">Register</a>
+      </div>
+      <div id="qs-mobile-student-actions" class="hidden grid grid-cols-2 gap-2">
+        <a href="../dashboard/" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white text-center">My Dashboard</a>
+        <button id="qs-mobile-logout-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <section id="adm-login-view" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
+      <h1 class="text-xl font-extrabold text-slate-900">QuizSthal Admin Login</h1>
+      <p class="text-xs text-slate-500">Sign in with your Supabase allow-listed administrator email and password.</p>
+      <form id="adm-login-form" class="space-y-4">
+        <div>
+          <label for="adm-login-email" class="block text-xs font-bold text-slate-700 mb-1">Admin Email</label>
+          <input id="adm-login-email" type="email" required autocomplete="email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label for="adm-login-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input id="adm-login-password" type="password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">Sign In to Admin Panel</button>
+      </form>
+    </section>
+
+    <section id="adm-dashboard-view" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-extrabold text-slate-900">QuizSthal Admin Panel</h1>
+          <p class="text-xs text-slate-500">Real-time Students, Quizzes, Courses, 30-Day Challenge &amp; Certificate Registry</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="adm-refresh-all-btn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Sync Backend</button>
+          <button id="adm-logout-btn" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-semibold">Logout</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+        <button data-admin-tab="overview" type="button" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white">Overview</button>
+        <button data-admin-tab="students" type="button" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600">Students</button>
+        <button data-admin-tab="quizzes" type="button" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600">Quizzes &amp; Banks</button>
+        <button data-admin-tab="courses" type="button" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600">Courses &amp; 30-Day</button>
+        <button data-admin-tab="certificates" type="button" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600">Certificates</button>
+        <button data-admin-tab="settings" type="button" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600">Settings</button>
+      </div>
+
+      <div id="admin-tab-overview" class="space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div class="bg-white rounded-xl border border-slate-200 p-4"><div class="text-[11px] font-bold text-slate-500">Total Students</div><div id="adm-stat-total-students" class="text-2xl font-extrabold text-indigo-600">0</div></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4"><div class="text-[11px] font-bold text-slate-500">Active Students</div><div id="adm-stat-active-students" class="text-2xl font-extrabold text-emerald-600">0</div></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4"><div class="text-[11px] font-bold text-slate-500">Quizzes</div><div id="adm-stat-total-quizzes" class="text-2xl font-extrabold text-slate-900">0</div></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4"><div class="text-[11px] font-bold text-slate-500">Courses</div><div id="adm-stat-total-courses" class="text-2xl font-extrabold text-slate-900">4</div></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4"><div class="text-[11px] font-bold text-slate-500">Quiz Attempts</div><div id="adm-stat-total-attempts" class="text-2xl font-extrabold text-blue-600">0</div></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4"><div class="text-[11px] font-bold text-slate-500">Completions</div><div id="adm-stat-course-completions" class="text-2xl font-extrabold text-teal-600">0</div></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4"><div class="text-[11px] font-bold text-slate-500">Certificates</div><div id="adm-stat-certs-issued" class="text-2xl font-extrabold text-amber-600">0</div></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <h2 class="text-sm font-extrabold text-slate-900">Recent Quiz Attempts</h2>
+          <div id="adm-overview-recent-attempts" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div id="admin-tab-students" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap gap-3">
+          <input id="adm-student-search" type="text" placeholder="Search student name, email, or mobile..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="adm-student-status-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="suspended">Suspended</option>
+          </select>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead><tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase"><th class="py-3 px-4">Student Name</th><th class="py-3 px-4">Email</th><th class="py-3 px-4">Mobile</th><th class="py-3 px-4">Attempts</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Actions</th></tr></thead>
+            <tbody id="adm-students-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="admin-tab-quizzes" class="hidden space-y-5">
+        <form id="adm-new-quiz-form" class="bg-white rounded-2xl border border-slate-200 p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+          <div class="sm:col-span-2"><label for="adm-nq-title" class="block text-xs font-bold mb-1">New Quiz Title</label><input id="adm-nq-title" required placeholder="e.g. Excel Formulas Quiz" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <div><label for="adm-nq-cat" class="block text-xs font-bold mb-1">Category</label><input id="adm-nq-cat" value="Practice Quiz" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label for="adm-nq-dur" class="block text-xs font-bold mb-1">Mins</label><input id="adm-nq-dur" type="number" value="20" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="adm-nq-pass" class="block text-xs font-bold mb-1">Pass%</label><input id="adm-nq-pass" type="number" value="40" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">+ Create Quiz</button>
+        </form>
+
+        <div id="adm-quizzes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <select id="adm-bank-selector" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            <input id="adm-q-search" type="text" placeholder="Search questions..." class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer">
+              Import JSON <input id="adm-import-bank-input" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+          <form id="adm-add-q-form" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <input id="adm-aq-topic" placeholder="Topic" required class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <select id="adm-aq-correct" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select>
+            <input id="adm-aq-prompt" placeholder="Question prompt..." required class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input id="adm-aq-c0" placeholder="Option A" required class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input id="adm-aq-c1" placeholder="Option B" required class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input id="adm-aq-c2" placeholder="Option C" required class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input id="adm-aq-c3" placeholder="Option D" required class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <button type="submit" class="sm:col-span-2 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Add Question to Selected Bank</button>
+          </form>
+          <div id="adm-questions-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div id="admin-tab-courses" class="hidden space-y-6">
+        <form id="adm-course-form" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 class="text-sm font-extrabold text-slate-900">Create or Edit Course (CMS)</h2>
+            <button id="adm-c-reset-btn" type="button" class="text-xs font-semibold text-indigo-600 hover:underline">+ New Course Form</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label for="adm-c-id" class="block text-xs font-bold mb-1">Course ID / Slug</label><input id="adm-c-id" required placeholder="e.g. ms-word" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" /></div>
+            <div><label for="adm-c-title" class="block text-xs font-bold mb-1">Course Title</label><input id="adm-c-title" required placeholder="e.g. Microsoft Word Complete Course" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" /></div>
+            <div><label for="adm-c-badge" class="block text-xs font-bold mb-1">Badge Label</label><input id="adm-c-badge" placeholder="e.g. MS Word • Modules &amp; Projects" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" /></div>
+            <div class="sm:col-span-2"><label for="adm-c-subtitle" class="block text-xs font-bold mb-1">Course Subtitle / Description</label><input id="adm-c-subtitle" placeholder="Hindi &amp; English structured modules, video lessons, practical tasks, and PDF certificate." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" /></div>
+            <div><label for="adm-c-cat" class="block text-xs font-bold mb-1">Category</label><input id="adm-c-cat" value="Computer Course" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" /></div>
+            <div><label for="adm-c-dur" class="block text-xs font-bold mb-1">Duration Label</label><input id="adm-c-dur" value="Self-paced" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" /></div>
+            <div><label for="adm-c-pass" class="block text-xs font-bold mb-1">Pass %</label><input id="adm-c-pass" type="number" min="1" max="100" value="60" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" /></div>
+            <div><label for="adm-c-quiz" class="block text-xs font-bold mb-1">Linked Final Quiz ID</label><input id="adm-c-quiz" placeholder="e.g. ms-word-final" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" /></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-700">
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input id="adm-c-pub" type="checkbox" class="w-4 h-4 text-indigo-600 rounded" /> Published (visible to students)</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input id="adm-c-html" type="checkbox" class="w-4 h-4 text-indigo-600 rounded" /> Enable HTML Live Editor</label>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Save Course &amp; Sync to Cloud</button>
+          </div>
+        </form>
+
+        <div id="adm-courses-list" class="space-y-3"></div>
+
+        <div id="adm-course-studio" class="hidden bg-white rounded-2xl border-2 border-indigo-200 p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Curriculum &amp; YouTube Video Manager</span>
+              <h3 id="adm-studio-course-title" class="text-lg font-extrabold text-slate-900">Course Studio</h3>
+            </div>
+            <button id="adm-studio-sync-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Sync Full Curriculum to Cloud</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-4 space-y-4">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+                <div class="text-xs font-extrabold uppercase text-slate-700">1. Modules</div>
+                <form id="adm-add-module-form" class="flex gap-2">
+                  <input id="adm-mod-title-input" required placeholder="New Module Title..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">+ Add</button>
+                </form>
+                <div id="adm-modules-list" class="space-y-1.5"></div>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase text-slate-700">2. Lessons in Module</span>
+                  <button id="adm-new-lesson-btn" type="button" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-bold">+ New Lesson</button>
+                </div>
+                <div id="adm-lessons-list" class="space-y-1.5"></div>
+              </div>
+            </div>
+
+            <form id="adm-lesson-form" class="lg:col-span-8 rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+                <span class="text-xs font-extrabold uppercase text-slate-800">3. Lesson Content &amp; YouTube Video Editor</span>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer"><input id="adm-l-pub" type="checkbox" class="w-4 h-4 text-emerald-600 rounded" /> Lesson Published</label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2"><label for="adm-l-title" class="block text-xs font-bold mb-1">Lesson Title</label><input id="adm-l-title" required placeholder="e.g. Lesson 1: What is a Computer?" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" /></div>
+                <div><label for="adm-l-short" class="block text-xs font-bold mb-1">Short Label</label><input id="adm-l-short" placeholder="e.g. Intro &amp; IPO" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" /></div>
+                <div><label for="adm-l-id" class="block text-xs font-bold mb-1">Lesson ID</label><input id="adm-l-id" required placeholder="e.g. cb-m1-l1" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-mono" /></div>
+                <div><label for="adm-l-day" class="block text-xs font-bold mb-1">Day # (30-Day optional)</label><input id="adm-l-day" type="number" min="1" max="30" placeholder="Optional" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" /></div>
+                <div><label for="adm-l-quiz-id" class="block text-xs font-bold mb-1">Linked Quiz ID (optional)</label><input id="adm-l-quiz-id" placeholder="e.g. mock-fundamentals" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-mono" /></div>
+              </div>
+
+              <div class="rounded-xl bg-white border border-indigo-200 p-3.5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-indigo-800">YouTube Video Attachment (Zero Local Video Uploads)</span>
+                  <span id="adm-l-yt-status" class="text-[11px] font-bold text-slate-500">No video linked</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div><label for="adm-l-yt-url" class="block text-[11px] font-bold mb-1">YouTube URL or 11-char Video ID</label><input id="adm-l-yt-url" placeholder="https://youtu.be/... or watch?v=..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></div>
+                  <div><label for="adm-l-yt-dur" class="block text-[11px] font-bold mb-1">Video Duration</label><input id="adm-l-yt-dur" placeholder="e.g. 12 Minutes" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></div>
+                  <div><label for="adm-l-yt-title" class="block text-[11px] font-bold mb-1">Video Title</label><input id="adm-l-yt-title" placeholder="Hindi 2D Explainer Title" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></div>
+                  <div><label for="adm-l-yt-thumb" class="block text-[11px] font-bold mb-1">Custom Thumbnail URL (optional)</label><input id="adm-l-yt-thumb" placeholder="Auto hqdefault if blank" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></div>
+                  <div class="sm:col-span-2"><label for="adm-l-yt-desc" class="block text-[11px] font-bold mb-1">Video Description</label><input id="adm-l-yt-desc" placeholder="Short summary shown under video..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer"><input id="adm-l-yt-pub" type="checkbox" checked class="w-4 h-4 text-indigo-600 rounded" /> Publish Video</label>
+                  <button id="adm-l-yt-preview-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Preview Video ▶</button>
+                </div>
+                <img id="adm-l-yt-thumb-preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="YouTube thumbnail preview" class="hidden w-56 aspect-video rounded-lg border border-slate-200 object-cover" />
+                <div id="adm-l-yt-preview-box" class="hidden aspect-video rounded-xl overflow-hidden bg-slate-900"></div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-2.5">
+                <div><label for="adm-l-obj" class="block text-xs font-bold mb-1">Learning Objective</label><input id="adm-l-obj" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" /></div>
+                <div><label for="adm-l-intro" class="block text-xs font-bold mb-1">Theory &amp; Topic Introduction (Hindi / English)</label><textarea id="adm-l-intro" rows="3" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"></textarea></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div><label for="adm-l-steps" class="block text-xs font-bold mb-1">Step-by-Step Guide (one step per line)</label><textarea id="adm-l-steps" rows="3" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"></textarea></div>
+                  <div><label for="adm-l-points" class="block text-xs font-bold mb-1">Important Points &amp; Revision (one per line)</label><textarea id="adm-l-points" rows="3" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"></textarea></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div><label for="adm-l-example" class="block text-xs font-bold mb-1">Practical Real-Life Example</label><textarea id="adm-l-example" rows="2" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"></textarea></div>
+                  <div><label for="adm-l-task" class="block text-xs font-bold mb-1">Practice Task (Hands-On Mini-Task)</label><textarea id="adm-l-task" rows="2" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"></textarea></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div><label for="adm-l-notes-url" class="block text-xs font-bold mb-1">Downloadable Notes / PDF URL (optional)</label><input id="adm-l-notes-url" placeholder="https://..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" /></div>
+                  <div><label for="adm-l-practice-url" class="block text-xs font-bold mb-1">Practice File URL (optional)</label><input id="adm-l-practice-url" placeholder="https://..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" /></div>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer"><input id="adm-l-html" type="checkbox" class="w-4 h-4 text-indigo-600 rounded" /> Enable Interactive HTML Sandbox for this lesson</label>
+                <div><label for="adm-l-starter-html" class="block text-xs font-bold mb-1">Starter HTML Code (if sandbox enabled)</label><textarea id="adm-l-starter-html" rows="3" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-mono"></textarea></div>
+                <div><label for="adm-l-pquiz-json" class="block text-xs font-bold mb-1">Quick Practice Questions JSON Array</label><textarea id="adm-l-pquiz-json" rows="3" placeholder='[{"prompt":"...","choices":["A","B","C","D"],"correctIndex":0}]' class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-mono"></textarea></div>
+              </div>
+
+              <div class="flex flex-wrap justify-end gap-2">
+                <button id="adm-l-delete-btn" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-bold">Delete Lesson</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Save Lesson &amp; Sync to Cloud</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-tab-certificates" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <input id="adm-cert-search" type="text" placeholder="Search Certificate ID, student, or course..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead><tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase"><th class="py-3 px-4">Certificate ID</th><th class="py-3 px-4">Student</th><th class="py-3 px-4">Course</th><th class="py-3 px-4">Score</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Actions</th></tr></thead>
+            <tbody id="adm-certs-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="admin-tab-settings" class="hidden max-w-2xl bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+        <form id="adm-settings-form" class="space-y-4">
+          <div><label for="adm-set-site-url" class="block text-xs font-bold mb-1">Canonical Site URL (SITE_URL)</label><input id="adm-set-site-url" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <div><label for="adm-set-center-name" class="block text-xs font-bold mb-1">Platform Title</label><input id="adm-set-center-name" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <div><label for="adm-set-subtitle" class="block text-xs font-bold mb-1">Subtitle</label><input id="adm-set-subtitle" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label for="adm-set-timer" class="block text-xs font-bold mb-1">Default Timer (Min)</label><input id="adm-set-timer" type="number" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="adm-set-pass" class="block text-xs font-bold mb-1">Default Pass %</label><input id="adm-set-pass" type="number" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          </div>
+          <div><label for="adm-set-supa-url" class="block text-xs font-bold mb-1">Supabase URL</label><input id="adm-set-supa-url" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <div><label for="adm-set-supa-anon" class="block text-xs font-bold mb-1">Supabase Publishable Key (Anon)</label><input id="adm-set-supa-anon" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold">Save Settings</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="adm-student-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-xl">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
+          <div>
+            <h3 id="adm-stu-modal-title" class="text-lg font-extrabold text-slate-900">Student Profile</h3>
+            <p id="adm-stu-modal-meta" class="text-xs text-slate-500"></p>
+          </div>
+          <button id="adm-stu-modal-close" type="button" class="px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold">Close</button>
+        </div>
+        <div id="adm-stu-modal-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-7 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+      <div>
+        <strong class="text-slate-900">QuizSthal</strong> — Learn. Practice. Achieve.
+        <span class="mx-2 text-slate-300">•</span>
+        <span>100% Free Educational Platform</span>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-4">
+        <a href="../verify/" class="font-semibold text-indigo-700 hover:underline">Verify Certificate</a>
+        <a href="../about/" class="hover:text-indigo-600">About</a>
+        <a href="../contact/" class="hover:text-indigo-600">Contact</a>
+        <a href="../privacy/" class="hover:text-indigo-600">Privacy Policy</a>
+        <a href="../terms/" class="hover:text-indigo-600">Terms &amp; Conditions</a>
+        <a href="../admin/" class="hover:text-indigo-600">Admin</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

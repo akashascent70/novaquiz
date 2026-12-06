@@ -1,0 +1,740 @@
+{
+  "id": "computer-basics",
+  "title": "Computer Basics: Zero to Hero",
+  "subtitle": "7-Module structured Hindi & Hinglish foundation course — bilkul zero se computer chalana, files manage karna, typing, internet safety aur troubleshooting seekhein.",
+  "routePath": "learn/computer-basics/",
+  "finalQuizId": "cb-final",
+  "modules": [
+    {
+      "id": "cb-m1",
+      "title": "M1: Introduction to Computers",
+      "lessons": [
+        {
+          "id": "cb-m1-l1",
+          "shortTitle": "What is a Computer & Uses",
+          "title": "Lesson 1: Computer Kya Hai, Types aur Real-Life Uses",
+          "objective": "Computer ka IPO cycle, types (Desktop, Laptop, Tablet) aur daily uses samajhna.",
+          "intro": "Computer ek electronic machine hai jo humse Data (Input) leta hai, use Process karta hai aur sahi Result (Output) deta hai. Aaj schools, banks, shops, railway booking aur offices mein har kaam computer ke bina adhoora hai.",
+          "steps": [
+            "Input: Keyboard ya Mouse se data ya command computer ko dein.",
+            "Process: CPU andar us data par calculation ya decision leta hai.",
+            "Output: Monitor screen par result dikhta hai ya Printer se paper par print hota hai.",
+            "Storage: Zaroori files ko baad mein use karne ke liye Hard Disk ya SSD mein save karein."
+          ],
+          "example": "Railway Ticket Booking Counter par clerk aapka naam aur train number keyboard se dalta hai (Input), server seat check karta hai (Process), aur screen par seat dikhakar ticket print kar deta hai (Output).",
+          "visual": {
+            "type": "flow",
+            "title": "Computer IPO Cycle",
+            "boxes": ["1. Input (Keyboard/Mouse)", "2. Process (CPU)", "3. Output (Monitor/Printer)", "4. Storage (SSD/HDD)"]
+          },
+          "commonMistakes": [
+            "Sirf Monitor ko poora computer samajhna — Monitor sirf display screen hai, asli dimag CPU box hota hai.",
+            "Computer ko direct switch board se band karna — hamesha Windows Start Menu → Shut Down use karein."
+          ],
+          "quickRevision": [
+            "IPO = Input → Process → Output.",
+            "Father of Computer: Charles Babbage.",
+            "Computer types: Desktop PC, Laptop, Tablet, Server."
+          ],
+          "miniTask": "Apne aas-paas ke 3 real-life computer uses (e.g., Bank Passbook print, Billing counter, Online Exam) note karein aur IPO cycle pehchanein.",
+          "practiceQuiz": [
+            {"prompt": "Computer ka sahi kaam karne ka order (IPO cycle) kya hai?", "choices": ["Output → Input → Process", "Input → Process → Output", "Process → Output → Input", "Save → Print → Input"], "correctIndex": 1},
+            {"prompt": "Computer ka जनक (Father of Computer) kise kaha jata hai?", "choices": ["Charles Babbage", "Bill Gates", "Newton", "Einstein"], "correctIndex": 0},
+            {"prompt": "Inmein se kaunsa portable computer hai jise bag mein rakh kar kahin bhi le ja sakte hain?", "choices": ["Desktop Tower", "Laptop", "CRT Monitor", "Dot Matrix Printer"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "cb-m1-l2",
+          "shortTitle": "Hardware & Input/Output",
+          "title": "Lesson 2: Hardware vs Software & Input/Output Devices",
+          "objective": "Physical parts (Hardware) aur Programs (Software) mein farq aur Input/Output devices pehchanna.",
+          "intro": "Computer do cheezon ke milne se chalta hai: Hardware (jinhe aap chhoo sakte hain) aur Software (jinhe aap sirf screen par dekh aur use kar sakte hain). Bina Software ke Hardware bekar hai aur bina Hardware ke Software chal nahi sakta.",
+          "steps": [
+            "Hardware pehchanein: Monitor, Keyboard, Mouse, CPU Cabinet, Printer, Speaker, Pen Drive.",
+            "Software samjhein: Windows (Operating System), MS Word, Excel, Chrome, Calculator.",
+            "Input Devices: Jo data andar bhejte hain (Keyboard, Mouse, Scanner, Microphone, Webcam).",
+            "Output Devices: Jo result bahar dikhate/sunate hain (Monitor, Printer, Speaker, Projector)."
+          ],
+          "example": "Aapke mobile mein Phone ki body aur screen 'Hardware' hai, aur WhatsApp ya YouTube 'Software' hai. Jab aap mic mein bolte hain (Input), toh saamne wale ke speaker se aawaz aati hai (Output).",
+          "visual": {
+            "type": "table",
+            "title": "Hardware vs Software & Input vs Output",
+            "headers": ["Category", "Examples", "Main Kaam"],
+            "rows": [
+              ["Input Devices", "Keyboard, Mouse, Scanner, Mic", "Computer ko data/command dena"],
+              ["Output Devices", "Monitor, Printer, Speaker", "User ko result dikhana/sunana"],
+              ["System Software", "Windows 10/11, Linux", "Poore computer ko chalana"],
+              ["Application Software", "MS Word, Excel, Chrome", "Specific kaam (letter, sheet) karna"]
+            ]
+          },
+          "commonMistakes": [
+            "Scanner ko Output device samajhna — Scanner paper ko digital banakar computer ke andar dalta hai, isliye woh Input device hai.",
+            "Printer ko Input device samajhna — Printer computer se paper bahar deta hai, isliye woh Output device hai."
+          ],
+          "quickRevision": [
+            "Hardware = Touchable parts; Software = Programs.",
+            "Mouse is a Pointing & Input device.",
+            "Scanner = Input; Printer = Output."
+          ],
+          "miniTask": "Apne desk ya lab ke 4 Input aur 3 Output devices ki list check karein.",
+          "practiceQuiz": [
+            {"prompt": "Paper photo ko computer mein daalne ke liye kaunsa Input device use hota hai?", "choices": ["Printer", "Scanner", "Speaker", "Monitor"], "correctIndex": 1},
+            {"prompt": "MS Word aur Google Chrome kya hain?", "choices": ["Hardware", "Input Device", "Application Software", "Output Cable"], "correctIndex": 2},
+            {"prompt": "Monitor kis category ka device hai?", "choices": ["Output Device", "Input Device", "Memory", "Virus"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "cb-m1-l3",
+          "shortTitle": "CPU, RAM & Storage Units",
+          "title": "Lesson 3: CPU, RAM, ROM, SSD & Memory Units",
+          "objective": "CPU ke parts, RAM vs Hard Disk/SSD ka antar aur Bit, Byte, KB, MB, GB units yaad karna.",
+          "intro": "Har computer mein processing ke liye CPU, turant kaam karne ke liye RAM aur files hamesha save rakhne ke liye Hard Disk / SSD hota hai. Memory ki size samajhna har competitive aur basic computer test ke liye zaroori hai.",
+          "steps": [
+            "CPU (Brain): ALU (Calculations), CU (Control), aur Registers se milkar banta hai.",
+            "RAM (Random Access Memory): Temporary working table hai — bijli jane par unsaved data mit jata hai (Volatile).",
+            "ROM (Read Only Memory): Permanent startup instructions rakhta hai (Non-Volatile).",
+            "HDD / SSD: Aapki saari photos, videos aur documents permanently store karta hai."
+          ],
+          "example": "Sochiye aap padhai kar rahe hain: Aapki 'Study Table' = RAM (jitni badi table, utni zyada books ek saath khol sakte hain) aur aapki 'Almira / Bag' = Hard Disk/SSD (jahan saari books hamesha safe rakhi rehti hain).",
+          "visual": {
+            "type": "table",
+            "title": "Computer Data Measurement Chart",
+            "headers": ["Unit", "Barabar Value", "Asli Zindagi Example"],
+            "rows": [
+              ["1 Bit", "0 ya 1", "Data ki sabse chhoti ikai"],
+              ["1 Byte", "8 Bits", "1 akshar (jaise 'A') save karne ke liye"],
+              ["1 KB (Kilobyte)", "1024 Bytes", "Chhota text note ya passport photo"],
+              ["1 MB (Megabyte)", "1024 KB", "1 clear PDF marksheet ya MP3 song"],
+              ["1 GB (Gigabyte)", "1024 MB", "1 HD movie ya mobile RAM size"]
+            ]
+          },
+          "commonMistakes": [
+            "1 KB = 1000 Bytes samajhna — Computer binary par chalta hai isliye sahi answer 1024 Bytes hota hai.",
+            "RAM aur Storage (ROM/SSD) ko ek hi cheez manna."
+          ],
+          "quickRevision": [
+            "Smallest unit = Bit (0 or 1); 1 Byte = 8 Bits.",
+            "1 KB = 1024 Bytes, 1 MB = 1024 KB, 1 GB = 1024 MB.",
+            "RAM = Temporary (Volatile); SSD/HDD = Permanent."
+          ],
+          "miniTask": "Apne computer ya phone ki Settings → About mein check karein ki usmein kitni GB RAM aur kitni GB Storage hai.",
+          "practiceQuiz": [
+            {"prompt": "Computer data ki sabse chhoti unit kya hai?", "choices": ["Byte", "Bit", "KB", "MB"], "correctIndex": 1},
+            {"prompt": "1 Kilobyte (KB) mein kitne Bytes hote hain?", "choices": ["512", "1000", "1024", "8"], "correctIndex": 2},
+            {"prompt": "Inmein se kaunsi Volatile (Temporary) memory hai?", "choices": ["SSD", "Hard Disk", "RAM", "ROM"], "correctIndex": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cb-m2",
+      "title": "M2: Operating System Basics",
+      "lessons": [
+        {
+          "id": "cb-m2-l1",
+          "shortTitle": "Windows Desktop & Start Menu",
+          "title": "Lesson 4: Windows Intro, Desktop & Start Menu",
+          "objective": "Windows OS, Desktop screen, Wallpaper, Icons aur Start Menu ko aasani se use karna.",
+          "intro": "Operating System (OS) ek manager ki tarah hai jo aapke aur computer hardware ke beech baat karwata hai. Microsoft Windows duniya ka sabse popular OS hai, aur jab PC on hota hai toh sabse pehle Desktop screen dikhti hai.",
+          "steps": [
+            "Computer on karein aur Windows login screen par apna PIN/Password dalein.",
+            "Desktop dekhein: Yeh main workspace hai jahan Recycle Bin aur shortcut icons hote hain.",
+            "Left-bottom mein Start Button (Windows logo) par click karein ya Keyboard par Win key dabayein.",
+            "Start Menu mein kisi app ka naam type karke (jaise 'Notepad' ya 'Calculator') turant kholein."
+          ],
+          "example": "Jaise kisi office mein Reception desk hota hai jahan se har kamre ka rasta milta hai, waise hi Windows mein Start Menu aapka reception hai — yahin se har app, Settings aur Power (Shut Down/Restart) milta hai.",
+          "visual": {
+            "type": "flow",
+            "title": "Windows Screen Structure",
+            "boxes": ["Desktop (Wallpaper + Icons)", "Start Menu (All Apps + Search)", "Taskbar (Running Apps)", "System Tray (Time, Wi-Fi, Sound)"]
+          },
+          "commonMistakes": [
+            "Saari personal files Desktop par hi rakhna — isse Desktop bhar jata hai aur PC slow lagta hai.",
+            "Shut Down ki jagah Sleep dabakar CPU plug band kar dena."
+          ],
+          "quickRevision": [
+            "Windows Key kholta hai Start Menu.",
+            "Deleted files Recycle Bin mein jati hain.",
+            "Safe band karne ka tareeka: Start → Power → Shut Down."
+          ],
+          "miniTask": "Keyboard par Windows Key dabakar 'Calculator' search karein aur open karke 125 × 8 calculate karein.",
+          "practiceQuiz": [
+            {"prompt": "Inmein se kaunsa ek Operating System (OS) hai?", "choices": ["MS Word", "Microsoft Windows", "Google Chrome", "PDF"], "correctIndex": 1},
+            {"prompt": "Keyboard par kaunsi key dabane se Start Menu turant khulta hai?", "choices": ["Caps Lock", "Windows Key", "F12", "Backspace"], "correctIndex": 1},
+            {"prompt": "Computer on hone par jo pehli main screen aati hai use kya kehte hain?", "choices": ["Taskbar", "Desktop", "Recycle Bin", "Browser"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "cb-m2-l2",
+          "shortTitle": "Taskbar, Mouse & Icons",
+          "title": "Lesson 5: Taskbar, Mouse Operations & Desktop Icons",
+          "objective": "Mouse ke 5 main actions aur Taskbar ke har hisse ko samajhna.",
+          "intro": "Screen ke bilkul neeche wali patti ko Taskbar kehte hain. Mouse ke bina Windows mein kaam slow hota hai — isliye Left-Click, Right-Click, Double-Click, Drag-and-Drop aur Scroll par pakad banana bahut zaroori hai.",
+          "steps": [
+            "Single Left-Click: Kisi icon ya button ko select karne ke liye.",
+            "Double Left-Click: Kisi file ya folder ko jaldi kholne ke liye (2 quick clicks).",
+            "Right-Click: Options menu (Rename, Copy, Delete, Properties) kholne ke liye.",
+            "Drag & Drop: Left button dabaye rakh kar icon ko nayi jagah le jakar chhodna.",
+            "Taskbar par aksar use hone wale apps (jaise Chrome, Word) Right-Click → Pin to Taskbar karein."
+          ],
+          "example": "Aap ek saath MS Word mein resume likh rahe hain aur Chrome mein job form dekh rahe hain — Taskbar par dono icons dikhte hain, bas ek click ya Alt+Tab se turant switch karein.",
+          "visual": {
+            "type": "table",
+            "title": "Mouse Actions Cheat Sheet",
+            "headers": ["Action", "Kaise Karein", "Use"],
+            "rows": [
+              ["Left-Click", "1 baar Left button", "Select item / Open button"],
+              ["Double-Click", "2 baar jaldi Left button", "Folder ya File open karna"],
+              ["Right-Click", "1 baar Right button", "Context Menu (Rename/Copy/Properties)"],
+              ["Drag & Drop", "Left hold + move + release", "Files move karna ya window khiskana"],
+              ["Scroll Wheel", "Beech ka wheel ghumana", "Page upar-neeche karna"]
+            ]
+          },
+          "commonMistakes": [
+            "Folder kholne ke liye 1 baar click karke intezaar karna — Folder kholne ke liye Double-Click ya Select + Enter zaroori hai.",
+            "Website link par double-click karna — Web links sirf 1 Single-Click se khulte hain."
+          ],
+          "quickRevision": [
+            "Right-click = Options Menu; Double-click = Open Folder/File.",
+            "Taskbar ke right side mein System Tray (Clock, Wi-Fi, Volume, Battery) hota hai."
+          ],
+          "miniTask": "Desktop par kisi empty jagah par Right-Click karke View → Medium Icons check karein aur F5 se Refresh karein.",
+          "practiceQuiz": [
+            {"prompt": "Kisi folder ko open karne ke liye Mouse se kya karte hain?", "choices": ["Single Right-Click", "Double Left-Click", "Scroll Up", "Triple Right-Click"], "correctIndex": 1},
+            {"prompt": "Properties, Rename aur Copy wala menu kis click se khulta hai?", "choices": ["Left-Click", "Double-Click", "Right-Click", "Middle Wheel"], "correctIndex": 2},
+            {"prompt": "Windows mein Time, Date, Volume aur Wi-Fi icon Taskbar ke kis side hote hain?", "choices": ["Top-Left", "Bottom-Right (System Tray)", "Center", "Start Menu ke andar"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "cb-m2-l3",
+          "shortTitle": "Windows Settings & Personalization",
+          "title": "Lesson 6: Windows Settings, Display & Personalization",
+          "objective": "Settings (Win + I) kholkar Wi-Fi, Sound, Wallpaper, Date/Time aur Brightness adjust karna.",
+          "intro": "Windows Settings (shortcut: Win + I) aapke computer ka control room hai. Yahan se aap Wi-Fi connect kar sakte hain, wallpaper badal sakte hain, screen brightness set kar sakte hain aur storage dekh sakte hain.",
+          "steps": [
+            "Keyboard par Windows + I dabayein ya Start Menu mein Settings gear icon par click karein.",
+            "Network & Internet mein jakar apna Wi-Fi ya Mobile Hotspot connect karein.",
+            "System → Display & Sound mein jakar Brightness, Text Scale aur Speaker Volume adjust karein.",
+            "Personalization mein jakar clean Wallpaper aur Light/Dark theme choose karein."
+          ],
+          "example": "Raat mein padhai karte waqt aankhon par zor pad raha ho toh Settings → System → Display → Night Light ON karein — screen soft warm ho jayegi.",
+          "visual": {
+            "type": "table",
+            "title": "Important Windows Settings Shortcuts",
+            "headers": ["Shortcut", "Kya Khulta Hai"],
+            "rows": [
+              ["Win + I", "Windows Settings"],
+              ["Win + E", "File Explorer (This PC)"],
+              ["Win + L", "Computer Screen Lock"],
+              ["Win + D", "Seedhe Desktop dikhana / Minimize all"]
+            ]
+          },
+          "commonMistakes": [
+            "Anjaan settings ya System files delete karna — sirf Display, Wi-Fi, Date/Time aur Personalization settings hi badlein.",
+            "Wrong Date/Time hone par browser mein HTTPS websites error deti hain — Date & Time 'Set automatically' ON rakhein."
+          ],
+          "quickRevision": [
+            "Win + I = Settings; Win + L = Lock PC.",
+            "Galat system date se internet websites SSL error de sakti hain."
+          ],
+          "miniTask": "Win + I dabakar Settings kholein aur System → Storage mein jakar C: drive ki free space check karein.",
+          "practiceQuiz": [
+            {"prompt": "Windows Settings kholne ki direct shortcut key kya hai?", "choices": ["Win + I", "Win + X", "Ctrl + S", "Alt + F4"], "correctIndex": 0},
+            {"prompt": "Computer se uthte waqt screen turant Lock karne ka shortcut kya hai?", "choices": ["Win + D", "Win + L", "Win + E", "Ctrl + L"], "correctIndex": 1},
+            {"prompt": "Screen ka Wallpaper aur Theme badalne ke liye Settings mein kis section mein jate hain?", "choices": ["Personalization", "Apps", "Gaming", "Privacy"], "correctIndex": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cb-m3",
+      "title": "M3: Files & Folders",
+      "lessons": [
+        {
+          "id": "cb-m3-l1",
+          "shortTitle": "Create, Rename, Move & Restore",
+          "title": "Lesson 7: Create, Rename, Copy/Cut/Paste & Recycle Bin",
+          "objective": "Folders banana, files rename/copy/move karna aur deleted files ko Recycle Bin se wapas lana.",
+          "intro": "File Management seekhne ka matlab hai apne computer ko saaf-suthra rakhna. Jaise aap apni books aur certificates alag-alag files mein rakhte hain, waise hi computer mein Folders banaye jate hain.",
+          "steps": [
+            "New Folder: Right-click → New → Folder karein ya Ctrl + Shift + N dabayein.",
+            "Rename: Folder select karke F2 dabayein (ya Right-click → Rename) aur clear naam likhkar Enter dabayein.",
+            "Copy vs Move: Duplicate copy rakhne ke liye Ctrl + C (Copy) phir Ctrl + V (Paste); ek jagah se hata kar doosri jagah bhejne ke liye Ctrl + X (Cut) phir Ctrl + V (Paste).",
+            "Delete & Restore: Delete key dabane par file Recycle Bin mein jati hai — wapas lane ke liye Recycle Bin kholkar file par Right-click → Restore karein."
+          ],
+          "example": "Sochiye aapke Downloads folder mein 50 files bikhri hain. Aap 'College_Documents_2026' naam ka folder banayein aur usmein 4 sub-folders rakhein: '01_Marksheets', '02_Aadhaar_ID', '03_Assignments', '04_Certificates' — ab koi bhi paper 2 second mein mil jayega!",
+          "visual": {
+            "type": "table",
+            "title": "File Operations Shortcuts",
+            "headers": ["Operation", "Shortcut Key", "Asar"],
+            "rows": [
+              ["New Folder", "Ctrl + Shift + N", "Naya folder banata hai"],
+              ["Rename", "F2", "Naam badalta hai"],
+              ["Copy + Paste", "Ctrl + C → Ctrl + V", "Dono jagah file rehti hai"],
+              ["Cut + Paste", "Ctrl + X → Ctrl + V", "File move ho jati hai"],
+              ["Delete (Trash)", "Delete", "Recycle Bin mein bhejta hai"],
+              ["Permanent Delete", "Shift + Delete", "Hamesha ke liye mitata hai (Restore nahi hoga!)"]
+            ]
+          },
+          "commonMistakes": [
+            "Bina soche Shift + Delete dabana — isse file Recycle Bin mein nahi jati aur wapas nahi aati.",
+            "Copy aur Cut mein confuse hona: Cut karne ke baad Paste karna bhool jana."
+          ],
+          "quickRevision": [
+            "F2 = Rename; Ctrl+Shift+N = New Folder.",
+            "Recycle Bin → Restore se galti se delete hui file wapas aati hai."
+          ],
+          "miniTask": "Documents folder mein 'My_Practice_Folder' banayein, uske andar 2 sub-folders banayein aur F2 dabakar ek ko rename karein.",
+          "practiceQuiz": [
+            {"prompt": "Kisi file ya folder ka naam badalne (Rename) ki shortcut key kya hai?", "choices": ["F1", "F2", "F5", "F10"], "correctIndex": 1},
+            {"prompt": "File ko ek jagah se poori tarah hata kar doosri jagah Move karne ke liye kya use karte hain?", "choices": ["Ctrl+C aur Ctrl+V", "Ctrl+X aur Ctrl+V", "Ctrl+Z", "Ctrl+A"], "correctIndex": 1},
+            {"prompt": "Recycle Bin mein gayi file ko wapas apni jagah lane ke liye kaunsa option dabate hain?", "choices": ["Restore", "Empty", "Format", "Rename"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "cb-m3-l2",
+          "shortTitle": "File Extensions & Storage",
+          "title": "Lesson 8: File Extensions & Storage Drives (C:, D:, E:)",
+          "objective": "File ke naam ke peeche lage dot extension se file type pehchanna aur Drives samajhna.",
+          "intro": "Har file ke naam ke ant mein ek dot (.) aur 3–4 akshar hote hain, jaise 'resume.docx' ya 'photo.jpg'. Ise File Extension kehte hain — isi se Windows ko pata chalta hai ki file kis software mein khulegi.",
+          "steps": [
+            "File Explorer (Win + E) kholein aur View tab mein 'File name extensions' check karein.",
+            "Drives dekhein: C: Drive mein Windows aur Programs rehte hain; D:/E: Drives mein apna personal data save karna safe hota hai.",
+            "Kabhi bhi kisi file ka extension rename karke na badlein, warna file open hona band ho sakti hai."
+          ],
+          "example": "Agar kisi job portal par likha ho 'Upload Marksheet in .pdf format only', aur aapke paas 'marksheet.jpg' photo hai, toh sirf naam badalkar .pdf likhne se file PDF nahi banti — use Print to PDF ya converter se export karna hota hai.",
+          "visual": {
+            "type": "table",
+            "title": "Must-Know File Extensions",
+            "headers": ["Extension", "File Type", "Kis App Mein Khulta Hai"],
+            "rows": [
+              [".docx", "Word Document", "MS Word / Google Docs"],
+              [".xlsx", "Excel Spreadsheet", "MS Excel / Calc"],
+              [".pptx", "PowerPoint Presentation", "MS PowerPoint"],
+              [".pdf", "Portable Document Format", "PDF Reader / Browser"],
+              [".jpg / .png", "Photo / Image", "Photos App"],
+              [".zip", "Compressed Archive", "Windows Explorer / 7-Zip"]
+            ]
+          },
+          "commonMistakes": [
+            "Saara personal data C: Drive ya Desktop par bharna — agar Windows kharab ho aur format karna pade toh C: Drive ka data ja sakta hai.",
+            "File rename karte waqt galti se .docx ya .jpg hata dena."
+          ],
+          "quickRevision": [
+            ".docx = Word, .xlsx = Excel, .pptx = PowerPoint.",
+            "C: Drive = System Drive; D:/E: = Personal Data Storage."
+          ],
+          "miniTask": "This PC (Win + E) kholkar dekhein aapke system mein kitne drives hain aur har drive mein kitni space khaali hai.",
+          "practiceQuiz": [
+            {"prompt": "MS PowerPoint presentation ka default file extension kya hai?", "choices": [".docx", ".xlsx", ".pptx", ".pdf"], "correctIndex": 2},
+            {"prompt": "Windows operating system aamtaur par kis drive mein install hota hai?", "choices": ["A: Drive", "C: Drive", "Z: Drive", "USB Drive"], "correctIndex": 1},
+            {"prompt": "Inmein se kaunsa extension ek Image (Photo) file ka hai?", "choices": [".mp3", ".png", ".xlsx", ".zip"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "cb-m3-l3",
+          "shortTitle": "ZIP Compression & Extraction",
+          "title": "Lesson 9: ZIP Files Banana aur Extract (Unzip) Karna",
+          "objective": "Multiple files ko ek ZIP folder mein pack karna aur download ki gayi ZIP file ko extract karna.",
+          "intro": "Jab aapko 15–20 photos, notes ya certificates ek saath kisi ko email ya WhatsApp karne hon, toh ek-ek karke bhejna mushkil hota hai. ZIP format in sabko ek chhoti, single package file bana deta hai.",
+          "steps": [
+            "ZIP banana (Compress): Jin files ya folder ko pack karna hai unhe select karein → Right-click → Send to → Compressed (zipped) folder (Windows 11 mein 'Compress to ZIP file').",
+            "ZIP file ko ek clean naam dein, jaise 'Semester1_Notes.zip'.",
+            "ZIP kholna (Extract): Download ki gayi .zip file par Right-click karein → 'Extract All...' → Extract button dabayein.",
+            "Hamesha pehle Extract karein, phir andar ki files ko edit ya run karein."
+          ],
+          "example": "Aapne internet se '30_Days_Question_Banks.zip' download ki. Agar aap bina Extract kiye andar ke JSON ya PDF ko edit karenge toh changes save nahi honge — pehle 'Extract All' karke normal folder banayein.",
+          "visual": {
+            "type": "flow",
+            "title": "ZIP Workflow",
+            "boxes": ["Multiple Files / Folder", "Right-Click → Compress to ZIP", "1 Single .zip File (Share Fast)", "Receiver: Right-Click → Extract All"]
+          },
+          "commonMistakes": [
+            "Bina Extract kiye ZIP ke andar se software setup (.exe) ya project files chalana.",
+            "Anjaan sender se aayi password-protected suspicious ZIP file open karna."
+          ],
+          "quickRevision": [
+            "Compress = Multiple files ko ek .zip file mein pack karna.",
+            "Extract All = .zip file ko wapas normal folder mein kholna."
+          ],
+          "miniTask": "Apne practice folder par Right-click karke ek .zip file banayein aur phir ek naye folder mein Extract All karke dekhein.",
+          "practiceQuiz": [
+            {"prompt": "Multiple files ko ek single compressed file mein pack karne ka standard format kya hai?", "choices": [".zip", ".txt", ".bmp", ".wav"], "correctIndex": 0},
+            {"prompt": "Download ki gayi .zip file ke andar ki files sahi se use karne ke liye pehle kya karna chahiye?", "choices": ["Rename to .docx", "Extract All (Unzip)", "Print", "Delete"], "correctIndex": 1},
+            {"prompt": "ZIP banane se kya fayda hota hai?", "choices": ["Files ek package mein aa jati hain aur size bhi kam hota hai", "Computer ki RAM double ho jati hai", "Monitor color badalta hai", "Internet free ho jata hai"], "correctIndex": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cb-m4",
+      "title": "M4: Typing & Keyboard Skills",
+      "lessons": [
+        {
+          "id": "cb-m4-l1",
+          "shortTitle": "Keyboard Layout & Home Row",
+          "title": "Lesson 10: Keyboard Layout, Special Keys & Home Row Typing",
+          "objective": "Keyboard ke 5 sections aur Home Row (ASDF - JKL;) par ungliyan rakhna seekhna.",
+          "intro": "Keyboard sirf ABCD type karne ke liye nahi hota. Sahi finger placement (Home Row) aur Caps Lock, Shift, Tab, Backspace, Enter, Delete ka sahi use aapko tez aur bina dekhe type karna sikhata hai.",
+          "steps": [
+            "Home Row par baithayein: Left hand ki 4 ungliyan A, S, D, F par aur Right hand ki J, K, L, ; par rakhein (F aur J par chhote ubhar hote hain!).",
+            "Dono angoothe (Thumbs) Spacebar par rakhein.",
+            "Shift + letter: Sirf 1 akshar Capital likhne ya key ke upar wala symbol (@, #, $, %) type karne ke liye use karein.",
+            "Backspace cursor ke LEFT ka akshar mitata hai; Delete cursor ke RIGHT ka akshar mitata hai."
+          ],
+          "example": "Agar aapko sirf naam ka pehla letter Capital likhna hai (jaise 'Rahul'), toh Caps Lock ON/OFF karne ke bajay Shift + R dabayein — time aadha bachega!",
+          "visual": {
+            "type": "table",
+            "title": "Special Keys Quick Guide",
+            "headers": ["Key", "Kaam"],
+            "rows": [
+              ["Caps Lock", "Lagatar SABHI letters CAPITAL mein type karna"],
+              ["Shift", "Hold karke 1 Capital letter ya upar wala symbol (@ # $) type karna"],
+              ["Tab", "5 spaces aage badhna ya form ke agle box mein jana"],
+              ["Backspace vs Delete", "Backspace = Left mitaye | Delete = Right mitaye"],
+              ["Esc (Escape)", "Kisi popup/fullscreen se turant bahar aana"]
+            ]
+          },
+          "commonMistakes": [
+            "Sirf 2 ungliyon se keyboard dekhkar type karna — Home Row se practice karne par 15 din mein speed double ho jati hai.",
+            "Caps Lock bhoolkar ON chhod dena aur password galat dalna."
+          ],
+          "quickRevision": [
+            "Home Row keys: A S D F (Left) and J K L ; (Right).",
+            "F aur J keys par touch bumps hote hain taaki bina dekhe haath set ho sake."
+          ],
+          "miniTask": "Notepad kholkar keyboard par bina dekhe 'asdf jkl;' 10 lines practice karein.",
+          "practiceQuiz": [
+            {"prompt": "Touch typing mein dono haath ki ungliyan kis row par rakhi jati hain?", "choices": ["Top Row", "Home Row (ASDF - JKL;)", "Number Row", "Function Row"], "correctIndex": 1},
+            {"prompt": "Cursor ke LEFT side ka character mitane ke liye kaunsi key dabate hain?", "choices": ["Delete", "Backspace", "Tab", "Shift"], "correctIndex": 1},
+            {"prompt": "Email mein '@' symbol type karne ke liye Shift ke saath kaunsi number key dabate hain?", "choices": ["Shift + 1", "Shift + 2", "Shift + 3", "Shift + 5"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "cb-m4-l2",
+          "shortTitle": "Function Keys (F1–F12)",
+          "title": "Lesson 11: Function Keys F1 se F12 Tak Ka Asli Kaam",
+          "objective": "Keyboard ke sabse upar wali line F1–F12 keys ka practical upyog samajhna.",
+          "intro": "Keyboard ke top par F1 se F12 tak 12 Function Keys hoti hain. Yeh ek-ek click mein bade kaam kar deti hain jaise Help kholna, Rename karna, Refresh karna ya Spelling Check chalana.",
+          "steps": [
+            "F1: Kisi bhi software ka Help menu kholne ke liye.",
+            "F2: Selected file/folder ko Rename karne (aur Excel mein cell edit karne) ke liye.",
+            "F5: Webpage/Desktop Refresh karne aur PowerPoint Slide Show chalane ke liye.",
+            "F7: MS Word mein Spelling & Grammar check karne ke liye.",
+            "F11 / F12: Browser Full Screen (F11) aur MS Office mein Save As dialog kholne ke liye (F12)."
+          ],
+          "example": "Jab aap exam form ya result portal kholte hain aur page atak jaye, toh mouse dhoondhne ke bajay seedhe F5 dabayein — page turant reload ho jayega.",
+          "visual": {
+            "type": "table",
+            "title": "Top Function Keys Table",
+            "headers": ["Key", "Windows / Browser Kaam", "MS Office Kaam"],
+            "rows": [
+              ["F1", "Help Menu", "Office Help"],
+              ["F2", "Rename File/Folder", "Excel Cell Edit"],
+              ["F5", "Refresh Page / Desktop", "PowerPoint Slide Show Start"],
+              ["F7", "—", "Spelling & Grammar Check"],
+              ["F11", "Browser Full Screen", "Excel Quick Chart"],
+              ["F12", "DevTools (Browser)", "Save As Dialog Box"]
+            ]
+          },
+          "commonMistakes": [
+            "Kuch laptops mein Fn key ke bina F1–F12 se brightness/volume badalta hai — aise laptop par Fn + F5 ya Fn + F2 dabayein."
+          ],
+          "quickRevision": [
+            "F1 = Help, F2 = Rename, F5 = Refresh/Slide Show.",
+            "F7 = Spell Check, F12 = Save As."
+          ],
+          "miniTask": "Browser mein F11 dabakar Full Screen dekhein aur dubara F11 dabakar normal karein.",
+          "practiceQuiz": [
+            {"prompt": "MS Word mein Spelling aur Grammar check karne ki Function key kaunsi hai?", "choices": ["F2", "F5", "F7", "F9"], "correctIndex": 2},
+            {"prompt": "Webpage ya Desktop ko Refresh karne ke liye kaunsi key dabate hain?", "choices": ["F1", "F5", "F8", "F10"], "correctIndex": 1},
+            {"prompt": "MS Office mein 'Save As' window direct kholne ki Function key kya hai?", "choices": ["F12", "F3", "F4", "F6"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "cb-m4-l3",
+          "shortTitle": "Essential Shortcut Keys",
+          "title": "Lesson 12: Must-Know Daily Shortcut Keys & Speed Practice",
+          "objective": "Ctrl + A/C/V/X/Z/Y/S/P/F aur Alt+Tab ko daily aadat banana.",
+          "intro": "Shortcut keys use karne se aapka typing aur office work 3 guna tez ho jata hai. Har interview aur basic computer test mein Ctrl shortcuts zaroor pooche jate hain.",
+          "steps": [
+            "Editing Trio: Ctrl + C (Copy), Ctrl + X (Cut), Ctrl + V (Paste).",
+            "Safety Duo: Ctrl + Z (Undo — galti sudharein), Ctrl + Y (Redo — wapas laayein).",
+            "Document Essentials: Ctrl + A (Select All), Ctrl + S (Save), Ctrl + P (Print), Ctrl + F (Find).",
+            "App Switching: Alt + Tab se khule hue windows ke beech tezi se switch karein; Alt + F4 se active app band karein."
+          ],
+          "example": "Aap 10 page ka PDF notes padh rahe hain aur usmein 'RAM' shabd kahan likha hai dhoondhna hai — bas Ctrl + F dabakar 'RAM' likhein, 1 second mein highlight ho jayega!",
+          "visual": {
+            "type": "table",
+            "title": "Top 12 Keyboard Shortcuts",
+            "headers": ["Shortcut", "Action", "Shortcut", "Action"],
+            "rows": [
+              ["Ctrl + A", "Select All", "Ctrl + S", "Save File"],
+              ["Ctrl + C", "Copy", "Ctrl + P", "Print"],
+              ["Ctrl + X", "Cut", "Ctrl + F", "Find Text"],
+              ["Ctrl + V", "Paste", "Alt + Tab", "Switch App"],
+              ["Ctrl + Z", "Undo", "Alt + F4", "Close Window"],
+              ["Ctrl + Y", "Redo", "Ctrl + B/I/U", "Bold / Italic / Underline"]
+            ]
+          },
+          "commonMistakes": [
+            "Kaam karte waqt har 5 minute mein Ctrl + S dabana bhool jana — bijli jane par poori mehnat waste ho sakti hai."
+          ],
+          "quickRevision": [
+            "Ctrl+Z = Undo; Ctrl+Y = Redo; Ctrl+S = Save.",
+            "Alt+Tab = Switch between apps; Alt+F4 = Close active window."
+          ],
+          "miniTask": "Notepad mein ek paragraph type karein, Ctrl+A se select karein, Ctrl+C aur Ctrl+V se duplicate karein, aur Ctrl+Z se undo karke dekhein.",
+          "practiceQuiz": [
+            {"prompt": "Galti se delete hue text ko wapas lane (Undo) ki shortcut key kya hai?", "choices": ["Ctrl + Y", "Ctrl + Z", "Ctrl + U", "Ctrl + R"], "correctIndex": 1},
+            {"prompt": "Kisi document mein koi word dhoondhne (Find) ke liye kya dabate hain?", "choices": ["Ctrl + F", "Ctrl + D", "Ctrl + S", "Ctrl + P"], "correctIndex": 0},
+            {"prompt": "Active window ya program ko turant close karne ki shortcut key kya hai?", "choices": ["Alt + Tab", "Alt + F4", "Ctrl + W", "Shift + Esc"], "correctIndex": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cb-m5",
+      "title": "M5: Internet & Digital Skills",
+      "lessons": [
+        {
+          "id": "cb-m5-l1",
+          "shortTitle": "Internet, Browsers & Search",
+          "title": "Lesson 13: Internet Basics, Browsers & Smart Google Search",
+          "objective": "WWW, URL, HTTP/HTTPS, Web Browsers aur Search Engines mein farq aur smart searching seekhna.",
+          "intro": "Internet duniya bhar ke computers ka ek network hai. Internet chalane ke liye jo app hum kholte hain use Web Browser (jaise Chrome, Edge, Firefox) kehte hain, aur jahan hum sawaal poochte hain use Search Engine (Google, Bing) kehte hain.",
+          "steps": [
+            "Browser aur Search Engine alag hain: Chrome ek Browser hai; Google.com usmein khulne wala Search Engine hai.",
+            "Address Bar mein website ka URL (Uniform Resource Locator) likha jata hai.",
+            "Tabs: Ek hi browser mein Ctrl + T dabakar naya tab kholein aur Ctrl + W se band karein.",
+            "Smart Search: Exact phrase ke liye quotes (\"MS Excel formulas pdf\") use karein."
+          ],
+          "example": "Aapko official scholarship website kholni hai — hamesha Address Bar mein 'https://' aur padlock icon check karein aur .gov.in ya .edu.in jaise asli domain par dhyan dein.",
+          "visual": {
+            "type": "table",
+            "title": "Internet Key Terms",
+            "headers": ["Term", "Full Form", "Simple Matlab"],
+            "rows": [
+              ["WWW", "World Wide Web", "Saari websites ka global collection"],
+              ["URL", "Uniform Resource Locator", "Kisi webpage ka exact address"],
+              ["HTTPS", "HyperText Transfer Protocol Secure", "Encrypted & safe website connection"],
+              ["LAN", "Local Area Network", "Ek room/office ke computers ka network"]
+            ]
+          },
+          "commonMistakes": [
+            "Google Chrome (Browser) aur Google (Search Engine) ko ek hi samajhna.",
+            "Search result ke sabse upar wale 'Sponsored / Ad' nakli link par bina padhe click kar dena."
+          ],
+          "quickRevision": [
+            "Chrome/Edge = Web Browser; Google/Bing = Search Engine.",
+            "Ctrl + T = New Tab; Ctrl + D = Bookmark Page."
+          ],
+          "miniTask": "Browser mein Ctrl+T dabakar ek naya tab kholein aur exact quotes mein \"computer shortcut keys\" search karein.",
+          "practiceQuiz": [
+            {"prompt": "Google Chrome aur Mozilla Firefox kya hain?", "choices": ["Search Engines", "Web Browsers", "Operating Systems", "Antivirus"], "correctIndex": 1},
+            {"prompt": "URL ka poora naam kya hota hai?", "choices": ["Uniform Resource Locator", "Universal Read Line", "United Resource Link", "User Route Locator"], "correctIndex": 0},
+            {"prompt": "Browser mein naya Tab kholne ki shortcut key kya hai?", "choices": ["Ctrl + N", "Ctrl + T", "Ctrl + W", "Ctrl + H"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "cb-m5-l2",
+          "shortTitle": "Downloading, Uploading & PDFs",
+          "title": "Lesson 14: Safe Downloading, Form Uploading & PDF Handling",
+          "objective": "Internet se files download karna, online forms mein photo/PDF upload karna aur size check karna.",
+          "intro": "Online admit card download karna ho ya exam/job form mein marksheet upload karni ho — Downloading aur Uploading aana har student ke liye zaroori skill hai.",
+          "steps": [
+            "Downloading: Internet se apne PC mein file lana (Ctrl + J se Chrome Downloads list khulti hai). Sabhi files 'Downloads' folder mein save hoti hain.",
+            "Uploading: Apne PC se kisi website par file bhejna (Choose File / Browse button dabakar).",
+            "Upload se pehle 2 cheezein check karein: Required Format (.jpg ya .pdf) aur Maximum Size (jaise 50 KB ya 2 MB).",
+            "Kisi bhi webpage ya Word file ko Print → Save as PDF karke clean PDF banaya ja sakta hai."
+          ],
+          "example": "Scholarship form mein likha hai: 'Upload Photo (.jpg, 20KB to 50KB) & Marksheet (.pdf, max 500KB)'. Agar aap 4MB ka phone camera photo upload karenge toh form reject kar dega.",
+          "visual": {
+            "type": "flow",
+            "title": "Online Form Upload Checklist",
+            "boxes": ["1. Scan / Photo Clear Karein", "2. Format Check (.jpg / .pdf)", "3. File Size Check (KB / MB)", "4. Sahi File Name & Upload"]
+          },
+          "commonMistakes": [
+            "Anjaan website par 'Download.exe' button (fake ad) par click kar dena jisse virus aa sakta hai.",
+            "Upload karne ke baad preview check kiye bina final submit kar dena."
+          ],
+          "quickRevision": [
+            "Download = Server → My PC; Upload = My PC → Server.",
+            "Ctrl + J opens browser Downloads history."
+          ],
+          "miniTask": "Kisi ek informative webpage par Ctrl+P dabakar 'Save as PDF' destination choose karke ek sample PDF save karein.",
+          "practiceQuiz": [
+            {"prompt": "Apne computer se kisi website par photo ya marksheet bhejne ko kya kehte hain?", "choices": ["Downloading", "Uploading", "Browsing", "Zipping"], "correctIndex": 1},
+            {"prompt": "Browser mein download hui files ki list dekhne ke liye kaunsa shortcut use hota hai?", "choices": ["Ctrl + J", "Ctrl + H", "Ctrl + B", "Ctrl + P"], "correctIndex": 0},
+            {"prompt": "Web browser se download ki gayi files by default kis folder mein jati hain?", "choices": ["Recycle Bin", "Downloads", "Desktop", "Music"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "cb-m5-l3",
+          "shortTitle": "Email, Passwords & Online Safety",
+          "title": "Lesson 15: Email Basics, Strong Passwords & Cyber Safety",
+          "objective": "Professional email likhna (To, CC, BCC, Subject, Attachment) aur online fraud/scams se bachna.",
+          "intro": "Aaj har job application, college admission aur bank account ke liye Email ID aur Cyber Safety samajhna behad zaroori hai. Ek galat click ya kamzor password aapka account khatre mein daal sakta hai.",
+          "steps": [
+            "Email Format: Har email mein '@' symbol zaroori hai (e.g. student@gmail.com). 'To' mein main receiver, 'CC' mein copy receiver, aur 'BCC' mein hidden copy receiver dalte hain.",
+            "Subject Line: Hamesha short aur clear rakhein (jaise 'Application for Computer Operator Post — Rahul Kumar').",
+            "Strong Password: Kam se kam 8–12 characters jismein Capital, Small, Number aur Special Symbol (@#$!) ho — har site par alag password rakhein.",
+            "Scam Protection: Bank, UPI ya Govt office kabhi phone/SMS/link par OTP, ATM PIN ya password nahi mangte."
+          ],
+          "example": "Aapko apne teacher ko leave email bhejna hai aur saath mein class monitor ko copy bhejni hai — 'To' mein teacher ka email, 'CC' mein monitor ka email, clear Subject, 3 line polite message aur Attachment check karke Send karein.",
+          "visual": {
+            "type": "table",
+            "title": "Email Fields & Cyber Safety Rules",
+            "headers": ["Email / Safety Term", "Meaning"],
+            "rows": [
+              ["To / CC / BCC", "Main Receiver / Visible Copy / Hidden Copy"],
+              ["Spam / Junk", "Unwanted bulk ya promotional/scam emails"],
+              ["Attachment (Paperclip)", "Email ke saath PDF/Photo/Resume bhejna"],
+              ["2FA (2-Step Verification)", "Password ke alawa phone OTP security layer"]
+            ]
+          },
+          "commonMistakes": [
+            "Poora email message 'Subject' box mein hi type kar dena.",
+            "'Please find attached resume' likhkar file attach karna bhool jana!",
+            "Cyber cafe ya dost ke PC par login karke Logout kiye bina browser band kar dena."
+          ],
+          "quickRevision": [
+            "Every email needs '@'. Unwanted bulk emails = Spam.",
+            "BCC hides recipient emails from each other.",
+            "Never share OTP, PIN, or CVV on unknown links/calls."
+          ],
+          "miniTask": "Ek draft email tayyar karein jismein clear Subject, polite greeting, body aur sign-off ho (Send karne se pehle check karein).",
+          "practiceQuiz": [
+            {"prompt": "Unwanted bulk ya promotional emails kis folder mein aate hain?", "choices": ["Sent", "Draft", "Spam", "Starred"], "correctIndex": 2},
+            {"prompt": "Email mein kis field ka upyog karne par receivers ek-doosre ka email address nahi dekh sakte?", "choices": ["To", "CC", "BCC", "Subject"], "correctIndex": 2},
+            {"prompt": "Sabse mazboot (Strong) password kaunsa mana jata hai?", "choices": ["12345678", "rahul1999", "Qz#8kL!92mP", "password"], "correctIndex": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cb-m6",
+      "title": "M6: Practical Computer Skills",
+      "lessons": [
+        {
+          "id": "cb-m6-l1",
+          "shortTitle": "Printing & External Devices",
+          "title": "Lesson 16: Printing Documents & Connecting Pen Drive / Printer",
+          "objective": "Sahi Print Preview setup karna aur USB Pen Drive / Printer / Projector safely connect karna.",
+          "intro": "Real office aur college life mein document type karne ke baad use sahi tarah print karna aur Pen Drive ya Projector connect karna roz ka kaam hota hai.",
+          "steps": [
+            "Printing: Ctrl + P dabayein → Sahi Printer select karein → Print Preview check karein (kahin text kat toh nahi raha) → Pages (All ya Custom e.g. 1-3), Copies aur Orientation (Portrait/Landscape) set karein.",
+            "Pen Drive (USB): USB port mein lagayein → Win + E (This PC) mein drive check karein → Kaam khatam hone par Taskbar ke System Tray se 'Safely Remove Hardware / Eject' karke hi nikalen.",
+            "External Monitor / Projector: HDMI/VGA cable lagakar Windows + P dabayein aur Duplicate ya Extend choose karein."
+          ],
+          "example": "Aapko 20-page PDF mein se sirf Page 4 aur Page 5 print karne hain — Ctrl+P mein 'Pages: 4-5' select karne se 18 pages aur paise dono bach jayenge!",
+          "visual": {
+            "type": "table",
+            "title": "Printing & Device Checklist",
+            "headers": ["Task", "Shortcut / Option", "Benefit"],
+            "rows": [
+              ["Print Dialog", "Ctrl + P", "Printer, Pages, Copies aur Orientation set karna"],
+              ["Projector Mode", "Win + P", "PC screen ya Duplicate/Extend select karna"],
+              ["Safe USB Remove", "Right-Click USB → Eject", "Pen drive data corruption se bachana"]
+            ]
+          },
+          "commonMistakes": [
+            "Print Preview dekhe bina seedhe Print dabana — aadha table agle page par kat jata hai.",
+            "File copy hote waqt hi Pen Drive kheench lena."
+          ],
+          "quickRevision": [
+            "Ctrl + P = Print; Win + P = Project / Display mode.",
+            "Always Eject USB before unplugging."
+          ],
+          "miniTask": "Kisi document par Ctrl+P kholkar Portrait vs Landscape aur Custom Pages option preview karein.",
+          "practiceQuiz": [
+            {"prompt": "Document print karne se pehle page kaisa dikhega yeh check karne ko kya kehte hain?", "choices": ["Print Preview", "Task Manager", "Recycle Bin", "Zip"], "correctIndex": 0},
+            {"prompt": "Projector ya doosra monitor connect karne par screen mode badalne ka Windows shortcut kya hai?", "choices": ["Win + P", "Win + R", "Ctrl + B", "F2"], "correctIndex": 0},
+            {"prompt": "Pen drive ko data damage se bachane ke liye nikalne se pehle kya karna chahiye?", "choices": ["Seedha kheench lena", "Eject / Safely Remove Hardware karna", "Delete all files", "Monitor off karna"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "cb-m6-l2",
+          "shortTitle": "Troubleshooting & File Care",
+          "title": "Lesson 17: Common Computer Problems & Basic Troubleshooting",
+          "objective": "Hang hone, Wi-Fi/Sound na aane aur Mouse/Keyboard na chalne par basic self-fix karna.",
+          "intro": "Chhoti computer problems ke liye har baar mechanic ko bulane ki zaroorat nahi hoti. 80% common issues 4–5 simple troubleshooting checks se 2 minute mein theek ho jate hain.",
+          "steps": [
+            "App Freeze / Hang: Ctrl + Shift + Esc dabakar Task Manager kholein → Atke hue app ko select karke 'End Task' karein.",
+            "Mouse / Keyboard Not Working: Cable/USB receiver dubara plug karein ya wireless battery/NumLock check karein.",
+            "No Internet: Check karein Airplane Mode OFF hai, Wi-Fi connected hai aur router/hotspot on hai.",
+            "No Sound: Taskbar Speaker icon check karein ki Mute toh nahi aur sahi output speaker selected hai.",
+            "Last Universal Fix: Apni files Save (Ctrl+S) karke PC ko 'Restart' karein (temporary glitches saaf ho jate hain)."
+          ],
+          "example": "Achanak keyboard par numbers type hona band ho gaye — ghabrane ke bajay dekhein ki right side wala 'Num Lock' off toh nahi ho gaya! Ek baar Num Lock dabate hi numbers wapas chalne lagenge.",
+          "visual": {
+            "type": "table",
+            "title": "Quick Troubleshooting Matrix",
+            "headers": ["Problem", "Pehla Check / Fix"],
+            "rows": [
+              ["Ek Program Hang Ho Gaya", "Ctrl + Shift + Esc → End Task"],
+              ["Screen Bilkul Blank", "Power cable, Monitor button, HDMI/VGA cable check karein"],
+              ["Numbers Type Nahi Ho Rahe", "Num Lock key ON karein"],
+              ["Wi-Fi Nahi Chal Raha", "Airplane Mode OFF + Wi-Fi Reconnect"],
+              ["PC Bahut Slow Chal Raha", "Extra tabs band karein, Temp files clean, PC Restart karein"]
+            ]
+          },
+          "commonMistakes": [
+            "Chhoti dikkat par direct Power Button dabakar PC band kar dena — hamesha pehle Task Manager ya Restart use karein.",
+            "Kisi fake 'Your PC has 50 Viruses — Call Now' browser popup par vishwas kar lena (Ctrl+W ya Alt+F4 se tab band karein)."
+          ],
+          "quickRevision": [
+            "Task Manager shortcut: Ctrl + Shift + Esc.",
+            "Restart solves most temporary OS/memory glitches."
+          ],
+          "miniTask": "Ctrl + Shift + Esc dabakar Task Manager kholein aur dekhein abhi kaun-se apps chal rahe hain (bina kuch band kiye close karein).",
+          "practiceQuiz": [
+            {"prompt": "Agar koi program hang ho jaye toh Task Manager kholne ka shortcut kya hai?", "choices": ["Ctrl + Shift + Esc", "Ctrl + A", "Win + D", "F1"], "correctIndex": 0},
+            {"prompt": "Keyboard ke right side ka Numeric Keypad kaam na kar raha ho toh kaunsi key check karni chahiye?", "choices": ["Caps Lock", "Num Lock", "Scroll Lock", "Insert"], "correctIndex": 1},
+            {"prompt": "Browser mein agar nakli virus warning popup dikhe toh kya karna chahiye?", "choices": ["Us number par call karna", "Tab band karein (Ctrl+W / Alt+F4) aur anjaan software download na karein", "Bank details dalna", "PC todna"], "correctIndex": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cb-m7",
+      "title": "M7: Final Assessment & Capstone",
+      "lessons": [
+        {
+          "id": "cb-m7-l1",
+          "shortTitle": "Final Revision & Assessment",
+          "title": "Lesson 18: Complete Revision Checklist & Final Assessment Prep",
+          "objective": "Modules 1–6 ke saare core concepts revise karna aur Final Computer Basics Assessment pass karke Certificate unlock karna.",
+          "intro": "Badhai ho! Aapne Computer Basics: Zero to Hero ke saare 6 learning modules poore kar liye hain. Ab ek final practical check karein aur neeche diye 'Launch Assessment Quiz' se 25-Question Final Exam pass karke apna QuizSthal Certificate claim karein.",
+          "steps": [
+            "Confirm karein ki aapko Hardware/Software, Input/Output aur Bit/Byte/KB/MB/GB conversions clear hain.",
+            "Check karein ki aap Folders banana (Ctrl+Shift+N), Rename (F2), ZIP/Extract aur Recycle Bin Restore khud kar sakte hain.",
+            "Key shortcuts yaad rakhein: Ctrl+C/V/X/Z/Y/A/S/P/F, F2, F5, Alt+F4, Win+I, Win+L.",
+            "Ab Final Assessment (25 Questions, 60% Passing) launch karein aur pass karne ke baad Dashboard ya isi page se PDF Certificate download karein."
+          ],
+          "example": "Aap ab kisi bhi office, cyber cafe, school ya ghar ke computer par bina kisi dar ke folder structure bana sakte hain, internet se safe forms bhar sakte hain, documents print kar sakte hain aur common problems khud fix kar sakte hain!",
+          "visual": {
+            "type": "flow",
+            "title": "Certification Path",
+            "boxes": ["1. Complete M1–M7 Lessons", "2. Pass 25-Q Final Exam (≥60%)", "3. Unlock Official PDF Certificate", "4. Verify via QR Code"]
+          },
+          "commonMistakes": [
+            "Question dhyan se padhe bina jaldbazi mein option click karna — exam mein 25 minute ka poora time hai!"
+          ],
+          "quickRevision": [
+            "1 Byte = 8 Bits; 1024 Bytes = 1 KB; 1024 KB = 1 MB.",
+            "F2 = Rename; F5 = Refresh; Ctrl+Shift+Esc = Task Manager.",
+            "Passing Criteria: 60% in Final Computer Basics Assessment."
+          ],
+          "miniTask": "Apne desktop/documents mein ek saaf folder hierarchy banayein, ek practice note save karein aur Final Exam dene ke liye ready ho jayein.",
+          "quizId": "cb-final",
+          "practiceQuiz": [
+            {"prompt": "Computer Basics: Zero to Hero Certificate unlock karne ke liye kya zaroori hai?", "choices": ["Sirf Lesson 1 kholna", "Saare required lessons complete karna aur Final Assessment ≥60% se pass karna", "Koi bhi random button dabana", "Sirf mobile number dalna"], "correctIndex": 1},
+            {"prompt": "1 Gigabyte (1 GB) kitne Megabytes (MB) ke barabar hota hai?", "choices": ["512 MB", "1000 MB", "1024 MB", "8 MB"], "correctIndex": 2},
+            {"prompt": "Deleted files ko wapas lane ke liye Windows mein kaunsa icon check karte hain?", "choices": ["Recycle Bin", "Calculator", "Paint", "Task Manager"], "correctIndex": 0}
+          ]
+        }
+      ]
+    }
+  ]
+}

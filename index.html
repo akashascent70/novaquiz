@@ -1,1061 +1,214 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN" data-root-prefix="./">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f46e5" />
-  <title>NovaQuiz – Free Online Quiz &amp; Practice Tests | RMBJS Computer Training Center</title>
-  <meta name="description" content="NovaQuiz offers free bilingual (English &amp; Hindi) online quizzes and practice tests in IT Skills, Soft Skills, and Sample Tailoring with auto-resume, daily streaks, and printable certificates — powered by RMBJS Computer Training Center." />
+  <title>QuizSthal — Learn. Practice. Achieve. | Free Educational Platform</title>
+  <meta name="description" content="QuizSthal is a 100% free, ultra-lightweight educational platform featuring structured roadmap learning paths, 30 Days Computer Challenge, Complete MS Office Course, Student Quizzes, and QR-verified PDF certificates." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="author" content="Kuldeep Kumar Yadav" />
-  <link rel="canonical" href="https://akashascent70.github.io/novaquiz/" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="manifest" href="site.webmanifest" />
+  <link rel="canonical" href="https://quizsthal.pages.dev/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./site.webmanifest" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="NovaQuiz" />
-  <meta property="og:title" content="NovaQuiz – Free Online Quiz &amp; Practice Tests" />
-  <meta property="og:description" content="Practice bilingual IT Skills, Soft Skills, and Sample Tailoring tests with instant answer keys, daily streak tracking, and printable NovaQuiz certificates." />
-  <meta property="og:url" content="https://akashascent70.github.io/novaquiz/" />
-  <meta property="og:image" content="https://akashascent70.github.io/novaquiz/assets/img/og-novaquiz.png" />
+  <meta property="og:site_name" content="QuizSthal" />
+  <meta property="og:title" content="QuizSthal — Learn. Practice. Achieve. | Free Educational Platform" />
+  <meta property="og:description" content="QuizSthal is a 100% free, ultra-lightweight educational platform featuring structured roadmap learning paths, 30 Days Computer Challenge, Complete MS Office Course, Student Quizzes, and QR-verified PDF certificates." />
+  <meta property="og:url" content="https://quizsthal.pages.dev/" />
+  <meta property="og:image" content="https://quizsthal.pages.dev/assets/img/og-quizsthal.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="NovaQuiz – Free Online Quiz and Practice Tests powered by RMBJS Computer Training Center" />
-
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NovaQuiz – Free Online Quiz &amp; Practice Tests" />
-  <meta name="twitter:description" content="Free bilingual English &amp; Hindi online practice tests for IT Skills, Soft Skills, and Sample Tailoring." />
-  <meta name="twitter:image" content="https://akashascent70.github.io/novaquiz/assets/img/og-novaquiz.png" />
+  <meta name="twitter:title" content="QuizSthal — Learn. Practice. Achieve. | Free Educational Platform" />
+  <meta name="twitter:description" content="QuizSthal is a 100% free, ultra-lightweight educational platform featuring structured roadmap learning paths, 30 Days Computer Challenge, Complete MS Office Course, Student Quizzes, and QR-verified PDF certificates." />
+  <meta name="twitter:image" content="https://quizsthal.pages.dev/assets/img/og-quizsthal.png" />
 
-  <link rel="stylesheet" href="assets/css/novaquiz.css" />
-
+  <link rel="stylesheet" href="./assets/css/quizsthal.css" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "EducationalOrganization",
-        "name": "RMBJS Computer Training Center",
-        "url": "https://akashascent70.github.io/novaquiz/",
-        "description": "Computer education and vocational skill assessments powering NovaQuiz across IT Skills, Soft Skills, and Sample Tailoring."
-      },
-      {
-        "@type": "WebSite",
-        "name": "NovaQuiz",
-        "alternateName": "NovaQuiz – Free Online Quiz & Practice Tests",
-        "url": "https://akashascent70.github.io/novaquiz/",
-        "inLanguage": ["en", "hi"],
-        "publisher": {
-          "@type": "EducationalOrganization",
-          "name": "RMBJS Computer Training Center"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "name": "NovaQuiz – Free Online Quiz & Practice Tests",
-        "url": "https://akashascent70.github.io/novaquiz/",
-        "description": "Take free bilingual online practice quizzes with instant score cards, auto-resume protection, and daily streak tracking.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "url": "https://akashascent70.github.io/novaquiz/"
-        }
-      },
-      {
-        "@type": "Quiz",
-        "name": "NovaQuiz IT Skills & Computer Knowledge Practice Test (English & Hindi)",
-        "about": "Computer Fundamentals, Keyboard Shortcuts, MS Office, Hardware & Software, Internet & Email",
-        "educationalLevel": "Beginner",
-        "isAccessibleForFree": true,
-        "inLanguage": ["en", "hi"],
-        "provider": {
-          "@type": "EducationalOrganization",
-          "name": "RMBJS Computer Training Center"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What happens if I get a phone call or refresh my browser during a quiz?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "NovaQuiz auto-saves your question order, current question, selected answers, marked-for-review flags, and remaining timer locally on every selection and timer tick, automatically restoring your quiz when you return."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is NovaQuiz free to use and are questions available in Hindi and English?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. NovaQuiz is completely free for students and learners. The IT Skills question bank includes 50 bilingual English and Hindi questions across 5 core computer topics."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does the Daily Activity Streak counter work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Your Daily Activity dashboard tracks completed quizzes, questions practiced, average scores, and time spent per day by your registered mobile number, rewarding consecutive days with at least one completed quiz."
-            }
-          }
-        ]
-      }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "QuizSthal",
+      "url": "https://quizsthal.pages.dev/",
+      "description": "Free lightweight Hindi & English educational platform with structured learning roadmaps, quizzes, and verifiable certificates."
+    },
+    {
+      "@type": "WebSite",
+      "name": "QuizSthal",
+      "alternateName": "QuizSthal — Learn. Practice. Achieve.",
+      "url": "https://quizsthal.pages.dev/",
+      "inLanguage": [
+        "en",
+        "hi"
+      ]
+    }
+  ]
+}
   </script>
-
-  <script defer src="assets/js/novaquiz-config.js"></script>
-  <script defer src="assets/js/novaquiz-questions-it.js"></script>
-  <script defer src="assets/js/novaquiz-core.js"></script>
-  <script defer src="assets/js/novaquiz-supabase.js"></script>
-  <script defer src="assets/js/novaquiz-nav.js"></script>
-  <script defer src="assets/js/novaquiz-app.js"></script>
+  <script defer src="./assets/js/quizsthal-config.js"></script>
+  <script defer src="./assets/js/quizsthal-core.js"></script>
+  <script defer src="./assets/js/quizsthal-supabase.js"></script>
+  <script defer src="./assets/js/quizsthal-shell.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./" class="flex items-center gap-2 shrink-0" aria-label="QuizSthal Home">
+        <img src="./assets/img/quizsthal-logo.svg" alt="QuizSthal — Learn. Practice. Achieve." width="185" height="38" class="h-9 w-auto" />
+      </a>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- Top Navigation Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <button id="nav-brand-btn" type="button" class="flex items-center gap-2.5 text-left group shrink-0">
-        <img src="assets/img/novaquiz-logo.svg" alt="NovaQuiz" width="165" height="36" class="h-9 w-auto" />
-        <span id="header-center-attribution" class="sr-only">Powered by RMBJS Computer Training Center</span>
-      </button>
-
-      <!-- Desktop Navigation -->
-      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1.5">
-        <button id="nav-student-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-indigo-600 text-white shadow-sm">
-          <span>Quiz Portal</span>
-        </button>
-        <button id="nav-activity-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100 border border-slate-200">
-          <span>My Daily Activity</span>
-        </button>
-        <a id="nav-study-guide-link" href="study-guide/" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">
-          <span>Study Guide</span>
-        </a>
-        <button id="nav-admin-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100 border border-slate-200">
-          <span>Admin</span>
-        </button>
+      <!-- Primary Student Learning Navigation: Strictly TWO Primary Sections -->
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+        <a href="./quiz/" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">Student Quiz</a>
+        <a href="./learn/" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">Learning Path</a>
       </nav>
 
-      <!-- Student Session Badge & Mobile Menu Toggle -->
       <div class="flex items-center gap-2 shrink-0">
-        <div id="header-student-pill" class="hidden items-center gap-2 pl-2 pr-1.5 py-1 rounded-full bg-indigo-50 border border-indigo-200">
-          <span id="header-student-avatar" class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">ST</span>
-          <div class="hidden sm:block leading-tight pr-1 max-w-[120px] truncate">
-            <div id="header-student-name" class="text-xs font-bold text-slate-900 truncate">Student</div>
-            <div id="header-student-phone" class="text-[10px] text-indigo-700 font-medium">9876543210</div>
-          </div>
-          <button id="header-student-logout-btn" type="button" class="px-2.5 py-1 rounded-full bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold transition-colors" title="Logout student session">
-            Logout
-          </button>
+        <div id="qs-header-guest-actions" class="hidden sm:flex items-center gap-2">
+          <a href="./auth/" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200">Login</a>
+          <a href="./auth/?mode=register" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white">Register</a>
         </div>
 
-        <button id="nq-mobile-menu-btn" type="button" aria-expanded="false" aria-controls="nq-mobile-menu" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <div id="qs-header-student-pill" class="hidden items-center gap-2 pl-2 pr-1.5 py-1 rounded-full bg-indigo-50 border border-indigo-200">
+          <span id="qs-header-student-avatar" class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">QS</span>
+          <a href="./dashboard/" id="qs-header-student-name" class="text-xs font-bold text-slate-900 max-w-[110px] truncate hover:underline">Student</a>
+          <a href="./dashboard/" class="px-2 py-1 rounded-full bg-white text-indigo-700 border border-indigo-200 text-[11px] font-semibold">Dashboard</a>
+          <button id="qs-header-logout-btn" type="button" class="px-2 py-1 rounded-full bg-white text-rose-600 border border-rose-200 text-[11px] font-semibold hover:bg-rose-50">Logout</button>
+        </div>
+
+        <button id="qs-mobile-menu-btn" type="button" aria-expanded="false" aria-controls="qs-mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="nq-mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
+    <div id="qs-mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="document.getElementById('nav-student-btn').click()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 text-left">Quiz Portal</button>
-        <button type="button" onclick="document.getElementById('nav-activity-btn').click()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-50 text-slate-700 border border-slate-200 text-left">My Daily Activity</button>
-        <a href="study-guide/" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-50 text-slate-700 border border-slate-200 block">Study Guide</a>
-        <button type="button" onclick="document.getElementById('nav-admin-btn').click()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-50 text-slate-700 border border-slate-200 text-left">Admin Panel</button>
+        <a href="./quiz/" class="px-3 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 text-center">Student Quiz</a>
+        <a href="./learn/" class="px-3 py-2 rounded-lg text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 text-center">Learning Path</a>
       </div>
-      <div class="flex flex-wrap gap-3 pt-1 text-xs text-slate-600">
-        <a href="it-skills-quiz/" class="hover:text-indigo-600 font-medium">IT Skills</a>
-        <a href="soft-skills-quiz/" class="hover:text-indigo-600 font-medium">Soft Skills</a>
-        <a href="sample-tailoring-quiz/" class="hover:text-indigo-600 font-medium">Sample Tailoring</a>
+      <div id="qs-mobile-guest-actions" class="grid grid-cols-2 gap-2">
+        <a href="./auth/" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 text-center">Login</a>
+        <a href="./auth/?mode=register" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white text-center">Register</a>
       </div>
-      <div id="mobile-student-logout-wrap" class="hidden pt-1">
-        <button id="mobile-student-logout-btn" type="button" class="w-full py-2 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold">Logout Current Student</button>
+      <div id="qs-mobile-student-actions" class="hidden grid grid-cols-2 gap-2">
+        <a href="./dashboard/" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white text-center">My Dashboard</a>
+        <button id="qs-mobile-logout-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Logout</button>
       </div>
     </div>
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- ==================== VIEW 1: STUDENT REGISTRATION / START ==================== -->
-    <section id="view-student-register" class="fade-in">
-      <!-- Unfinished Quiz Resume Card -->
-      <div id="resume-quiz-banner" class="hidden mb-6 rounded-2xl bg-amber-50 border-2 border-amber-300 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-xs font-bold uppercase tracking-wide mb-1.5">Auto-Saved Progress Found</span>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Resume Unfinished Quiz</h2>
-          <p id="resume-quiz-meta" class="text-xs sm:text-sm text-slate-700 mt-0.5">Saved progress ready to continue.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-resume-quiz" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
-            Resume Quiz
-          </button>
-          <button id="btn-discard-quiz" type="button" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold">
-            Discard
-          </button>
-        </div>
-      </div>
-
-      <div id="start" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <!-- Left Hero Banner -->
-        <div class="lg:col-span-5 space-y-5">
-          <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-indigo-800 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
-            <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10"></div>
-            <div class="absolute -left-8 -bottom-10 w-32 h-32 rounded-full bg-amber-400/20"></div>
-            <div class="relative z-10">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-amber-200 mb-4">
-                Free Online Quiz &amp; Practice Tests
-              </span>
-              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight mb-2">
-                NovaQuiz Assessment Portal
-              </h1>
-              <p class="text-xs font-semibold uppercase tracking-wider text-indigo-200 mb-3">Powered by RMBJS Computer Training Center</p>
-              <p id="hero-center-subtitle" class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-6">
-                Free bilingual (English &amp; Hindi) online practice tests in IT Skills, Soft Skills, and Sample Tailoring — with auto-resume and daily streak tracking.
-              </p>
-
-              <div class="grid grid-cols-3 gap-2.5 pt-4 border-t border-white/20">
-                <div class="bg-white/10 rounded-xl p-3 text-center">
-                  <div id="info-q-count" class="text-lg sm:text-xl font-bold">50</div>
-                  <div class="text-[11px] text-indigo-100">Questions</div>
-                </div>
-                <div class="bg-white/10 rounded-xl p-3 text-center">
-                  <div id="info-time-limit" class="text-lg sm:text-xl font-bold">30 min</div>
-                  <div class="text-[11px] text-indigo-100">Time Limit</div>
-                </div>
-                <div class="bg-white/10 rounded-xl p-3 text-center">
-                  <div id="info-pass-mark" class="text-lg sm:text-xl font-bold">40%</div>
-                  <div class="text-[11px] text-indigo-100">Pass Marks</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <h2 class="text-sm font-bold text-slate-800 mb-3">Quiz Rules &amp; Session Protection (नियम)</h2>
-            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
-              <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                <span>Bilingual <strong>English &amp; हिंदी</strong> questions with 1 mark per correct answer and no negative marking.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                <span><strong>Anti-Drop Auto-Save:</strong> Phone calls, app switches, reloads, or accidental Back presses preserve your answers &amp; timer.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                <span>Track daily streaks, review answer keys, and print verified <strong>NovaQuiz</strong> score cards.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Right Registration / Signed-In Start Card -->
-        <div class="lg:col-span-7">
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-            <div class="flex items-center justify-between gap-4 mb-6">
-              <div>
-                <h2 class="text-xl font-bold text-slate-900">Start Your Practice Test</h2>
-                <p class="text-sm text-slate-500 mt-0.5">Select your course and sign in once with Name &amp; 10-digit Mobile</p>
-              </div>
-              <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 font-bold text-lg">
-                NQ
-              </div>
-            </div>
-
-            <div id="empty-quiz-notice" class="hidden mb-5 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
-              <div class="font-bold">This course has no uploaded questions yet</div>
-            </div>
-
-            <!-- Signed-In Returning Student Banner -->
-            <div id="student-signedin-card" class="hidden mb-5 rounded-xl bg-indigo-50 border border-indigo-200 p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Signed-In Student</div>
-                  <div class="text-base font-extrabold text-slate-900">
-                    <span id="signedin-student-name">Student</span>
-                    <span class="text-xs font-medium text-slate-600 ml-1">(<span id="signedin-student-phone">0000000000</span>)</span>
-                  </div>
-                  <div id="signedin-activity-meta" class="text-xs text-indigo-800 font-medium mt-0.5">Today: 0 quizzes • Streak: 0 days</div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button id="signedin-activity-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold">My Daily Activity</button>
-                  <button id="signedin-logout-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold">Logout</button>
-                </div>
-              </div>
-            </div>
-
-            <form id="student-register-form" class="space-y-5">
-              <div>
-                <label for="reg-course" class="block text-sm font-semibold text-slate-700 mb-1.5">Training Course (कोर्स चुनें) <span class="text-rose-500">*</span></label>
-                <select id="reg-course" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm sm:text-base bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  <option value="it">IT Skills / Computer Skills</option>
-                  <option value="soft">Soft Skills</option>
-                  <option value="tailoring">Sample Tailoring</option>
-                </select>
-                <p id="course-bank-status" class="text-xs text-slate-500 mt-1.5">IT Skills: 50 questions ready for practice.</p>
-              </div>
-
-              <div id="student-guest-fields" class="space-y-5">
-                <div>
-                  <label for="reg-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Student Name (छात्र का नाम) <span class="text-rose-500">*</span>
-                  </label>
-                  <input id="reg-name" type="text" required autocomplete="name" placeholder="Enter your full name (e.g. Rahul Kumar)" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                </div>
-
-                <div>
-                  <label for="reg-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Mobile Number (मोबाइल नंबर) <span class="text-rose-500">*</span>
-                  </label>
-                  <input id="reg-phone" type="tel" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" placeholder="10-digit Mobile Number (e.g. 9876543210)" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                  <p class="text-xs text-slate-500 mt-1.5">Used to keep you signed in and track your Daily Activity Streak</p>
-                </div>
-              </div>
-
-              <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 flex items-center justify-between text-xs sm:text-sm text-indigo-900">
-                <span class="font-medium">Selected Assessment</span>
-                <span id="reg-quiz-summary" class="font-bold text-indigo-700">50 Questions • 30 Mins</span>
-              </div>
-
-              <button id="btn-start-quiz" type="submit" class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition-colors">
-                <span id="btn-start-quiz-label">Register &amp; Start Quiz</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: ACTIVE QUIZ ==================== -->
-    <section id="view-student-quiz" class="hidden fade-in">
-      <!-- Sticky Quiz Status Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs mb-5 flex flex-wrap items-center justify-between gap-3 sticky top-[4.25rem] z-20">
-        <div class="flex items-center gap-3 min-w-0">
-          <div id="quiz-student-avatar" class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm shrink-0">ST</div>
-          <div class="min-w-0">
-            <div id="quiz-student-name" class="font-bold text-slate-900 text-sm sm:text-base truncate">Student Name</div>
-            <div id="quiz-student-meta" class="text-xs text-slate-500 truncate">IT Skills • 9876543210</div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          <div id="quiz-timer-box" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-sm" aria-live="off">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
-            <span id="quiz-timer-display">30:00</span>
-          </div>
-          <button id="quiz-pause-btn" type="button" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-xs sm:text-sm transition-colors">
-            Pause &amp; Save
-          </button>
-          <button id="quiz-submit-top-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition-colors">
-            Submit Quiz
-          </button>
-        </div>
-      </div>
-
-      <!-- Inline Back-Navigation Warning Banner -->
-      <div id="quiz-back-guard-alert" role="alert" class="hidden mb-5 rounded-2xl bg-amber-50 border border-amber-300 p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-xs sm:text-sm text-amber-900">
-          <strong>Back navigation paused:</strong> Your quiz answers and timer are auto-saved. Continue answering here, or choose <em>Save &amp; Pause</em> to leave safely.
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="quiz-back-dismiss-btn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Continue Quiz</button>
-          <button id="quiz-back-pause-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold">Save &amp; Pause</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500 mb-2">
-            <span id="quiz-progress-text">Question 1 of 50</span>
-            <div class="flex items-center gap-2">
-              <span id="quiz-topic-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Topic</span>
-              <button id="quiz-mark-review-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors">
-                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-                <span id="quiz-mark-review-label">Mark for Review</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
-            <div id="quiz-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 2%"></div>
-          </div>
-
-          <h2 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6">Question text...</h2>
-          <div id="quiz-options-container" class="space-y-3 mb-7"></div>
-
-          <div class="flex flex-wrap items-center justify-between pt-4 border-t border-slate-100 gap-2">
-            <button id="quiz-prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
-              <span>← Previous</span>
-            </button>
-            <button id="quiz-clear-opt-btn" type="button" class="text-xs sm:text-sm font-medium text-slate-500 hover:text-slate-800 px-3 py-2">
-              Clear Choice
-            </button>
-            <button id="quiz-next-btn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
-              <span id="quiz-next-label">Next</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-          <p class="text-[11px] text-slate-400 mt-3 hidden sm:block">Keyboard tips: Press 1–4 to pick an option, ← / → to navigate, M to mark for review.</p>
-        </div>
-
-        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center justify-between gap-2">
-            <span>Question Palette</span>
-            <span id="palette-answered-count" class="text-xs font-medium text-indigo-600">0/50 Answered</span>
-          </h3>
-          <div id="quiz-palette-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 mb-4 max-h-72 overflow-y-auto pr-1"></div>
-          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-3 border-t border-slate-100">
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Current</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-300 border border-amber-500 inline-block"></span> Marked</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unanswered</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: STUDENT RESULT ==================== -->
-    <section id="view-student-result" class="hidden fade-in space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs text-center max-w-3xl mx-auto">
-        <div id="result-badge-icon" class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-emerald-100 text-emerald-600"></div>
-        <span id="result-status-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 mb-2">PASSED</span>
-        <h2 id="result-headline" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Congratulations!</h2>
-        <p id="result-subline" class="text-sm text-slate-500 mt-1 mb-6">Your NovaQuiz result has been saved.</p>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-            <div id="res-score" class="text-2xl font-extrabold text-indigo-600">0 / 50</div>
-            <div class="text-xs text-slate-500 font-medium mt-0.5">Score</div>
-          </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-            <div id="res-percent" class="text-2xl font-extrabold text-slate-900">0%</div>
-            <div class="text-xs text-slate-500 font-medium mt-0.5">Percentage</div>
-          </div>
-          <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-100">
-            <div id="res-correct" class="text-2xl font-extrabold text-emerald-600">0</div>
-            <div class="text-xs text-emerald-700 font-medium mt-0.5">Correct</div>
-          </div>
-          <div class="bg-rose-50 rounded-xl p-4 border border-rose-100">
-            <div id="res-wrong" class="text-2xl font-extrabold text-rose-600">0</div>
-            <div class="text-xs text-rose-700 font-medium mt-0.5">Wrong / Skipped</div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button id="res-certificate-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
-            <span>Print / Save NovaQuiz Certificate</span>
-          </button>
-          <button id="res-activity-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors">
-            <span>My Daily Activity</span>
-          </button>
-          <button id="res-new-quiz-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition-colors">
-            <span>Take Another Quiz</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Topic Breakdown -->
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-        <h3 class="text-base font-bold text-slate-900 mb-4">Topic Performance Breakdown</h3>
-        <div id="result-topic-breakdown" class="space-y-3"></div>
-      </div>
-
-      <!-- Detailed Answer Review -->
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <h3 class="text-base font-bold text-slate-900">Detailed Answer Key Review</h3>
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-review-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">All</button>
-            <button type="button" data-review-filter="wrong" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200">Wrong / Skipped</button>
-            <button type="button" data-review-filter="marked" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200">Marked</button>
-          </div>
-        </div>
-        <div id="result-review-list" class="space-y-4"></div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 4: STUDENT DAILY ACTIVITY TRACKER ==================== -->
-    <section id="view-student-activity" class="hidden fade-in space-y-6">
-      <div id="activity-guest-gate" class="hidden max-w-lg mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-        <h2 class="text-xl font-bold text-slate-900 mb-1">My Daily Activity Dashboard</h2>
-        <p class="text-sm text-slate-500 mb-5">Sign in with your Name and 10-digit Mobile Number to view your daily quiz streak, today’s progress, and certificates.</p>
-        <form id="activity-signin-form" class="space-y-4">
-          <div>
-            <label for="act-signin-name" class="block text-sm font-semibold text-slate-700 mb-1">Student Name</label>
-            <input id="act-signin-name" type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="act-signin-phone" class="block text-sm font-semibold text-slate-700 mb-1">10-Digit Mobile Number</label>
-            <input id="act-signin-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Mobile Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm">View My Activity</button>
-        </form>
-      </div>
-
-      <div id="activity-dashboard-content" class="hidden space-y-6">
-        <div class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-6 text-white shadow-md flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 id="act-student-heading" class="text-2xl font-extrabold">My Daily Activity</h2>
-            <p id="act-student-subheading" class="text-xs sm:text-sm text-indigo-100 mt-1">Mobile ID: —</p>
-          </div>
-          <div class="flex items-center gap-4">
-            <div class="bg-white/15 rounded-xl px-4 py-2.5 text-center">
-              <div class="text-[11px] uppercase tracking-wider text-amber-200 font-bold">Daily Streak</div>
-              <div id="act-streak-count" class="text-2xl font-extrabold">0 Days</div>
-              <div id="act-longest-streak" class="text-[11px] text-indigo-100">Best streak: 0 days</div>
-            </div>
-            <button id="act-start-quiz-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-semibold text-sm shadow-xs">
-              Take Quiz
-            </button>
-          </div>
-        </div>
-
-        <p id="act-streak-hint" class="text-xs sm:text-sm font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-2.5">
-          Complete a quiz today to keep your daily streak active.
+    <section class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-teal-700 rounded-3xl p-6 sm:p-10 text-white shadow-sm mb-8">
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider">100% Free • Fast &amp; Lightweight • Hindi &amp; English</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">QuizSthal — Learn. Practice. Achieve.</h1>
+        <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+          Master essential computer skills, MS Office, and vocational assessments through clean step-by-step roadmaps, a structured 30 Days Computer Challenge, timed Student Quizzes, and downloadable QR-verified PDF certificates.
         </p>
-
-        <!-- Today's Stats Grid -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Quizzes Today</div>
-            <div id="act-today-quizzes" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Questions Practiced</div>
-            <div id="act-today-questions" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Today’s Avg Score</div>
-            <div id="act-today-avg" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0%</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Time Spent Today</div>
-            <div id="act-today-time" class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">0s</div>
-          </div>
-        </div>
-
-        <!-- 14-Day Activity Calendar -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-          <h3 class="text-base font-bold text-slate-900 mb-3">14-Day Practice Calendar</h3>
-          <div id="act-calendar-grid" class="grid grid-cols-7 sm:grid-cols-14 gap-2"></div>
-        </div>
-
-        <!-- Date-Wise Attempt History -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-          <h3 class="text-base font-bold text-slate-900 mb-4">Attempt History Log</h3>
-          <div id="act-history-list" class="space-y-5"></div>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="./learn/" class="px-5 py-3 rounded-xl bg-white text-indigo-800 hover:bg-indigo-50 font-extrabold text-sm shadow-xs">Explore Learning Paths →</a>
+          <a href="./quiz/" class="px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm shadow-xs">Start Student Quiz →</a>
+          <a href="./auth/?mode=register" class="px-4 py-3 rounded-xl border border-white/30 hover:bg-white/10 text-white font-semibold text-sm">Free Student Registration</a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 5: ADMIN LOGIN ==================== -->
-    <section id="view-admin-login" class="hidden fade-in max-w-md mx-auto py-8">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-        <h2 id="admin-login-mode-title" class="text-xl font-bold text-slate-900">Admin Panel Login</h2>
-        <p id="admin-login-mode-desc" class="text-sm text-slate-500 mt-1 mb-5">Sign in with your Supabase allow-listed admin email and password.</p>
-
-        <!-- Supabase Authenticated Admin Form -->
-        <form id="admin-supabase-login-form" class="space-y-4">
-          <div>
-            <label for="admin-supa-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Admin Email</label>
-            <input id="admin-supa-email" type="email" required autocomplete="email" placeholder="Enter admin email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="admin-supa-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
-            <input id="admin-supa-password" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
-            Sign In to Admin Panel
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 6: ADMIN DASHBOARD ==================== -->
-    <section id="view-admin-dashboard" class="hidden fade-in space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-4">
         <div>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900">NovaQuiz Admin Dashboard</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Course Question Banks • Daily Student Analytics • CSV &amp; JSON Exports</p>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">Primary Section 1</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Student Quiz</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Practice IT Skills, Soft Skills, Tailoring, Computer Fundamentals Mock Tests, and Course Final Assessments with live timer, question palette, mark-for-review, auto-resume, server-side scoring, and instant review.
+          </p>
         </div>
-        <button id="admin-logout-btn" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-semibold transition-colors">
-          Admin Logout
-        </button>
-      </div>
-
-      <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-        <button data-admin-tab="overview" type="button" class="admin-tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white">Overview</button>
-        <button data-admin-tab="questions" type="button" class="admin-tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Questions Bank</button>
-        <button data-admin-tab="results" type="button" class="admin-tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Students &amp; Daily Analytics</button>
-        <button data-admin-tab="settings" type="button" class="admin-tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Settings &amp; Backend</button>
-      </div>
-
-      <!-- TAB 1: OVERVIEW -->
-      <div id="admin-tab-overview" class="space-y-6">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Course Questions</div>
-            <div id="stat-total-questions" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">50</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Attempts</div>
-            <div id="stat-total-attempts" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Average Score</div>
-            <div id="stat-avg-score" class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">0%</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pass Rate</div>
-            <div id="stat-pass-rate" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0%</div>
-          </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <a href="./quiz/?quiz=it" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-xs font-semibold text-slate-800">IT Skills Quiz</a>
+          <a href="./quiz/?quiz=soft" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-xs font-semibold text-slate-800">Soft Skills Quiz</a>
+          <a href="./quiz/?quiz=tailoring" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-xs font-semibold text-slate-800">Tailoring Quiz</a>
+          <a href="./quiz/" class="ml-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Open Student Quiz →</a>
         </div>
+      </article>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <h3 class="text-sm font-bold text-slate-900 mb-4">Questions by Topic</h3>
-            <div id="overview-topic-bars" class="space-y-3"></div>
-          </div>
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-            <h3 class="text-sm font-bold text-slate-900 mb-4">Recent Submissions</h3>
-            <div id="overview-recent-list" class="space-y-2.5"></div>
-          </div>
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 text-xs font-bold mb-2">Primary Section 2</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Learning Path</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Simple Hindi/Hinglish roadmap courses with real-life examples, shortcut tables, mini-tasks, practice checks, and verifiable completion certificates — built to load fast even on slow connections.
+          </p>
         </div>
-      </div>
-
-      <!-- TAB 2: QUESTIONS BANK -->
-      <div id="admin-tab-questions" class="hidden space-y-4">
-        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="space-y-0.5">
-            <span id="daily-status-badge" class="block text-sm font-semibold text-indigo-950">Active Date</span>
-            <span id="admin-banks-cloud-status" class="block text-xs text-indigo-700 font-medium">Uploaded JSON banks auto-sync live to Supabase for all student devices.</span>
-          </div>
-          <button id="btn-sync-banks-cloud" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs">
-            Sync All Banks to Cloud
-          </button>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <a href="./learn/30-days-challenge/" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-900">30 Days Challenge</a>
+          <a href="./learn/computer-basics/" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 text-xs font-semibold text-slate-800">Computer Basics</a>
+          <a href="./learn/ms-office/" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 text-xs font-semibold text-slate-800">MS Office</a>
+          <a href="./learn/" class="ml-auto px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Open Learning Path →</a>
         </div>
+      </article>
+    </section>
 
-        <div id="admin-course-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
-            <label for="admin-course-selector" class="text-xs font-semibold text-slate-600">Course Bank</label>
-            <select id="admin-course-selector" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="it">IT Skills</option>
-              <option value="soft">Soft Skills</option>
-              <option value="tailoring">Sample Tailoring</option>
-            </select>
-            <input id="q-search-input" type="text" placeholder="Search questions..." class="flex-1 min-w-[160px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <select id="q-filter-topic" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="All">All Topics</option>
-            </select>
+    <section class="mb-10">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4">Featured Structured Roadmaps</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl border-2 border-indigo-200 p-5 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold mb-2">Flagship Track • 30 Days</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">30 Days Computer Challenge</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Week-by-week guided challenge from zero computer basics to Windows, Internet safety, and MS Office with anti-cheat daily locks.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs">
-              <span>Import JSON (Replace)</span>
-              <input id="input-import-questions" type="file" accept=".json" class="hidden" />
-            </label>
-            <button id="btn-export-questions" type="button" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold">Export JSON</button>
-            <button id="btn-clear-questions" type="button" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-semibold">Clear All</button>
-            <button id="btn-add-question" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs">+ Add Question</button>
+          <a href="./learn/30-days-challenge/" class="inline-flex justify-center py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Start Day 1 →</a>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-bold mb-2">7 Modules • Foundation</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Computer Basics: Zero to Hero</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Hardware, OS, Files &amp; ZIP, Typing &amp; Shortcuts, Internet Safety, Printing, Troubleshooting, and Final Certification.</p>
           </div>
-        </div>
+          <a href="./learn/computer-basics/" class="inline-flex justify-center py-2.5 px-4 rounded-xl border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-xs font-bold">View 7-Module Roadmap →</a>
+        </article>
 
-        <div id="admin-questions-list" class="space-y-3"></div>
-      </div>
-
-      <!-- TAB 3: STUDENTS & DAILY ACTIVITY ANALYTICS -->
-      <div id="admin-tab-results" class="hidden space-y-4">
-        <div id="cloud-sync-banner" class="rounded-2xl border p-4 bg-amber-50 border-amber-200 text-amber-900 text-xs sm:text-sm">
-          <div id="cloud-sync-banner-text">Local offline storage active.</div>
-        </div>
-
-        <!-- Analytics KPIs for Filtered Slice -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Active Students</div>
-            <div id="admin-stat-active-students" class="text-2xl font-extrabold text-indigo-600 mt-1">0</div>
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[11px] font-bold mb-2">Word • Excel • PowerPoint</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Complete MS Office Course</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Resume, Official Letters, Mail Merge, Excel SUM/IF/VLOOKUP/Pivot Tables, Marksheet &amp; Expense projects, and PowerPoint.</p>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Filtered Attempts</div>
-            <div id="admin-stat-attempts" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Avg Score</div>
-            <div id="admin-stat-avg" class="text-2xl font-extrabold text-blue-600 mt-1">0%</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Pass Rate</div>
-            <div id="admin-stat-pass-rate" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
-            <input id="r-search-input" type="text" placeholder="Search name or mobile..." class="flex-1 min-w-[160px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <select id="r-filter-date" aria-label="Filter by date" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="all">All Dates</option>
-              <option value="today">Today</option>
-              <option value="7days">Last 7 Days</option>
-              <option value="custom">Custom Date</option>
-            </select>
-            <input id="r-custom-date" type="date" aria-label="Custom filter date" class="hidden px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
-            <select id="r-filter-course" aria-label="Filter by course" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="All">All Courses</option>
-              <option value="it">IT Skills</option>
-              <option value="soft">Soft Skills</option>
-              <option value="tailoring">Sample Tailoring</option>
-            </select>
-            <select id="r-filter-status" aria-label="Filter by status" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="All">All Status</option>
-              <option value="Passed">Passed Only</option>
-              <option value="Failed">Failed Only</option>
-            </select>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-sync-cloud" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold">Sync Supabase</button>
-            <button id="btn-export-csv" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold">Export CSV</button>
-            <button id="btn-clear-results" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-semibold">Clear All</button>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase">
-                <th class="py-3 px-4">Student Name</th>
-                <th class="py-3 px-4">Mobile Number</th>
-                <th class="py-3 px-4">Course</th>
-                <th class="py-3 px-4">Score</th>
-                <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4">Date &amp; Time</th>
-                <th class="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-results-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB 4: SETTINGS & SUPABASE BACKEND -->
-      <div id="admin-tab-settings" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-          <h3 class="text-base font-bold text-slate-900 mb-4">Quiz, Security &amp; Supabase Settings</h3>
-          <form id="admin-settings-form" class="space-y-4">
-            <div>
-              <label for="set-center-name" class="block text-sm font-semibold text-slate-700 mb-1">Training Center Attribution</label>
-              <input id="set-center-name" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-            </div>
-            <div>
-              <label for="set-center-subtitle" class="block text-sm font-semibold text-slate-700 mb-1">Homepage Subtitle</label>
-              <input id="set-center-subtitle" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <label for="set-timer" class="block text-sm font-semibold text-slate-700 mb-1">Time Limit (Min)</label>
-                <input id="set-timer" type="number" min="1" max="180" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label for="set-pass" class="block text-sm font-semibold text-slate-700 mb-1">Pass Marks (%)</label>
-                <input id="set-pass" type="number" min="1" max="100" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label for="set-q-limit" class="block text-sm font-semibold text-slate-700 mb-1">Questions Per Quiz <span class="text-xs font-normal text-slate-500">(0 = All / Dynamic)</span></label>
-                <input id="set-q-limit" type="number" min="0" max="1000" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-              <label class="flex items-center gap-2.5 cursor-pointer">
-                <input id="set-shuffle" type="checkbox" class="w-4 h-4 text-indigo-600 rounded border-slate-300" />
-                <span class="text-sm font-medium text-slate-700">Shuffle Questions Randomly</span>
-              </label>
-              <label class="flex items-center gap-2.5 cursor-pointer">
-                <input id="set-auto-reset" type="checkbox" class="w-4 h-4 text-indigo-600 rounded border-slate-300" />
-                <span class="text-sm font-medium text-slate-700">Auto-Reset Questions Next Day</span>
-              </label>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 space-y-3">
-              <div class="text-sm font-bold text-slate-800">Supabase Cloud Integration (Optional)</div>
-              <div>
-                <label for="set-supabase-url" class="block text-xs font-semibold text-slate-700 mb-1">Supabase Project URL</label>
-                <input id="set-supabase-url" type="url" placeholder="https://your-project-ref.supabase.co" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label for="set-supabase-anon-key" class="block text-xs font-semibold text-slate-700 mb-1">Supabase Publishable / Anon Key (Public with RLS)</label>
-                <input id="set-supabase-anon-key" type="text" placeholder="eyJ..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-                <p class="text-xs text-slate-500 mt-1">Never enter a <code>service_role</code> key here. Follow <code>SECURE_BACKEND_SETUP.md</code> and <code>supabase/schema.sql</code>.</p>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
-              <button id="btn-reset-defaults" type="button" class="text-xs sm:text-sm font-semibold text-indigo-600 hover:underline">
-                Load 50 Default IT Questions
-              </button>
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
-                Save Settings
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="lg:col-span-5 bg-indigo-50/70 rounded-2xl border border-indigo-200 p-6 space-y-3">
-          <h3 class="text-base font-bold text-indigo-950">Supabase &amp; Deployment Checklist</h3>
-          <ol class="space-y-2 text-xs sm:text-sm text-indigo-950 list-decimal pl-5">
-            <li>Run <code class="bg-white px-1 rounded">supabase/schema.sql</code> in Supabase SQL Editor.</li>
-            <li>Create your admin user in Supabase Auth and insert its UUID into <code class="bg-white px-1 rounded">public.admin_users</code>.</li>
-            <li>Deploy <code class="bg-white px-1 rounded">supabase/functions/submit-quiz-attempt</code> using Supabase CLI.</li>
-            <li>Add only your Project URL &amp; Publishable/Anon Key here or in <code class="bg-white px-1 rounded">assets/js/novaquiz-config.js</code>.</li>
-          </ol>
-        </div>
+          <a href="./learn/ms-office/" class="inline-flex justify-center py-2.5 px-4 rounded-xl border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-xs font-bold">Open MS Office Path →</a>
+        </article>
       </div>
     </section>
 
-    <!-- ==================== HOMEPAGE SEO SECTIONS (Visible on Home View Only) ==================== -->
-    <section id="home-seo-showcase" class="mt-12 space-y-12">
-      <!-- Category Cards -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
       <div>
-        <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Explore NovaQuiz Practice Categories</h2>
-            <p class="text-sm text-slate-600 mt-1">Choose a track below to review the syllabus and launch a timed assessment.</p>
-          </div>
-          <a href="study-guide/" class="text-sm font-semibold text-indigo-600 hover:underline">Read Computer Study Guide →</a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">50 Bilingual Questions</span>
-              <h3 class="text-lg font-bold text-slate-900 mb-2">IT Skills &amp; Computer Quiz</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">Covers Computer Fundamentals, Keyboard Shortcuts, MS Office, Hardware &amp; Software, and Internet &amp; Email in English and Hindi.</p>
-            </div>
-            <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
-              <a href="it-skills-quiz/" class="text-sm font-semibold text-indigo-600 hover:underline">View Syllabus</a>
-              <a href="?course=it#start" class="ml-auto px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Start Quiz</a>
-            </div>
-          </article>
-
-          <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-3">Training Center Track</span>
-              <h3 class="text-lg font-bold text-slate-900 mb-2">Soft Skills Assessment</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">Workplace communication, professional etiquette, teamwork, and interview readiness assessments configurable by RMBJS instructors.</p>
-            </div>
-            <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
-              <a href="soft-skills-quiz/" class="text-sm font-semibold text-indigo-600 hover:underline">Course Overview</a>
-              <a href="?course=soft#start" class="ml-auto px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">Open Track</a>
-            </div>
-          </article>
-
-          <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">Vocational Track</span>
-              <h3 class="text-lg font-bold text-slate-900 mb-2">Sample Tailoring Assessment</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">Practical tailoring concepts, measurement standards, garment construction, and safety assessments for enrolled center batches.</p>
-            </div>
-            <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
-              <a href="sample-tailoring-quiz/" class="text-sm font-semibold text-indigo-600 hover:underline">Course Overview</a>
-              <a href="?course=tailoring#start" class="ml-auto px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">Open Track</a>
-            </div>
-          </article>
-        </div>
+        <h2 class="text-lg font-extrabold text-slate-900">Verify a QuizSthal Certificate</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Scan the certificate QR code or enter any Certificate ID (e.g. QS-2026-000101) to check authenticity instantly.</p>
       </div>
-
-      <!-- Study Guide & FAQ Preview -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">Revision Notes</span>
-          <h2 class="text-xl font-extrabold text-slate-900">Computer Fundamentals &amp; Shortcut Keys Study Guide</h2>
-          <p class="text-sm text-slate-600 leading-relaxed">Revise essential memory units (Bit, Byte, KB, MB, GB), MS Office extensions, networking acronyms (URL, HTTP, LAN), and keyboard shortcuts before taking the test.</p>
-          <a href="study-guide/" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Open Study Guide →</a>
-        </div>
-
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-          <h2 class="text-xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
-          <div class="divide-y divide-slate-100">
-            <div class="py-3">
-              <button type="button" data-faq-toggle="home-faq-1" aria-expanded="true" class="w-full text-left flex items-center justify-between gap-2 font-semibold text-sm text-slate-900">
-                <span>What happens if I receive a phone call or refresh during a quiz?</span>
-                <svg data-faq-chevron class="w-4 h-4 text-slate-400 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div id="home-faq-1" class="mt-2 text-xs sm:text-sm text-slate-600">
-                NovaQuiz saves your question order, answers, marked-for-review flags, and remaining seconds automatically on every click and timer tick, resuming right where you stopped without re-registering.
-              </div>
-            </div>
-            <div class="py-3">
-              <button type="button" data-faq-toggle="home-faq-2" aria-expanded="false" class="w-full text-left flex items-center justify-between gap-2 font-semibold text-sm text-slate-900">
-                <span>How is my Daily Activity Streak calculated?</span>
-                <svg data-faq-chevron class="w-4 h-4 text-slate-400 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div id="home-faq-2" class="hidden mt-2 text-xs sm:text-sm text-slate-600">
-                Complete at least one quiz on consecutive calendar days using your registered 10-digit mobile number to grow your streak in the My Daily Activity dashboard.
-              </div>
-            </div>
-            <div class="py-3">
-              <button type="button" data-faq-toggle="home-faq-3" aria-expanded="false" class="w-full text-left flex items-center justify-between gap-2 font-semibold text-sm text-slate-900">
-                <span>Can I print or save my NovaQuiz Score Card as a PDF?</span>
-                <svg data-faq-chevron class="w-4 h-4 text-slate-400 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div id="home-faq-3" class="hidden mt-2 text-xs sm:text-sm text-slate-600">
-                Yes. Immediately after submitting—or anytime from My Daily Activity—click Certificate to print or save a PDF named <code>novaquiz_certificate_&lt;id&gt;.pdf</code>.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <a href="./verify/" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">Verify Certificate →</a>
     </section>
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-6 mt-auto">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+  <footer class="border-t border-slate-200 bg-white py-7 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
       <div>
-        <span id="footer-center-text" class="font-semibold text-slate-700">NovaQuiz — Powered by RMBJS Computer Training Center</span>
-        <span class="mx-2">•</span>
-        <span>Created by <strong class="text-slate-700">Kuldeep Kumar Yadav</strong></span>
+        <strong class="text-slate-900">QuizSthal</strong> — Learn. Practice. Achieve.
+        <span class="mx-2 text-slate-300">•</span>
+        <span>100% Free Educational Platform</span>
       </div>
       <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-4">
-        <a href="it-skills-quiz/" class="hover:text-indigo-600">IT Skills Quiz</a>
-        <a href="soft-skills-quiz/" class="hover:text-indigo-600">Soft Skills</a>
-        <a href="sample-tailoring-quiz/" class="hover:text-indigo-600">Sample Tailoring</a>
-        <a href="study-guide/" class="hover:text-indigo-600">Study Guide</a>
+        <a href="./verify/" class="font-semibold text-indigo-700 hover:underline">Verify Certificate</a>
+        <a href="./about/" class="hover:text-indigo-600">About</a>
+        <a href="./contact/" class="hover:text-indigo-600">Contact</a>
+        <a href="./privacy/" class="hover:text-indigo-600">Privacy Policy</a>
+        <a href="./terms/" class="hover:text-indigo-600">Terms &amp; Conditions</a>
+        <a href="./admin/" class="hover:text-indigo-600">Admin</a>
       </nav>
     </div>
   </footer>
-
-  <!-- MODAL: ADD / EDIT QUESTION -->
-  <div id="question-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl fade-in">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="q-modal-title" class="text-lg font-bold text-slate-900">Add New Question</h3>
-        <button id="q-modal-close" type="button" aria-label="Close question modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-      </div>
-      <form id="question-form" class="space-y-4">
-        <input id="q-form-id" type="hidden" />
-        <div>
-          <label for="q-form-topic" class="block text-sm font-semibold text-slate-700 mb-1">Topic / Category</label>
-          <input id="q-form-topic" type="text" required list="topic-suggestions" placeholder="e.g. Computer Fundamentals" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <datalist id="topic-suggestions">
-            <option value="Computer Fundamentals"></option>
-            <option value="MS Office"></option>
-            <option value="Keyboard Shortcuts"></option>
-            <option value="Internet & Email"></option>
-            <option value="Hardware & Software"></option>
-          </datalist>
-        </div>
-        <div>
-          <label for="q-form-text" class="block text-sm font-semibold text-slate-700 mb-1">Question (English / हिंदी)</label>
-          <textarea id="q-form-text" rows="2" required placeholder="Type question in English &amp; Hindi..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="q-form-opt0" class="block text-xs font-semibold text-slate-600 mb-1">Option A</label>
-            <input id="q-form-opt0" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label for="q-form-opt1" class="block text-xs font-semibold text-slate-600 mb-1">Option B</label>
-            <input id="q-form-opt1" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label for="q-form-opt2" class="block text-xs font-semibold text-slate-600 mb-1">Option C</label>
-            <input id="q-form-opt2" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label for="q-form-opt3" class="block text-xs font-semibold text-slate-600 mb-1">Option D</label>
-            <input id="q-form-opt3" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-        </div>
-        <div>
-          <label for="q-form-correct" class="block text-sm font-semibold text-slate-700 mb-1">Correct Answer</label>
-          <select id="q-form-correct" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-            <option value="0">Option A</option>
-            <option value="1">Option B</option>
-            <option value="2">Option C</option>
-            <option value="3">Option D</option>
-          </select>
-        </div>
-        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
-          <button id="q-modal-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Save Question</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: VIEW STUDENT ANSWER SHEET -->
-  <div id="sheet-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl fade-in">
-      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-        <div>
-          <h3 id="sheet-modal-title" class="text-lg font-bold text-slate-900">Student Answer Sheet</h3>
-          <p id="sheet-modal-meta" class="text-xs text-slate-500"></p>
-        </div>
-        <button id="sheet-modal-close" type="button" aria-label="Close answer sheet modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-      </div>
-      <div id="sheet-modal-body" class="space-y-3"></div>
-    </div>
-  </div>
-
-  <!-- MODAL: PRINTABLE NOVAQUIZ CERTIFICATE -->
-  <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl fade-in">
-      <div id="printable-certificate" class="border-4 border-double border-indigo-600 rounded-xl p-6 sm:p-8 text-center bg-gradient-to-b from-white to-indigo-50/30">
-        <div class="flex items-center justify-center mb-2">
-          <img src="assets/img/novaquiz-logo.svg" alt="NovaQuiz Certificate" width="165" height="36" class="h-9 w-auto" />
-        </div>
-        <div class="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-1">NovaQuiz Completion Certificate</div>
-        <h2 id="cert-center-name" class="text-xl sm:text-2xl font-extrabold text-slate-900">RMBJS Computer Training Center</h2>
-        <p id="cert-id-badge" class="text-[11px] font-mono text-slate-500 mt-1 mb-5">Certificate ID: NQ-000</p>
-
-        <p class="text-sm text-slate-600">This is to certify that</p>
-        <div id="cert-student-name" class="text-2xl font-extrabold text-indigo-700 my-2 border-b-2 border-indigo-200 inline-block px-6 pb-1">Student Name</div>
-        <p id="cert-details-line" class="text-sm text-slate-600 mt-2">Course: IT Skills • Mobile: —</p>
-
-        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
-          <div class="bg-white border border-slate-200 rounded-xl p-3">
-            <div class="text-xs text-slate-500">Score</div>
-            <div id="cert-score" class="text-lg font-bold text-slate-900">0 / 50</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-3">
-            <div class="text-xs text-slate-500">Percentage</div>
-            <div id="cert-percent" class="text-lg font-bold text-indigo-600">0%</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-3">
-            <div class="text-xs text-slate-500">Result</div>
-            <div id="cert-status" class="text-lg font-bold text-emerald-600">PASS</div>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between text-xs text-slate-500 pt-6 mt-4 border-t border-slate-200">
-          <span id="cert-date">Date: —</span>
-          <span class="font-semibold text-slate-700">NovaQuiz • RMBJS Computer Training Center</span>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 mt-5 no-print">
-        <button id="cert-close-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold">Close</button>
-        <button id="cert-print-btn" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Print / Save PDF</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: CONFIRMATION DIALOG -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
-      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Confirm Action</h3>
-      <p id="confirm-message" class="text-sm text-slate-600 mb-5">Are you sure?</p>
-      <div class="flex items-center justify-end gap-2">
-        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold">Cancel</button>
-        <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Confirm</button>
-      </div>
-    </div>
-  </div>
 </body>
 </html>

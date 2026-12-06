@@ -1,0 +1,613 @@
+{
+  "id": "30-days-challenge",
+  "title": "30 Days Computer Challenge",
+  "subtitle": "Rozana sirf 20 minute — Day 1 se Day 30 tak zero se computer fundamentals, Windows, internet, aur MS Office master karein. Sequential anti-cheat unlock ke saath.",
+  "routePath": "learn/30-days-challenge/",
+  "finalQuizId": "challenge-30-final",
+  "modules": [
+    {
+      "id": "week-1",
+      "title": "Week 1 (Days 1–7): Computer Fundamentals",
+      "lessons": [
+        {
+          "id": "day-01",
+          "dayNumber": 1,
+          "shortTitle": "Day 1: Intro to Computers",
+          "title": "Day 1: Computer Kya Hai aur Kaise Kaam Karta Hai?",
+          "objective": "Computer ka IPO cycle, types aur daily life uses samajhna.",
+          "intro": "Swagat hai aapke 30 Days Computer Challenge ke Day 1 mein! Computer ek electronic machine hai jo humse Input leta hai, CPU se Process karta hai aur Output dikhata hai.",
+          "steps": ["PC ke 4 main parts dekhein: Monitor, CPU, Keyboard, Mouse.", "Power button on karke Desktop aane ka wait karein.", "IPO cycle samjhein: Input → Process → Output."],
+          "example": "ATM machine mein PIN dalna = Input, server balance check = Process, paise aur slip bahar aana = Output!",
+          "visual": {"type": "flow", "title": "Day 1 IPO Cycle", "boxes": ["Input (Data dein)", "Process (CPU soche)", "Output (Screen/Print)", "Storage (Save karein)"]},
+          "commonMistakes": ["Sirf Monitor screen ko poora computer samajhna — asli brain CPU box hai."],
+          "quickRevision": ["IPO = Input → Process → Output.", "Father of Computer: Charles Babbage."],
+          "miniTask": "Aaj apne ghar ya center ke computer ke 4 main hardware parts ko pehchanein aur naam note karein.",
+          "practiceQuiz": [
+            {"prompt": "Computer ka sahi kaam karne ka order kya hai?", "choices": ["Output → Input → Process", "Input → Process → Output", "Save → Print → Input", "Process → Input → Output"], "correctIndex": 1},
+            {"prompt": "Computer ka dimag (Brain) kise kaha jata hai?", "choices": ["Monitor", "CPU", "Mouse", "Keyboard"], "correctIndex": 1},
+            {"prompt": "Charles Babbage ko kya kaha jata hai?", "choices": ["Father of Internet", "Father of Computer", "Founder of Google", "Inventor of Mouse"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-02",
+          "dayNumber": 2,
+          "shortTitle": "Day 2: Hardware & Software",
+          "title": "Day 2: Hardware vs Software (Asli Farq)",
+          "objective": "Physical parts (Hardware) aur Programs/Apps (Software) mein fark pehchanna.",
+          "intro": "Aaj Day 2 mein hum seekhenge ki Hardware aur Software kya hote hain. Jin cheezon ko hum haath se chhoo sakte hain woh Hardware hain, aur jin programs ko screen par chalate hain woh Software hain.",
+          "steps": ["Hardware list check karein: Keyboard, Mouse, Monitor, Printer, Pen Drive.", "Software list check karein: Windows, MS Word, Excel, Chrome, Calculator.", "Samjhein: System Software (Windows) poore PC ko chalata hai; Application Software (Word) ek kaam karta hai."],
+          "example": "Aapka TV aur remote 'Hardware' hai, par usmein chalne wala match ya movie 'Software / Content' hai.",
+          "visual": {"type": "table", "title": "Hardware vs Software", "headers": ["Type", "Examples"], "rows": [["Hardware (Touchable)", "CPU, Monitor, Keyboard, Mouse, Printer"], ["System Software", "Windows 10/11, Linux, Android"], ["Application Software", "MS Word, Excel, Chrome, Tally"]]},
+          "commonMistakes": ["MS Word ya Windows ko Hardware bol dena."],
+          "quickRevision": ["Hardware = Physical parts; Software = Programs."],
+          "miniTask": "Apne aas-paas ke 3 Hardware aur phone/PC ke 3 Software ke naam likhein.",
+          "practiceQuiz": [
+            {"prompt": "Inmein se kaunsa Software ka example hai?", "choices": ["Keyboard", "Printer", "MS Excel", "Mouse"], "correctIndex": 2},
+            {"prompt": "Windows 11 kis tarah ka software hai?", "choices": ["Operating System (System Software)", "Hardware", "Input Device", "Memory Card"], "correctIndex": 0},
+            {"prompt": "Jise hum haath se chhoo sakte hain use kya kehte hain?", "choices": ["Software", "Hardware", "Email", "Website"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-03",
+          "dayNumber": 3,
+          "shortTitle": "Day 3: Input & Output",
+          "title": "Day 3: Input aur Output Devices Ko Pehchanna",
+          "objective": "Kaunsa device computer ko data deta hai (Input) aur kaunsa bahar result dikhata hai (Output).",
+          "intro": "Day 3 ka focus hai Input aur Output devices! Jo device bahar se data computer ke andar bheje woh Input, aur jo computer ke andar ka result humein bahar dikhaye ya sunaye woh Output.",
+          "steps": ["Input Devices: Keyboard (typing), Mouse (clicking), Scanner (paper scan), Mic (voice), Webcam.", "Output Devices: Monitor (screen), Printer (paper), Speaker (sound), Projector."],
+          "example": "College form bharne ke liye aapki photo Scanner se computer ke andar jati hai (Input), aur Admit Card Printer se paper par bahar aata hai (Output)!",
+          "visual": {"type": "table", "title": "Input vs Output", "headers": ["Device", "Direction", "Type"], "rows": [["Keyboard / Mouse / Scanner", "Bahar → Computer", "Input Device"], ["Monitor / Printer / Speaker", "Computer → Bahar", "Output Device"]]},
+          "commonMistakes": ["Scanner ko Output samajhna — Scanner Input device hai aur Printer Output device hai."],
+          "quickRevision": ["Scanner = Input; Printer = Output; Mouse = Pointing Input Device."],
+          "miniTask": "Mouse, Keyboard, Monitor aur Printer mein se kaun Input aur kaun Output hai, check karein.",
+          "practiceQuiz": [
+            {"prompt": "Inmein se kaunsa ek Output Device hai?", "choices": ["Scanner", "Microphone", "Printer", "Keyboard"], "correctIndex": 2},
+            {"prompt": "Paper marksheet ko scan karke computer mein lane wala device kaunsa hai?", "choices": ["Scanner (Input)", "Printer (Output)", "Speaker", "Monitor"], "correctIndex": 0},
+            {"prompt": "Mouse kis tarah ka device hai?", "choices": ["Output", "Pointing / Input Device", "Storage", "Cable"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-04",
+          "dayNumber": 4,
+          "shortTitle": "Day 4: CPU, RAM & Storage",
+          "title": "Day 4: CPU, RAM, ROM, SSD & Memory Units (KB/MB/GB)",
+          "objective": "Temporary memory (RAM) vs Permanent storage (SSD/HDD) aur data units yaad karna.",
+          "intro": "Day 4 mein computer ki memory samjhein! RAM sirf tab tak data rakhti hai jab tak bijli/PC on hai, jabki Hard Disk / SSD aapki files saalon tak save rakhti hai.",
+          "steps": ["Bit = 0 ya 1 (Sabse chhoti unit).", "1 Byte = 8 Bits; 1 KB = 1024 Bytes; 1 MB = 1024 KB; 1 GB = 1024 MB.", "RAM = Temporary/Volatile memory; ROM = Startup permanent memory; SSD/HDD = File storage."],
+          "example": "Cooking karte waqt Kitchen Counter = RAM (abhi kaam chal raha hai) aur Fridge/Store Room = Hard Disk/SSD (samaan lambe samay ke liye rakha hai)!",
+          "visual": {"type": "table", "title": "Memory Units", "headers": ["Unit", "Value"], "rows": [["1 Byte", "8 Bits"], ["1 KB", "1024 Bytes"], ["1 MB", "1024 KB"], ["1 GB", "1024 MB"]]},
+          "commonMistakes": ["1 KB ko 1000 Bytes samajhna — Computer mein sahi value 1024 hoti hai."],
+          "quickRevision": ["1 Byte = 8 Bits; 1024 KB = 1 MB; RAM = Volatile."],
+          "miniTask": "Apne phone/PC ki RAM aur Storage capacity check karein.",
+          "practiceQuiz": [
+            {"prompt": "1 Byte mein kitne Bits hote hain?", "choices": ["4", "8", "16", "1024"], "correctIndex": 1},
+            {"prompt": "Power off hone par kis memory ka unsaved data mit jata hai?", "choices": ["RAM", "SSD", "Hard Disk", "ROM"], "correctIndex": 0},
+            {"prompt": "1024 MB milkar kya banta hai?", "choices": ["1 KB", "1 GB", "1 Byte", "1 Bit"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-05",
+          "dayNumber": 5,
+          "shortTitle": "Day 5: Keyboard & Mouse",
+          "title": "Day 5: Keyboard aur Mouse Chalana (Hands-On Control)",
+          "objective": "Left-click, Right-click, Double-click, Shift, Caps Lock, Enter, Backspace ka sahi upyog.",
+          "intro": "Day 5 mein mouse aur keyboard par haath saaf karein! Bina dar ke cursor chalana aur basic keys use karna aaj ka main goal hai.",
+          "steps": ["Single Left-click se select karein; Double-click se folder kholein; Right-click se options kholein.", "Enter se nayi line mein jayein; Backspace se pichhla akshar mitayein.", "Caps Lock se saare CAPITAL letters aur Shift se 1 capital ya @ # $ symbols likhein."],
+          "example": "Aapko apna naam 'Priya' type karna hai — sirf 'P' capital likhne ke liye Shift dabakar P dabayein, Caps Lock chhedne ki zaroorat nahi!",
+          "visual": {"type": "table", "title": "Essential Keys", "headers": ["Key", "Kaam"], "rows": [["Enter", "New line / OK"], ["Backspace", "Left ka akshar delete"], ["Delete", "Right ka akshar delete"], ["Caps Lock", "ALL CAPS ON/OFF"]]},
+          "commonMistakes": ["Folder kholne ke liye sirf 1 baar click karna (Double-click ya Enter karein)."],
+          "quickRevision": ["Double-click opens folders; Right-click opens context menu."],
+          "miniTask": "Notepad kholkar apna naam, city aur email (@ lagakar) 3 baar type karein.",
+          "practiceQuiz": [
+            {"prompt": "Cursor ke right side (aage) ka akshar mitane ke liye kaunsi key dabate hain?", "choices": ["Backspace", "Delete", "Enter", "Tab"], "correctIndex": 1},
+            {"prompt": "Folder kholne ke liye mouse par kya karte hain?", "choices": ["Right-Click", "Double Left-Click", "Scroll", "Esc"], "correctIndex": 1},
+            {"prompt": "Nayi line mein jane ke liye kaunsi key dabate hain?", "choices": ["Spacebar", "Enter", "Shift", "Alt"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-06",
+          "dayNumber": 6,
+          "shortTitle": "Day 6: Windows Desktop & Start",
+          "title": "Day 6: Windows Desktop, Start Menu & Safe Shut Down",
+          "objective": "Desktop icons, Start Menu search aur computer ko safely Shut Down karna.",
+          "intro": "Day 6 mein Windows ki main screen (Desktop) aur Start Menu chalana seekhein. Har app aap Start Menu se 2 second mein dhoondh kar khol sakte hain.",
+          "steps": ["Desktop par icons dekhein (This PC, Recycle Bin).", "Start button (Win key) dabayein aur 'Calculator' ya 'Paint' type karke kholein.", "Kaam khatam hone par Start → Power → Shut Down karein (direct switch off kabhi na karein)."],
+          "example": "Jaise bike ki chabi ghumakar band karte hain, waise hi computer ko hamesha Start → Power → Shut Down se band karne par hardware aur files safe rehte hain.",
+          "visual": {"type": "flow", "title": "Safe Shutdown Flow", "boxes": ["Save Work (Ctrl+S)", "Close Open Apps", "Click Start Menu", "Power → Shut Down"]},
+          "commonMistakes": ["Chalte hue computer ka main power plug seedhe band kar dena."],
+          "quickRevision": ["Windows key opens Start Menu.", "Always use Shut Down before switching off power."],
+          "miniTask": "Start Menu kholkar Calculator aur Notepad open karein aur phir band karein.",
+          "practiceQuiz": [
+            {"prompt": "Windows Start Menu kholne ke liye keyboard par kaunsi key hoti hai?", "choices": ["Windows Key", "F12", "Caps Lock", "Insert"], "correctIndex": 0},
+            {"prompt": "Computer ko band karne ka sabse safe tareeka kya hai?", "choices": ["Direct plug nikalna", "Start → Power → Shut Down", "Monitor button off karna", "Backspace dabana"], "correctIndex": 1},
+            {"prompt": "Delete ki gayi files Desktop ke kis icon mein jati hain?", "choices": ["This PC", "Recycle Bin", "Control Panel", "Chrome"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-07",
+          "dayNumber": 7,
+          "shortTitle": "Day 7: Week 1 Assessment",
+          "title": "Day 7: Week 1 Revision & Practical Assessment",
+          "objective": "Week 1 (Days 1–6) ke saare Computer Fundamentals test karna aur Week 2 unlock karna.",
+          "intro": "Badhai ho! Aapne Week 1 poora kar liya hai. Aaj Days 1–6 ko revise karein aur Week 1 Assessment pass karke Week 2 (Windows & File Management) unlock karein!",
+          "steps": ["Revise: IPO Cycle, Hardware vs Software, Input/Output, Bit/Byte/KB/MB/GB, Keyboard/Mouse, Start Menu.", "Neeche diye 5-question Week 1 Check pass karein aur Mini-Task tick karein."],
+          "example": "Ab aap bina jhijhak bata sakte hain ki kaunsa device Input hai, RAM aur SSD mein kya farq hai aur Windows PC safely kaise chalate aur band karte hain!",
+          "visual": {"type": "table", "title": "Week 1 Quick Summary", "headers": ["Day", "Topic Learned"], "rows": [["Day 1–2", "IPO Cycle, Hardware vs Software"], ["Day 3–4", "Input/Output, CPU, RAM, 1024 Units"], ["Day 5–6", "Mouse/Keyboard, Desktop & Safe Shutdown"]]},
+          "commonMistakes": ["Week 1 revise kiye bina aage badhna — strong base hi aage Word/Excel aasaan banata hai."],
+          "quickRevision": ["1 Byte = 8 Bits; 1 KB = 1024 Bytes.", "Scanner = Input; Printer = Output; RAM = Temporary."],
+          "miniTask": "Week 1 Checklist: PC safely on karein, Calculator kholein, apna naam Notepad mein likhein aur close karein.",
+          "practiceQuiz": [
+            {"prompt": "Computer system ka kaunsa order sahi hai?", "choices": ["Input → Process → Output", "Output → Input → Process", "Print → Save → Input", "RAM → ROM → Mouse"], "correctIndex": 0},
+            {"prompt": "Inmein se kaunsa Input Device hai?", "choices": ["Printer", "Speaker", "Scanner", "Monitor"], "correctIndex": 2},
+            {"prompt": "1 Kilobyte (1 KB) mein kitne Bytes hote hain?", "choices": ["100", "512", "1000", "1024"], "correctIndex": 3},
+            {"prompt": "Bijli jane par kis memory ka unsaved data delete ho jata hai?", "choices": ["RAM", "SSD", "Hard Disk", "Pen Drive"], "correctIndex": 0},
+            {"prompt": "Folder open karne ke liye mouse se kya karte hain?", "choices": ["Double Left-Click", "Single Right-Click", "Scroll", "Drag"], "correctIndex": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-2",
+      "title": "Week 2 (Days 8–14): Windows & File Management",
+      "lessons": [
+        {
+          "id": "day-08",
+          "dayNumber": 8,
+          "shortTitle": "Day 8: Taskbar & Desktop",
+          "title": "Day 8: Taskbar, System Tray, Pinning Apps & Window Controls",
+          "objective": "Minimize/Maximize/Close buttons, Taskbar pinning aur Alt+Tab use karna.",
+          "intro": "Week 2 ke Day 8 mein hum Windows Taskbar aur windows ko manage karna seekhenge taaki ek saath kai kaam bina confusion ke kar sakein.",
+          "steps": ["Top-right mein 3 buttons: — (Minimize — taskbar mein chhupaye), □ (Maximize — full screen), X (Close).", "Aksar use hone wale app par Right-click → Pin to Taskbar karein.", "Khule apps switch karne ke liye Alt + Tab dabayein."],
+          "example": "Aap Chrome aur Notepad ek saath kholkar kaam kar rahe hain — bas Alt+Tab dabate hi turant doosri window saamne aa jati hai!",
+          "visual": {"type": "table", "title": "Window Control Shortcuts", "headers": ["Action", "Shortcut"], "rows": [["Switch Apps", "Alt + Tab"], ["Show Desktop", "Win + D"], ["Close Active Window", "Alt + F4"]]},
+          "commonMistakes": ["Minimize aur Close mein confuse hokar bina save kiye X daba dena."],
+          "quickRevision": ["Taskbar holds Start Menu, Pinned/Open Apps, and System Tray (Clock/Wi-Fi)."],
+          "miniTask": "Calculator aur Notepad dono kholein aur Alt+Tab se dono ke beech 3 baar switch karein.",
+          "practiceQuiz": [
+            {"prompt": "Kisi open window ko band kiye bina Taskbar par chhupane wale button ko kya kehte hain?", "choices": ["Close", "Minimize", "Maximize", "Restore"], "correctIndex": 1},
+            {"prompt": "Do open programs ke beech fast switch karne ka shortcut kya hai?", "choices": ["Alt + Tab", "Ctrl + C", "F2", "Shift + Delete"], "correctIndex": 0},
+            {"prompt": "Screen ke bilkul neeche jahan Time, Wi-Fi aur open apps dikhte hain use kya kehte hain?", "choices": ["Taskbar", "Ribbon", "Title Bar", "Status Bar"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-09",
+          "dayNumber": 9,
+          "shortTitle": "Day 9: Files & Folders",
+          "title": "Day 9: Folders Banana, Naming & College Documents Organize Karna",
+          "objective": "Ctrl+Shift+N se folder banana, F2 se rename karna aur clean folder tree banana.",
+          "intro": "Day 9 mein apni digital almari saaf karna seekhein! Sahi folders banane se aapka koi bhi document, marksheet ya photo kabhi kho nahi sakta.",
+          "steps": ["File Explorer (Win + E) kholein.", "Ctrl + Shift + N dabakar Naya Folder banayein.", "Naam rakhein: 'My_Documents', andar sub-folders banayein: 'Study', 'Certificates', 'Photos'."],
+          "example": "Jaise school bag mein Maths aur Hindi ki alag copies hoti hain, waise hi computer mein alag-alag Folders hone chahiye!",
+          "visual": {"type": "flow", "title": "Clean Folder Tree", "boxes": ["D:/ Drive", "→ Student_Docs", "→ 01_Marksheets & ID", "→ 02_Assignments & Resume"]},
+          "commonMistakes": ["Har file ko 'New Folder (1)', 'New Folder (2)' naam se chhod dena."],
+          "quickRevision": ["Win + E = File Explorer; Ctrl + Shift + N = New Folder; F2 = Rename."],
+          "miniTask": "Documents mein 'Challenge_Week2' folder banayein aur uske andar 2 sub-folders banayein.",
+          "practiceQuiz": [
+            {"prompt": "Windows File Explorer kholne ki shortcut key kya hai?", "choices": ["Win + E", "Win + I", "Ctrl + E", "Alt + E"], "correctIndex": 0},
+            {"prompt": "Naya folder banane ka keyboard shortcut kya hai?", "choices": ["Ctrl + Shift + N", "Ctrl + B", "F5", "Ctrl + P"], "correctIndex": 0},
+            {"prompt": "Kisi folder ka naam badalne (Rename) ke liye kaunsi key dabate hain?", "choices": ["F1", "F2", "F5", "F12"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-10",
+          "dayNumber": 10,
+          "shortTitle": "Day 10: Copy, Cut & Paste",
+          "title": "Day 10: Copy, Cut, Paste, Delete & Recycle Bin Restore",
+          "objective": "Duplicate copy (Ctrl+C) vs Move (Ctrl+X) aur Recycle Bin se file wapas lana.",
+          "intro": "Day 10 rozana ke sabse zaroori commands par hai: Copy, Cut, Paste aur Recycle Bin se galti se delete hui file ko wapas bachana!",
+          "steps": ["Copy (Duplicate): Ctrl + C → naye folder mein jakar Ctrl + V.", "Move (Shift karna): Ctrl + X → naye folder mein jakar Ctrl + V.", "Delete → Recycle Bin mein jata hai → Restore dabane par wapas aa jata hai."],
+          "example": "Aapko Pen Drive mein apna Resume dena hai par PC mein bhi rakhna hai — toh Ctrl+C (Copy) use karein, Ctrl+X (Cut) nahi!",
+          "visual": {"type": "table", "title": "Copy vs Cut", "headers": ["Action", "Shortcut", "Original File"], "rows": [["Copy + Paste", "Ctrl+C → Ctrl+V", "Purani jagah bhi rehti hai"], ["Cut + Paste", "Ctrl+X → Ctrl+V", "Purani jagah se hatkar nayi jagah jati hai"]]},
+          "commonMistakes": ["Shift + Delete dabakar zaroori file hamesha ke liye uda dena."],
+          "quickRevision": ["Ctrl+C = Copy, Ctrl+X = Cut, Ctrl+V = Paste, Ctrl+Z = Undo."],
+          "miniTask": "Ek test file banakar use Cut+Paste se doosre folder mein move karein aur delete karke Recycle Bin se Restore karein.",
+          "practiceQuiz": [
+            {"prompt": "File ko move karne ke liye Copy ke bajay kaunsa shortcut use karte hain?", "choices": ["Ctrl + X (Cut)", "Ctrl + C (Copy)", "Ctrl + F (Find)", "Ctrl + S (Save)"], "correctIndex": 0},
+            {"prompt": "Kis shortcut se file bina Recycle Bin mein jaye permanently delete ho jati hai?", "choices": ["Delete", "Shift + Delete", "Ctrl + D", "Backspace"], "correctIndex": 1},
+            {"prompt": "Recycle Bin se file wapas apni jagah lane ke liye kya click karte hain?", "choices": ["Restore", "Format", "Empty", "Rename"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-11",
+          "dayNumber": 11,
+          "shortTitle": "Day 11: File Extensions",
+          "title": "Day 11: File Extensions (.docx, .xlsx, .pptx, .pdf, .jpg)",
+          "objective": "File ke dot (.) extension ko dekhkar samajhna ki woh kis tarah ki file hai.",
+          "intro": "Har file ka surname uska Extension hota hai — jaise .pdf, .jpg, .mp3, .docx! Day 11 mein in sabko pehchanna seekhein.",
+          "steps": ["Text/Documents: .txt (Notepad), .docx (Word), .pdf (Printable Document).", "Sheets/Slides: .xlsx (Excel), .pptx (PowerPoint).", "Media: .jpg/.png (Photos), .mp3 (Audio), .mp4 (Video)."],
+          "example": "Job form maang raha hai 'Upload Signature in .jpg' — toh agar aapke paas .pdf hai toh woh accept nahi karega, .jpg image hi lagani hogi.",
+          "visual": {"type": "table", "title": "Extension Guide", "headers": ["Extension", "Meaning"], "rows": [[".docx / .xlsx / .pptx", "Word / Excel / PowerPoint"], [".pdf", "Portable Document Format"], [".jpg / .png", "Image / Photo"], [".mp3 / .mp4", "Audio / Video"]]},
+          "commonMistakes": ["Rename karte waqt file ke peeche ka .jpg ya .docx mita dena."],
+          "quickRevision": ["Never manually change file extension text while renaming."],
+          "miniTask": "Downloads ya Documents folder mein 3 alag extensions wali files check karein.",
+          "practiceQuiz": [
+            {"prompt": "Inmein se kaunsa MS Excel file ka extension hai?", "choices": [".docx", ".xlsx", ".pptx", ".pdf"], "correctIndex": 1},
+            {"prompt": "MP4 file kis tarah ki hoti hai?", "choices": ["Photo", "Video", "Word Document", "Spreadsheet"], "correctIndex": 1},
+            {"prompt": "PDF ka poora naam kya hai?", "choices": ["Portable Document Format", "Personal Data File", "Public Disk Folder", "Print Document File"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-12",
+          "dayNumber": 12,
+          "shortTitle": "Day 12: ZIP & Extraction",
+          "title": "Day 12: ZIP Compression aur Extract All Karna",
+          "objective": "Folder ko .zip mein compress karna aur downloaded .zip ko extract karna.",
+          "intro": "Day 12 mein seekhein ki 20–50 files ko ek single package (.zip) mein kaise pack aur unpack kiya jata hai.",
+          "steps": ["Compress: Folder par Right-click → Send to → Compressed (zipped) folder (ya Compress to ZIP).", "Extract: .zip file par Right-click → Extract All → Extract button dabayein."],
+          "example": "Aapko apne saare notes aur assignments 1 email mein dost ko bhejne hain — folder ko ZIP banakar 1 click mein attach kar dein!",
+          "visual": {"type": "flow", "title": "Compress & Extract", "boxes": ["Folder (10 Files)", "Right-Click → Compress to ZIP", "Send 1 .zip File", "Receiver → Extract All"]},
+          "commonMistakes": ["ZIP file ko bina Extract kiye uske andar ka project ya program run karna."],
+          "quickRevision": ["Compress = Pack into .zip; Extract All = Unpack .zip."],
+          "miniTask": "Apne Day 9 ke practice folder ki ek .zip file banayein aur extract karke test karein.",
+          "practiceQuiz": [
+            {"prompt": "Kai files ko ek file mein band karne ko kya kehte hain?", "choices": ["ZIP Compression", "Printing", "Formatting", "Sorting"], "correctIndex": 0},
+            {"prompt": "ZIP file ko kholne ke liye sahi option kya hota hai?", "choices": ["Extract All", "Cut", "Format", "Hide"], "correctIndex": 0},
+            {"prompt": "Compressed archive file ka standard extension kya hota hai?", "choices": [".zip", ".jpg", ".txt", ".pptx"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-13",
+          "dayNumber": 13,
+          "shortTitle": "Day 13: Settings & Troubleshooting",
+          "title": "Day 13: Windows Settings & Rozana Ki Chhoti Problems Fix Karna",
+          "objective": "Win+I Settings, Task Manager (Ctrl+Shift+Esc) aur basic PC fixes seekhna.",
+          "intro": "Day 13 aapko self-reliant banata hai! Agar mouse atak jaye, sound band ho ya app hang ho jaye, toh aap khud 1 minute mein solution nikal sakte hain.",
+          "steps": ["Win + I se Settings kholkar Wi-Fi, Display, Sound, Storage check karein.", "Hang app band karne ke liye Ctrl + Shift + Esc (Task Manager) → End Task karein.", "USB safely nikalne ke liye hamesha Eject karein."],
+          "example": "Agar browser hang ho jaye toh CPU switch off karne ke bajay Ctrl + Shift + Esc dabakar Task Manager se browser End Task karein!",
+          "visual": {"type": "table", "title": "Self-Fix Shortcuts", "headers": ["Situation", "Shortcut"], "rows": [["Open Settings", "Win + I"], ["Task Manager (App Hang)", "Ctrl + Shift + Esc"], ["Lock PC Screen", "Win + L"]]},
+          "commonMistakes": ["Chhoti freeze par direct power plug off karna."],
+          "quickRevision": ["Ctrl + Shift + Esc = Task Manager.", "Restart fixes most temporary glitches."],
+          "miniTask": "Win + I dabakar Settings aur Ctrl + Shift + Esc dabakar Task Manager kholkar check karein.",
+          "practiceQuiz": [
+            {"prompt": "Hang hue app ko close karne ke liye Task Manager kholne ka shortcut kya hai?", "choices": ["Ctrl + Shift + Esc", "Ctrl + C", "F2", "Win + E"], "correctIndex": 0},
+            {"prompt": "Windows Settings kholne ka direct shortcut kya hai?", "choices": ["Win + I", "Win + R", "Ctrl + A", "Alt + F4"], "correctIndex": 0},
+            {"prompt": "Pen drive nikalne se pehle data protection ke liye kya karna chahiye?", "choices": ["Eject / Safely Remove", "Seedha kheench lena", "Delete dabana", "Restart karna"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-14",
+          "dayNumber": 14,
+          "shortTitle": "Day 14: Week 2 Assessment",
+          "title": "Day 14: Week 2 Practical Assessment (Windows & Files)",
+          "objective": "Week 2 (Days 8–13) test pass karke Week 3 (Internet & Productivity) unlock karna.",
+          "intro": "Week 2 poora hua! Ab File Management, Extensions, ZIP, Shortcuts aur Troubleshooting par 5-question assessment pass karein.",
+          "steps": ["Revise: Taskbar, Win+E, Ctrl+Shift+N, F2, Copy/Cut/Paste, Extensions, ZIP/Extract, Task Manager.", "Practical task complete karke Week 2 test submit karein."],
+          "example": "Ab aap kisi bhi office ya college PC par bina files khoye apna data folder-wise manage kar sakte hain.",
+          "visual": {"type": "table", "title": "Week 2 Mastery Check", "headers": ["Skill", "Key Shortcut / Rule"], "rows": [["New Folder / Rename", "Ctrl+Shift+N / F2"], ["Move vs Copy", "Ctrl+X vs Ctrl+C"], ["Hang Fix", "Ctrl+Shift+Esc (Task Manager)"]]},
+          "commonMistakes": ["Shift+Delete aur normal Delete mein farq bhool jana."],
+          "quickRevision": ["F2 = Rename; .zip = Compressed folder; Extract All = Unzip."],
+          "miniTask": "Apne folder mein ek file copy karein, rename karein aur ZIP banakar check karein.",
+          "practiceQuiz": [
+            {"prompt": "File ko move karne ke liye kaunse 2 shortcuts lagte hain?", "choices": ["Ctrl+X phir Ctrl+V", "Ctrl+C phir Ctrl+V", "Ctrl+Z phir Ctrl+Y", "Ctrl+A phir Ctrl+S"], "correctIndex": 0},
+            {"prompt": "PowerPoint presentation ka file extension kya hota hai?", "choices": [".docx", ".xlsx", ".pptx", ".pdf"], "correctIndex": 2},
+            {"prompt": "ZIP folder ke andar ki files use karne ke liye pehle kya karein?", "choices": ["Extract All", "Shift+Delete", "Rename .txt", "Print"], "correctIndex": 0},
+            {"prompt": "Kisi file ya folder ka naam badalne ki key kya hai?", "choices": ["F1", "F2", "F5", "F12"], "correctIndex": 1},
+            {"prompt": "Hang program ko band karne ke liye Task Manager kis shortcut se khulta hai?", "choices": ["Ctrl + Shift + Esc", "Alt + Tab", "Win + I", "Ctrl + P"], "correctIndex": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-3",
+      "title": "Week 3 (Days 15–21): Internet & Productivity",
+      "lessons": [
+        {
+          "id": "day-15",
+          "dayNumber": 15,
+          "shortTitle": "Day 15: Internet Fundamentals",
+          "title": "Day 15: Internet Kya Hai — WWW, URL, HTTP/HTTPS & Wi-Fi",
+          "objective": "Internet, WWW, URL, HTTP vs HTTPS aur LAN/Wi-Fi terms samajhna.",
+          "intro": "Week 3 mein hum Internet aur Digital Productivity ki duniya mein kadam rakh rahe hain! Aaj samjhein ki websites kaise khulti hain aur HTTPS padlock kyun zaroori hai.",
+          "steps": ["WWW = World Wide Web; URL = Uniform Resource Locator (website address).", "HTTP vs HTTPS: 'https://' mein 's' ka matlab Secure (encrypted) hota hai — login/payment sirf HTTPS site par karein.", "Wi-Fi / Hotspot se internet connect karna aur LAN (Local Area Network) samajhna."],
+          "example": "Jab aap https://quizsthal.pages.dev kholte hain, toh URL ke aage lock icon aur 'https://' dikhta hai jo batata hai ki aapka connection safe hai.",
+          "visual": {"type": "table", "title": "Internet Basics", "headers": ["Term", "Full Form"], "rows": [["WWW", "World Wide Web"], ["URL", "Uniform Resource Locator"], ["HTTPS", "HyperText Transfer Protocol Secure"], ["LAN", "Local Area Network"]]},
+          "commonMistakes": ["Bina lock ya galat spelling wali nakli URL par login kar dena."],
+          "quickRevision": ["HTTPS = Secure; URL = Web address."],
+          "miniTask": "Browser ke address bar mein kisi website ke aage lock/HTTPS icon check karein.",
+          "practiceQuiz": [
+            {"prompt": "URL ka poora naam kya hai?", "choices": ["Uniform Resource Locator", "Universal Read Link", "United Router Line", "User Resource List"], "correctIndex": 0},
+            {"prompt": "HTTPS mein 'S' ka kya matlab hota hai?", "choices": ["Simple", "Secure", "Slow", "Server"], "correctIndex": 1},
+            {"prompt": "LAN ka full form kya hai?", "choices": ["Large Area Network", "Local Area Network", "Long Access Net", "Line Area Node"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-16",
+          "dayNumber": 16,
+          "shortTitle": "Day 16: Browsers & Search",
+          "title": "Day 16: Web Browsers, Tabs, Bookmarks & Smart Google Search",
+          "objective": "Chrome/Edge mein Tabs (Ctrl+T), Bookmarks (Ctrl+D) aur accurate Google Search karna.",
+          "intro": "Day 16 mein Browser chalane ke smart tareeke seekhein — ek saath 4 tabs kholna, zaroori sites save (Bookmark) karna aur Google se turant sahi jawab nikalna.",
+          "steps": ["Chrome / Edge ek Web Browser hai; Google / Bing ek Search Engine hai.", "Ctrl + T = New Tab, Ctrl + W = Close Tab, Ctrl + D = Bookmark save karna.", "Google mein exact words search karne ke liye quotes (\"MS Excel formulas\") lagayein."],
+          "example": "Aapko QuizSthal roz kholna hai — bas Ctrl + D dabakar Bookmark kar lein, agli baar 1 click mein site khul jayegi!",
+          "visual": {"type": "table", "title": "Browser Shortcuts", "headers": ["Shortcut", "Kaam"], "rows": [["Ctrl + T", "Naya Tab Kholna"], ["Ctrl + W", "Current Tab Band Karna"], ["Ctrl + D", "Website Bookmark Karna"], ["Ctrl + H", "Browser History Dekhna"]]},
+          "commonMistakes": ["Google Chrome aur Google Search Engine ko ek hi cheez bolna."],
+          "quickRevision": ["Chrome = Browser; Google = Search Engine.", "Ctrl+T = New Tab; Ctrl+D = Bookmark."],
+          "miniTask": "Browser mein Ctrl+T se naya tab kholein aur Ctrl+D se Bookmark dialog test karein.",
+          "practiceQuiz": [
+            {"prompt": "Google Chrome aur Microsoft Edge kis category mein aate hain?", "choices": ["Search Engine", "Web Browser", "Operating System", "Spreadsheet"], "correctIndex": 1},
+            {"prompt": "Browser mein pasandida website save (Bookmark) karne ka shortcut kya hai?", "choices": ["Ctrl + D", "Ctrl + S", "Ctrl + B", "Ctrl + F"], "correctIndex": 0},
+            {"prompt": "Naya browser tab kholne ki shortcut key kya hai?", "choices": ["Ctrl + T", "Ctrl + N", "Ctrl + W", "F5"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-17",
+          "dayNumber": 17,
+          "shortTitle": "Day 17: Download & Upload",
+          "title": "Day 17: Safe Downloading, Uploading & PDF Creation",
+          "objective": "Downloads folder (Ctrl+J), Online form file upload aur Ctrl+P → Save as PDF seekhna.",
+          "intro": "Day 17 mein exam forms aur notes ke liye Downloading, Uploading aur kisi bhi page ko PDF mein save karna seekhein.",
+          "steps": ["Download: Server se apne PC par file lana (Ctrl + J se downloads list dekhein).", "Upload: Form mein 'Choose File' dabakar apna Photo (.jpg) ya Marksheet (.pdf) bhejna.", "Save as PDF: Kisi bhi webpage/document par Ctrl + P → Destination: Save as PDF karein."],
+          "example": "Admit Card print karne ke liye cyber cafe jane se pehle Ctrl+P → Save as PDF karke apne PC mein safe copy rakh lein!",
+          "visual": {"type": "flow", "title": "Form Upload Rule", "boxes": ["Check File Format (.jpg/.pdf)", "Check File Size (KB/MB)", "Select from Correct Folder", "Preview Before Final Submit"]},
+          "commonMistakes": ["Fake 'Download' ad buttons par click karke anjaan .exe file download kar lena."],
+          "quickRevision": ["Download = Net → PC; Upload = PC → Net.", "Ctrl + J opens browser Downloads."],
+          "miniTask": "Browser mein Ctrl+P dabakar 'Save as PDF' option dekhein aur cancel/save test karein.",
+          "practiceQuiz": [
+            {"prompt": "Apne PC se kisi exam portal par photo bhejne ki process kya kehlati hai?", "choices": ["Downloading", "Uploading", "Zipping", "Browsing"], "correctIndex": 1},
+            {"prompt": "Chrome mein downloaded files dekhne ka shortcut kya hai?", "choices": ["Ctrl + J", "Ctrl + D", "Ctrl + T", "F1"], "correctIndex": 0},
+            {"prompt": "Webpage ko offline PDF file banane ke liye Ctrl+P ke baad kaunsa destination chunte hain?", "choices": ["Save as PDF", "Send to Fax", "Microsoft Word", "Recycle Bin"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-18",
+          "dayNumber": 18,
+          "shortTitle": "Day 18: Email Basics",
+          "title": "Day 18: Email Writing — To, CC, BCC, Subject & Attachments",
+          "objective": "Professional email format likhna, files attach karna aur Spam folder samajhna.",
+          "intro": "Day 18 mein aap formal Email bhejna seekhenge jo job applications aur official communication ke liye har jagah kaam aata hai.",
+          "steps": ["Email ID mein '@' hona zaroori hai.", "'To' = Main receiver; 'CC' = Copy receiver; 'BCC' = Hidden copy.", "Subject = Short topic line; Body = Polite message; Paperclip icon = File Attachment.", "Anjaan bulk promotional mails 'Spam' folder mein jati hain."],
+          "example": "HR ko job ke liye email bhejte waqt: Subject = 'Application for Data Entry Operator', Body mein 3 line intro aur Resume PDF attach karein!",
+          "visual": {"type": "table", "title": "Email Parts", "headers": ["Field", "Use"], "rows": [["To / CC / BCC", "Main / Visible Copy / Hidden Copy"], ["Subject", "Email ka 1-line summary topic"], ["Attachment", "Resume/PDF/Photo jodna"], ["Spam", "Unwanted bulk ya fraud emails"]]},
+          "commonMistakes": ["Subject box khaali chhod dena ya Attachment lagana bhool jana."],
+          "quickRevision": ["@ is mandatory in every email.", "Unwanted bulk emails are called Spam."],
+          "miniTask": "Ek sample job email Subject aur 4-line body Notepad mein likhkar check karein.",
+          "practiceQuiz": [
+            {"prompt": "Har email address mein kaunsa symbol hona zaroori hai?", "choices": ["#", "$", "@", "&"], "correctIndex": 2},
+            {"prompt": "Anchahe (Unwanted) bulk emails kis folder mein aate hain?", "choices": ["Inbox", "Spam", "Sent", "Draft"], "correctIndex": 1},
+            {"prompt": "Kis email field mein dale gaye logon ka email ID baaki receivers nahi dekh sakte?", "choices": ["To", "CC", "BCC", "Subject"], "correctIndex": 2}
+          ]
+        },
+        {
+          "id": "day-19",
+          "dayNumber": 19,
+          "shortTitle": "Day 19: Online Safety",
+          "title": "Day 19: Online Safety, Strong Passwords & Phishing/UPI Protection",
+          "objective": "Strong password banana, phishing links pehchanna aur OTP/UPI scams se bachna.",
+          "intro": "Day 19 aapki digital suraksha ke liye sabse zaroori din hai! Ek smart internet user hamesha apna password, OTP aur bank details surakshit rakhta hai.",
+          "steps": ["Strong Password: 8–12+ characters with Uppercase, Lowercase, Number & Symbol (e.g., Qz#8mP!24).", "Phishing Rule: Lottery, free recharge, ya 'Account Block' wale unknown links par kabhi click na karein.", "UPI Golden Rule: Paise RECEIVE karne ke liye kabhi UPI PIN nahi lagta!", "Public PC par kaam ke baad hamesha Logout karein."],
+          "example": "SMS aaya 'Aapka Bank Account aaj band hoga, turant link par click karein' — Yeh 100% Phishing scam hai! Hamesha bank ke official app ya branch se check karein.",
+          "visual": {"type": "table", "title": "Cyber Safety Dos & Don'ts", "headers": ["DO (Karein)", "DON'T (Kabhi Na Karein)"], "rows": [["Strong unique passwords + 2FA", "123456 ya apna naam/mobile password rakhna"], ["Verify URL (https://)", "Unknown link par OTP ya PIN dalna"], ["Logout on shared PC", "Password browser mein save chhodna"]]},
+          "commonMistakes": ["Saare websites aur banking apps par ek hi aasaan password rakhna."],
+          "quickRevision": ["Never share OTP, ATM PIN, or CVV.", "Strong password = Capital + Small + Number + Symbol."],
+          "miniTask": "Check karein ki aapke accounts par strong alag passwords aur 2-Step Verification on hai ya nahi.",
+          "practiceQuiz": [
+            {"prompt": "Nakli email ya link bhejkar kisi ka password ya OTP churane ki koshish ko kya kehte hain?", "choices": ["Phishing", "Zipping", "Sorting", "Formatting"], "correctIndex": 0},
+            {"prompt": "Inmein se sabse surakshit (Strong) password kaunsa hai?", "choices": ["12345678", "rahul123", "K#9mP!42xQ", "9876543210"], "correctIndex": 2},
+            {"prompt": "Kisi se UPI par paise RECEIVE karne ke liye kya UPI PIN dalna padta hai?", "choices": ["Haan", "Nahi, PIN sirf paise bhejne par lagta hai", "Sirf Sundays ko", "Hamesha"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-20",
+          "dayNumber": 20,
+          "shortTitle": "Day 20: Typing & Shortcuts",
+          "title": "Day 20: Typing Speed Habits & Productivity Shortcuts",
+          "objective": "Home Row discipline aur rozana ke 10 top shortcuts yaad karna.",
+          "intro": "Day 20 mein apni kaam karne ki speed double karein! Home Row typing aur Ctrl shortcuts aapko kisi bhi office mein smart worker banate hain.",
+          "steps": ["Home Row (ASDF - JKL;) par ungliyan rakhkar bina dekhe practice karein.", "Top Productivity Shortcuts: Ctrl+C/V/X/Z/Y/A/S/P/F, F2, F5, Alt+Tab, Alt+F4."],
+          "example": "Aapko ek form ke 10 boxes bharne hain — har baar mouse se click karne ke bajay 'Tab' key dabate jayein, 2 second mein form bhar jayega!",
+          "visual": {"type": "table", "title": "Speed Shortcuts", "headers": ["Shortcut", "Action"], "rows": [["Ctrl + Z / Y", "Undo / Redo"], ["Ctrl + F / S / P", "Find / Save / Print"], ["Tab", "Next Form Field / Cell"], ["Alt + Tab / Alt + F4", "Switch App / Close App"]]},
+          "commonMistakes": ["Mouse par nirbhar rehkar chhote kaam slow karna."],
+          "quickRevision": ["Home Row = ASDF JKL;.", "Accuracy comes before speed."],
+          "miniTask": "5 minute tak Notepad mein Home Row aur full sentence bina keyboard dekhe type karne ki practice karein.",
+          "practiceQuiz": [
+            {"prompt": "Redo (Undo kiye kaam ko wapas lane) ki shortcut key kya hai?", "choices": ["Ctrl + Z", "Ctrl + Y", "Ctrl + R", "Ctrl + X"], "correctIndex": 1},
+            {"prompt": "Online form ya Excel row mein agle box par jane ke liye kaunsi key dabate hain?", "choices": ["Tab", "Caps Lock", "Esc", "Backspace"], "correctIndex": 0},
+            {"prompt": "Active program ko turant close karne ki shortcut key kya hai?", "choices": ["Alt + F4", "Ctrl + F5", "Win + E", "F1"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-21",
+          "dayNumber": 21,
+          "shortTitle": "Day 21: Week 3 Assessment",
+          "title": "Day 21: Week 3 Revision & Assessment (Internet & Safety)",
+          "objective": "Week 3 (Days 15–20) test pass karke Week 4 (MS Office & Final Exam) unlock karna.",
+          "intro": "Shaandar! 3 weeks poore ho gaye hain. Aaj Internet, Email, Online Safety aur Productivity shortcuts revise karke Week 3 Assessment pass karein!",
+          "steps": ["Revise: URL/HTTPS/LAN, Chrome vs Google, Ctrl+T/D/J, To/CC/BCC/Spam, Phishing/OTP safety, Shortcuts.", "5-question Week 3 Assessment complete karein."],
+          "example": "Ab aap bina kisi help ke online forms bhar sakte hain, safe email bhej sakte hain aur fraud links se khud ko bacha sakte hain.",
+          "visual": {"type": "table", "title": "Week 3 Summary", "headers": ["Day", "Topic"], "rows": [["Day 15–17", "URL/HTTPS, Browsers, Downloads & PDF"], ["Day 18–20", "Email, Cyber Safety, Typing & Shortcuts"]]},
+          "commonMistakes": ["Public cyber cafe mein logout karna bhool jana."],
+          "quickRevision": ["URL = Uniform Resource Locator; @ mandatory in email; Never share OTP/PIN."],
+          "miniTask": "Apne family members ko 2 online safety tips (No OTP sharing, No PIN for receiving money) samjhayein.",
+          "practiceQuiz": [
+            {"prompt": "WWW ka full form kya hota hai?", "choices": ["World Wide Web", "World Web Window", "Wide World Web", "Web World Wide"], "correctIndex": 0},
+            {"prompt": "Google aur Bing kis tarah ke websites hain?", "choices": ["Search Engines", "Web Browsers", "Operating Systems", "Antivirus"], "correctIndex": 0},
+            {"prompt": "Kisi website se file apne PC mein save karne ko kya kehte hain?", "choices": ["Uploading", "Downloading", "Zipping", "Printing"], "correctIndex": 1},
+            {"prompt": "Email mein unwanted promotional/bulk mails kahan jati hain?", "choices": ["Spam", "Draft", "Sent", "Starred"], "correctIndex": 0},
+            {"prompt": "Galti se hue action ko wapas sudharne (Undo) ki shortcut key kya hai?", "choices": ["Ctrl + Z", "Ctrl + Y", "Ctrl + P", "Ctrl + F"], "correctIndex": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-4",
+      "title": "Week 4 (Days 22–30): MS Office Intro & Final Practice",
+      "lessons": [
+        {
+          "id": "day-22",
+          "dayNumber": 22,
+          "shortTitle": "Day 22: Intro to MS Word",
+          "title": "Day 22: Introduction to MS Word (.docx & Interface)",
+          "objective": "MS Word ribbon, page setup (A4), naya document banana aur save karna seekhna.",
+          "intro": "Week 4 mein aap duniya ke sabse zaroori office tools (Word, Excel, PowerPoint) seekhenge! Day 22 MS Word ke foundation par hai.",
+          "steps": ["MS Word kholein → Blank Document (Ctrl+N).", "Home, Insert aur Layout tabs dekhein; Size = A4 aur Portrait set karein.", "File ko Ctrl+S dabakar .docx format mein save karein."],
+          "example": "School leave application, notice ya resume likhne ke liye hamesha MS Word use hota hai.",
+          "visual": {"type": "flow", "title": "Word Document Flow", "boxes": ["Open Word (Ctrl+N)", "Set Page A4", "Type Content", "Save (.docx) / Export PDF"]},
+          "commonMistakes": ["File bina save kiye close kar dena — Ctrl+S har 5 minute mein dabayein."],
+          "quickRevision": ["MS Word default extension: .docx.", "Ctrl+N = New; Ctrl+S = Save; Ctrl+P = Print."],
+          "miniTask": "MS Word (ya Google Docs/WordPad) mein ek blank file kholkar 4 lines apna introduction likhkar save karein.",
+          "practiceQuiz": [
+            {"prompt": "MS Word file ka default extension kya hota hai?", "choices": [".xlsx", ".pptx", ".docx", ".pdf"], "correctIndex": 2},
+            {"prompt": "India mein standard office printing paper size kaunsa hota hai?", "choices": ["A4", "A1", "Letter", "Square"], "correctIndex": 0},
+            {"prompt": "MS Word mein document save karne ki shortcut key kya hai?", "choices": ["Ctrl + S", "Ctrl + A", "Ctrl + B", "F5"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-23",
+          "dayNumber": 23,
+          "shortTitle": "Day 23: Formatting Documents",
+          "title": "Day 23: Formatting Documents — Bold, Alignment, Lists & Letters",
+          "objective": "Ctrl+B/I/U, Alignments (Ctrl+L/E/R/J), Bullets aur Official Leave Letter likhna.",
+          "intro": "Day 23 mein aap seekhenge ki plain text ko saaf, readable Resume ya Official Application mein kaise badalte hain.",
+          "steps": ["Heading ko Ctrl+B (Bold) aur Ctrl+E (Center) karein.", "Paragraphs ko Ctrl+J (Justify) karein taaki dono kinare barabar dikhein.", "Points ke liye Bullets / Numbering lagayein aur PDF mein export karein."],
+          "example": "Principal ko Leave Application: Date Right mein, Subject Bold mein, Body Justified, aur neeche 'Yours Obediently' Left mein!",
+          "visual": {"type": "table", "title": "Word Formatting Keys", "headers": ["Shortcut", "Effect"], "rows": [["Ctrl + B / I / U", "Bold / Italic / Underline"], ["Ctrl + L / E / R / J", "Left / Center / Right / Justify"], ["F7", "Spelling & Grammar Check"]]},
+          "commonMistakes": ["Heading ko beech mein lane ke liye 20 baar Spacebar dabana — Ctrl+E use karein!"],
+          "quickRevision": ["Ctrl+E = Center; Ctrl+J = Justify; F7 = Spell Check."],
+          "miniTask": "Ek 6-line Leave Application format karke Bold Subject aur Center Heading apply karein.",
+          "practiceQuiz": [
+            {"prompt": "Selected text ko Bold (mota) karne ki shortcut key kya hai?", "choices": ["Ctrl + B", "Ctrl + I", "Ctrl + U", "Ctrl + E"], "correctIndex": 0},
+            {"prompt": "Heading ko page ke bilkul Center mein rakhne ke liye kya dabate hain?", "choices": ["Ctrl + C", "Ctrl + E", "Ctrl + L", "Ctrl + J"], "correctIndex": 1},
+            {"prompt": "Text ke neeche line lagane (Underline) ka shortcut kya hai?", "choices": ["Ctrl + B", "Ctrl + U", "Ctrl + I", "Ctrl + P"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-24",
+          "dayNumber": 24,
+          "shortTitle": "Day 24: Intro to MS Excel",
+          "title": "Day 24: Introduction to MS Excel (Workbook, Rows, Columns & Cells)",
+          "objective": "Workbook (.xlsx), Columns (A,B,C), Rows (1,2,3) aur Cell address (B4) samajhna.",
+          "intro": "Day 24 se hum MS Excel shuru kar rahe hain — hisab-kitab, marksheet, attendance aur billing ke liye har office mein Excel chalta hai!",
+          "steps": ["Workbook = Poori .xlsx file; Worksheet = Neeche Sheet1, Sheet2.", "Vertical Columns = A, B, C; Horizontal Rows = 1, 2, 3.", "Cell = Row aur Column ke milne se bana box (e.g. C5)."],
+          "example": "Ghar ke mahine ka Rashan/Expense Register: Column A = Item, Column B = Date, Column C = Price (₹)!",
+          "visual": {"type": "table", "title": "Excel Cell Grid Example", "headers": ["Row \\ Col", "A (Item)", "B (Qty)", "C (Cost)"], "rows": [["1 (Header)", "Item", "Qty", "Cost"], ["2 (Data)", "Copy", "5", "250"], ["3 (Data)", "Pen", "10", "100"]]},
+          "commonMistakes": ["Column aur Row ko ulta padhna — address mein hamesha Column Letter pehle aata hai (B2)."],
+          "quickRevision": ["Excel extension: .xlsx.", "Cell = Intersection of Row & Column."],
+          "miniTask": "Excel (ya Google Sheets) mein 4 items aur unki price enter karke ek simple Expense table banayein.",
+          "practiceQuiz": [
+            {"prompt": "MS Excel mein Row aur Column ke milne se bane box ko kya kehte hain?", "choices": ["Slide", "Cell", "Document", "Page"], "correctIndex": 1},
+            {"prompt": "MS Excel file ka default extension kya hota hai?", "choices": [".docx", ".xlsx", ".pptx", ".txt"], "correctIndex": 1},
+            {"prompt": "Column D aur Row 6 ke cell ka sahi naam kya hoga?", "choices": ["6D", "D6", "D-6", "R6C4"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-25",
+          "dayNumber": 25,
+          "shortTitle": "Day 25: Basic Excel Formulas",
+          "title": "Day 25: Basic Excel Formulas — =SUM(), =AVERAGE(), =MIN(), =MAX()",
+          "objective": "Equal (=) sign se formula shuru karke automatic calculations karna.",
+          "intro": "Day 25 Excel ka sabse mazedaar din hai! Aaj aap seekhenge ki Excel ko apna automatic calculator kaise banate hain.",
+          "steps": ["Har formula '=' se shuru karein.", "=SUM(C2:C5) se total nikalen.", "=AVERAGE(C2:C5) se average, =MIN() se sabse chhota aur =MAX() se sabse bada number nikalen.", "=IF(D2>=40, \"PASS\", \"FAIL\") se automatic result dikhayein."],
+          "example": "Aapne poore mahine ke 10 kharche C2:C11 mein likhe hain. Cell C12 mein '=SUM(C2:C11)' likh kar Enter dabate hi total bill apne-aap aa jayega!",
+          "visual": {"type": "table", "title": "Starter Excel Formulas", "headers": ["Formula", "Use"], "rows": [["=SUM(B2:B6)", "Total nikalna"], ["=AVERAGE(B2:B6)", "Average nikalna"], ["=MIN(B2:B6)", "Minimum value"], ["=MAX(B2:B6)", "Maximum value"]]},
+          "commonMistakes": ["Formula ke aage '=' lagana bhool jana."],
+          "quickRevision": ["Every Excel formula begins with '='.", "Range uses colon (:), e.g., B2:B6."],
+          "miniTask": "Apni Day 24 ki expense table ke neeche '=SUM()' aur '=MAX()' formula lagakar test karein.",
+          "practiceQuiz": [
+            {"prompt": "Excel mein har formula kis sign se shuru hota hai?", "choices": ["+", "@", "=", "#"], "correctIndex": 2},
+            {"prompt": "B2 se B10 tak ke numbers ka total nikalne ka sahi formula kya hai?", "choices": ["=SUM(B2:B10)", "=TOTAL(B2:B10)", "SUM(B2-B10)", "=ADD(B2:B10)"], "correctIndex": 0},
+            {"prompt": "Sabse kam value nikalne ke liye Excel mein kaunsa function use hota hai?", "choices": ["=LOW()", "=MIN()", "=SMALL()", "=COUNT()"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-26",
+          "dayNumber": 26,
+          "shortTitle": "Day 26: Intro to PowerPoint",
+          "title": "Day 26: Introduction to MS PowerPoint (Slides, Layouts & Themes)",
+          "objective": "Presentation (.pptx), New Slide (Ctrl+M), Layouts aur clean Themes samajhna.",
+          "intro": "Day 26 mein MS PowerPoint shuru karein! Jab aapko apna idea ya project classroom ya office meeting mein screen par dikhana ho, tab PowerPoint kaam aata hai.",
+          "steps": ["PowerPoint kholein (.pptx file).", "Ctrl + M dabakar New Slide jodein.", "Home → Layout se Title Slide ya Title & Content chunein; Design tab se clean Theme lagayein."],
+          "example": "School project dikhane ke liye chart paper banane ke bajay 4 clean PowerPoint slides banayein — dekhne wale turant impress honge!",
+          "visual": {"type": "flow", "title": "PowerPoint Quick Start", "boxes": ["Open Blank Presentation", "Pick Clean Theme", "Add Slides (Ctrl+M)", "Choose Layout"]},
+          "commonMistakes": ["Ctrl+N (New File) aur Ctrl+M (New Slide) mein confuse hona."],
+          "quickRevision": ["Extension: .pptx.", "Ctrl + M = New Slide."],
+          "miniTask": "PowerPoint mein 3 slides banayein aur ek light Design Theme apply karein.",
+          "practiceQuiz": [
+            {"prompt": "MS PowerPoint presentation ka default file extension kya hota hai?", "choices": [".docx", ".xlsx", ".pptx", ".pdf"], "correctIndex": 2},
+            {"prompt": "Presentation mein nayi slide jodne ki shortcut key kya hai?", "choices": ["Ctrl + M", "Ctrl + N", "Ctrl + S", "F5"], "correctIndex": 0},
+            {"prompt": "Presentation mein har ek page ko kya kaha jata hai?", "choices": ["Sheet", "Slide", "Cell", "Paragraph"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-27",
+          "dayNumber": 27,
+          "shortTitle": "Day 27: Creating Presentations",
+          "title": "Day 27: Clean Slides Banana, Images/Bullets & Slide Show (F5)",
+          "objective": "Short bullet points likhna, photo/table jodna aur F5 se Slide Show chalana.",
+          "intro": "Day 27 mein slides ko sundar aur readable banana seekhein — aur F5 dabakar full-screen presentation chalayein!",
+          "steps": ["Har slide par max 4–5 short bullet points (24pt+ font) rakhein.", "Insert → Pictures / Shapes se relevant visual add karein.", "F5 dabakar Slide 1 se Slide Show start karein (Shift+F5 current slide se, Esc se bahar aayein)."],
+          "example": "Apne Gaon/Shehar ya Favorite Hobby par 4 slides banayein — har slide par 1 heading, 3 bullet points aur 1 photo!",
+          "visual": {"type": "table", "title": "Slide Show Keys", "headers": ["Key", "Kaam"], "rows": [["F5", "Start Slide Show from Slide 1"], ["Shift + F5", "Start from Current Slide"], ["Esc", "Exit Slide Show"]]},
+          "commonMistakes": ["Slide par poora lamba paragraph bhar dena jisse audience padh na paye."],
+          "quickRevision": ["F5 starts Slide Show; Esc exits Slide Show.", "Keep slides short and high-contrast."],
+          "miniTask": "Apni 3 slides mein bullet points add karein aur F5 dabakar full-screen Slide Show test karein.",
+          "practiceQuiz": [
+            {"prompt": "MS PowerPoint mein Slide Show start karne ki shortcut key kya hai?", "choices": ["F2", "F5", "F7", "F12"], "correctIndex": 1},
+            {"prompt": "Slide Show se turant bahar aane ke liye kaunsi key dabate hain?", "choices": ["Esc", "Enter", "Space", "F5"], "correctIndex": 0},
+            {"prompt": "Ek achhi slide par kitne shabd aur points hone chahiye?", "choices": ["20 lines ka paragraph", "4-5 short & clear bullet points", "Sirf 1 number", "100 words chhote font mein"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-28",
+          "dayNumber": 28,
+          "shortTitle": "Day 28: Practical Assignments",
+          "title": "Day 28: Practical Assignments Day (3 Mini-Projects)",
+          "objective": "28 din ke saare skills ko real projects mein apply karna: Folder Tree + Word Letter + Excel Expense Sheet.",
+          "intro": "Aaj Day 28 poori tarah Hands-On Practical Day hai! Bina kisi video ya shortcut ke aaj khud 3 real files banayein aur apne folder mein save karein.",
+          "steps": ["Project 1 (Files): Documents mein 'My_Portfolio_2026' folder banayein aur usmein 'Word', 'Excel', 'Slides' sub-folders banayein.", "Project 2 (MS Word): Ek clean Official Leave/Application ya Resume type karke PDF export karein.", "Project 3 (MS Excel): 5-item Monthly Expense Tracker banakar '=SUM()' aur '=AVERAGE()' lagayein aur save karein."],
+          "example": "Yeh teenon projects aapke job portfolio ka pehla hissa hain — inhe ZIP karke backup rakhein!",
+          "visual": {"type": "flow", "title": "Day 28 Practical Deliverables", "boxes": ["1. Organized Folder Tree", "2. Word Resume/Letter (.docx/.pdf)", "3. Excel Expense Sheet (=SUM)", "4. Backup as .zip"]},
+          "commonMistakes": ["Sirf theory padhkar hands-on practice skip kar dena."],
+          "quickRevision": ["Practice makes skills permanent — save all 3 mini-projects in organized folders."],
+          "miniTask": "Teeno mini-projects (Folder Tree, Word Letter/Resume, Excel Expense Sheet with =SUM) banakar save karein.",
+          "practiceQuiz": [
+            {"prompt": "Ghar ke monthly kharche ka total nikalne ke liye Excel mein kaunsa formula lagayenge?", "choices": ["=SUM()", "=MIN()", "=COUNT()", "=IF()"], "correctIndex": 0},
+            {"prompt": "Official letter ya Resume ko bina layout bigde share karne ke liye best format kaunsa hai?", "choices": [".pdf", ".txt", ".xlsx", ".zip"], "correctIndex": 0},
+            {"prompt": "Teenon project files ko ek saath email bhejne ke liye kis format mein pack kar sakte hain?", "choices": [".zip", ".mp3", ".jpg", ".exe"], "correctIndex": 0}
+          ]
+        },
+        {
+          "id": "day-29",
+          "dayNumber": 29,
+          "shortTitle": "Day 29: Full Revision Test",
+          "title": "Day 29: Full 29-Day Revision & Practice Mock Test",
+          "objective": "Weeks 1–4 ke saare topics ek saath revise karke Day 30 Final Exam ke liye 100% ready hona.",
+          "intro": "Kal aapka Day 30 Final Assessment hai! Aaj Day 29 par hum Weeks 1 se 4 tak ki har important cheez ek saath revise karenge.",
+          "steps": ["Week 1: IPO Cycle, Hardware/Software, Input/Output, CPU/RAM/ROM, 1024 Units.", "Week 2: Desktop, Taskbar, Folders (Ctrl+Shift+N, F2), Copy/Cut/Paste, Extensions, ZIP, Task Manager.", "Week 3: URL/HTTPS/LAN, Browser vs Search Engine, Email (To/CC/BCC/Spam), Cyber/UPI Safety, Shortcuts.", "Week 4: Word (.docx), Excel (.xlsx, =SUM/=AVERAGE/=MIN/=MAX/=IF), PowerPoint (.pptx, F5)."],
+          "example": "Aaj neeche diye Revision Check aur Mock Fundamentals Test se apni tayyari check karein!",
+          "visual": {"type": "table", "title": "30-Day Grand Cheat Sheet", "headers": ["Area", "Must-Remember Facts"], "rows": [["Hardware/Memory", "Bit < Byte (8b) < KB (1024B) < MB < GB; RAM=Temp, SSD=Perm"], ["Windows/Files", "F2=Rename, Win+E=Explorer, Win+I=Settings, Ctrl+Shift+Esc=TaskMgr"], ["Internet/Safety", "URL, HTTPS, Chrome=Browser, Google=Search, @ in email, No OTP/PIN share"], ["MS Office", ".docx/.xlsx/.pptx, Excel formula '=', F5=Slide Show"]]},
+          "commonMistakes": ["Shortcuts (Ctrl+X vs Ctrl+C, F2 vs F5, .xlsx vs .pptx) mein jaldbazi mein galti karna."],
+          "quickRevision": ["You have completed 29 days of consistent learning — stay focused for Day 30 Final Exam!"],
+          "miniTask": "Grand Cheat Sheet table ke saare 4 rows do baar padhkar yaad karein.",
+          "quizId": "mock-fundamentals",
+          "practiceQuiz": [
+            {"prompt": "1 Gigabyte (GB) kitne Megabytes (MB) ke barabar hota hai?", "choices": ["512 MB", "1000 MB", "1024 MB", "8 MB"], "correctIndex": 2},
+            {"prompt": "MS Excel mein har formula kis sign se shuru hota hai?", "choices": ["=", "+", "@", "#"], "correctIndex": 0},
+            {"prompt": "PowerPoint Slide Show start karne ki key kya hai?", "choices": ["F2", "F5", "F7", "F12"], "correctIndex": 1},
+            {"prompt": "Deleted files Recycle Bin se wapas lane ke liye kya dabate hain?", "choices": ["Restore", "Format", "Empty", "Cut"], "correctIndex": 0},
+            {"prompt": "UPI se paise RECEIVE karne par kya UPI PIN dalna padta hai?", "choices": ["Haan", "Nahi, PIN sirf paise bhejne par lagta hai", "Kabhi kabhi", "Hamesha"], "correctIndex": 1}
+          ]
+        },
+        {
+          "id": "day-30",
+          "dayNumber": 30,
+          "shortTitle": "Day 30: Final Assessment",
+          "title": "Day 30: Final 30-Day Computer Challenge Assessment & Certificate",
+          "objective": "Day 30 mark complete karke 30-Question Final Challenge Exam pass karna aur Official Certificate unlock karna.",
+          "intro": "Badhai ho! Aap Day 30 par pahunch chuke hain! Pehle neeche diye final mini-task & quick check se Day 30 complete karein, phir 'Launch Assessment Quiz' par click karke 30-Question Final Exam pass karein (≥60%) aur apna QuizSthal Certificate download karein.",
+          "steps": ["Neeche diye Day 30 check ko complete karke 'Mark Lesson Complete' dabayein (is se aapke 30/30 days backend par verify ho jayenge).", "Ab 'Launch Assessment Quiz' par click karke Day 30 Final Challenge Exam (30 Questions, 30 Minutes, 60% Pass) dein.", "Pass karne ke baad Certificate button ya Student Dashboard se apna QR-verified Landscape A4 PDF Certificate download karein!"],
+          "example": "Aapka 30 Days Computer Challenge Certificate ek unique serial number (e.g. QS-2026-000101) aur QR Code ke saath generate hoga jise koi bhi online verify kar sakta hai.",
+          "visual": {"type": "flow", "title": "Unlock Your 30-Day Certificate", "boxes": ["Days 1–29 Verified ✓", "→ Complete Day 30 Node", "→ Pass Day 30 Final Exam (≥60%)", "→ Download PDF Certificate"]},
+          "commonMistakes": ["Day 30 node complete kiye bina certificate claim karna — anti-cheat verification sabhi 30 days + Final Exam check karta hai."],
+          "quickRevision": ["All 30 days + Day 30 Final Exam (≥60%) = Official 30 Days Computer Challenge Certificate."],
+          "miniTask": "Confirm karein ki aapne Days 1–29 ke sabhi lessons aur practical tasks genuinely poore kiye hain aur ab Final Exam ke liye ready hain.",
+          "quizId": "challenge-30-final",
+          "practiceQuiz": [
+            {"prompt": "30 Days Computer Challenge Certificate unlock karne ke liye kya rules poore hone chahiye?", "choices": ["Sirf Day 30 par click karna", "Sabhi 30 days sequential completion + Day 30 Final Exam pass karna", "Sirf register karna", "Koi exam nahi dena"], "correctIndex": 1},
+            {"prompt": "QuizSthal Certificate verify karne ke liye certificate par kya laga hota hai?", "choices": ["QR Code aur Unique Certificate ID", "Bank PIN", "Password", "Sirf wallpaper"], "correctIndex": 0},
+            {"prompt": "Computer ka IPO cycle kya hota hai?", "choices": ["Input → Process → Output", "Output → Input → Process", "Save → Delete → Print", "Cut → Copy → Undo"], "correctIndex": 0}
+          ]
+        }
+      ]
+    }
+  ]
+}

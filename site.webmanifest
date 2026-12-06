@@ -1,12 +1,12 @@
 {
-  "name": "NovaQuiz – Free Online Quiz & Practice Tests",
-  "short_name": "NovaQuiz",
-  "description": "Free bilingual (English & Hindi) online quizzes and practice tests in IT Skills, Soft Skills, and Sample Tailoring powered by RMBJS Computer Training Center.",
-  "start_url": "./",
-  "scope": "./",
+  "name": "QuizSthal — Learn. Practice. Achieve.",
+  "short_name": "QuizSthal",
+  "description": "Free lightweight Hindi & English educational platform with structured learning roadmaps, student quizzes, 30-day computer challenge, MS Office course, and verifiable PDF certificates.",
+  "start_url": "https://quizsthal.pages.dev/",
+  "scope": "https://quizsthal.pages.dev/",
   "display": "standalone",
   "background_color": "#f8fafc",
-  "theme_color": "#4f46e5",
+  "theme_color": "#172B4D",
   "lang": "en-IN",
   "icons": [
     {

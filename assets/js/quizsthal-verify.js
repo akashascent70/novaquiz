@@ -6,13 +6,13 @@
 
   function extractCertificateIdFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    const qId = params.get('id') || params.get('cert');
+    const qId = params.get('id') || params.get('cert') || params.get('code');
     if (qId && qId.trim()) return qId.trim();
 
     const parts = window.location.pathname.split('/').filter(Boolean);
-    const verifyIdx = parts.indexOf('verify');
-    if (verifyIdx !== -1 && parts[verifyIdx + 1] && parts[verifyIdx + 1] !== 'index.html') {
-      return decodeURIComponent(parts[verifyIdx + 1]);
+    const routeIdx = parts.findIndex((p) => p === 'verify' || p === 'certificate');
+    if (routeIdx !== -1 && parts[routeIdx + 1] && parts[routeIdx + 1] !== 'index.html') {
+      return decodeURIComponent(parts[routeIdx + 1]);
     }
     return '';
   }

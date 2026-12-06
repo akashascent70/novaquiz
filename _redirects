@@ -1,2 +1,6 @@
-/verify/* /verify/index.html 200
-/certificate/* /verify/index.html 301
+/verify/:id/ /verify/:id 302
+/verify/:id /verify/ 200
+/certificate/:id/ /verify/:id 301
+/certificate/:id /verify/ 200
+/certificate/ /verify/ 301
+/certificate /verify/ 301
